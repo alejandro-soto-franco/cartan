@@ -123,7 +123,7 @@ const STAGNATION_WINDOW: usize = 50;
 
 /// Relative residual below which no pass iterates further. Steps taken at the
 /// rounding floor of a semidefinite system amplify rounding error along its
-/// kernel instead of reducing the residual.
+/// kernel and do not reduce the residual.
 const RESIDUAL_FLOOR: f64 = 1e-16;
 
 /// Solves `B2^T B2 y = b` by conjugate gradient from `y = 0`. The system is
@@ -135,7 +135,7 @@ const RESIDUAL_FLOOR: f64 = 1e-16;
 /// recomputing the true residual and, if it is still above the tolerance and
 /// still falling, restarts from the current `y`, at most five passes. A pass
 /// also ends when the recursive residual has not reached a new minimum for
-/// `STAGNATION_WINDOW` iterations, which happens once it sits at the rounding
+/// `STAGNATION_WINDOW` iterations, as happens once it sits at the rounding
 /// floor. The reported residual is always the true one of the returned `y`.
 pub(crate) fn curl_cg(
     complex: &Complex,

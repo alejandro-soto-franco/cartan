@@ -19,7 +19,7 @@
 //!
 //! ## Geometry
 //!
-//! SO(N) carries a unique (up to scale) bi-invariant Riemannian metric —
+//! SO(N) has a unique (up to scale) bi-invariant Riemannian metric,
 //! the one defined by the inner product on so(N):
 //!
 //! ```text
@@ -114,7 +114,7 @@ const TANGENT_TOL: Real = 1e-8;
 
 /// The special orthogonal group SO(N).
 ///
-/// A zero-sized type — no data is stored. The geometry is fully determined by N.
+/// A zero-sized type: no data is stored. The geometry is fully determined by N.
 /// SO(N) has intrinsic dimension N(N-1)/2 and is embedded in R^{N×N}.
 ///
 /// # Examples
@@ -212,7 +212,7 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
     /// the Killing form of so(N) scaled so that the standard basis of so(3) has unit norm.
     ///
     /// **Independence of base point R:** The factor R cancels in the inner product,
-    /// so <U, V>_R is actually independent of R. This is a hallmark of bi-invariant metrics.
+    /// so <U, V>_R is independent of R, as for any bi-invariant metric.
     ///
     /// **Factor of 1/2:** The Killing form on so(N) is B(X,Y) = (N-2) tr(XY) for so(N),
     /// but we use the simpler normalization (1/2) tr(X^T Y) = -(1/2) tr(XY) (since Ω is skew).
@@ -358,7 +358,7 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
     /// identity (arbitrary but canonical).
     ///
     /// **Why not SVD?** nalgebra's SVD requires `Const<N>: ToTypenum` which is only
-    /// satisfied for N ≤ 127 at specific concrete values, not for generic const N in
+    /// satisfied for N ≤ 127 at specific values, not for generic const N in
     /// an impl block. The Newton iteration only requires `try_inverse()`, which works
     /// for any square nalgebra matrix.
     ///
@@ -403,7 +403,7 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
         // We need to check the sign of det(Q) and flip a column if needed.
         //
         // We cannot use nalgebra's `q.determinant()` for generic const N because it
-        // requires `Const<N>: ToTypenum` (available only for concrete N ≤ 127, not
+        // requires `Const<N>: ToTypenum` (available only for specific N ≤ 127, not
         // for generic `const N` in an impl block). Instead, we use `gauss_det_sign()`,
         // our custom Gaussian elimination that returns the sign of det(Q) without
         // requiring any nalgebra decomposition traits.
@@ -440,7 +440,7 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
     ///
     /// We report the *larger* violation for a unified error message.
     fn check_point(&self, p: &Self::Point) -> Result<(), CartanError> {
-        // Check 1: orthogonality — ||R^T R - I||_F
+        // Check 1: orthogonality, ||R^T R - I||_F
         let id = SMatrix::<Real, N, N>::identity();
         let rtr = p.transpose() * p;
         let ortho_violation = (rtr - id).norm(); // Frobenius norm of deviation from identity
@@ -458,13 +458,13 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
             });
         }
 
-        // Check 2: determinant — |det(R) - 1|
+        // Check 2: determinant, |det(R) - 1|
         // Only check if orthogonality passed; near-orthogonal matrices can have
         // det close to ±1, so we need the det check to catch reflections.
         //
-        // We compute det via Gaussian elimination (Bareiss-style) rather than
-        // nalgebra's `.determinant()` because the latter requires `Const<N>: ToTypenum`,
-        // which is only satisfied for concrete N values in nalgebra 0.33, not generic const N.
+        // We compute det via Gaussian elimination (Bareiss-style) because nalgebra's
+        // `.determinant()` requires `Const<N>: ToTypenum`,
+        // which is only satisfied for specific N values in nalgebra 0.33, not generic const N.
         // Our `gauss_det_sign()` function only needs basic indexing and arithmetic.
         let det_approx = gauss_det_sign(p); // +1.0 or -1.0 (approximate)
         let det_violation = (det_approx - 1.0).abs();
@@ -521,14 +521,14 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
     /// **Algorithm (Mezzadri 2006, "How to Generate Random Matrices from the Classical
     /// Compact Groups"):**
     ///
-    /// 1. Sample G ~ N(0,1)^{N×N} — each entry i.i.d. standard Gaussian.
+    /// 1. Sample G ~ N(0,1)^{N×N}: each entry i.i.d. standard Gaussian.
     /// 2. Compute the QR decomposition: G = Q R_upper (Q orthogonal, R_upper upper triangular).
     /// 3. Fix the sign: multiply each column j of Q by sign(R_upper\[j,j\]).
     ///    This makes the QR decomposition unique (R_upper with positive diagonal)
     ///    and Q uniformly distributed (Haar measure) on O(N).
     /// 4. If det(Q) = -1, flip the sign of the first column of Q to land in SO(N).
     ///
-    /// **Why this gives the Haar measure:** The Gram-Schmidt process (embedded in QR)
+    /// **Why this gives the Haar measure:** The Gram–Schmidt process (embedded in QR)
     /// is invariant under left-orthogonal transformations of G. Since G has a rotationally
     /// symmetric distribution, the resulting Q is Haar-uniform. The sign-fixing step is
     /// needed because QR is only unique up to column sign flips.
@@ -540,20 +540,20 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
     /// Ref: Mezzadri, F. (2006). "How to Generate Random Matrices from the Classical
     /// Compact Groups." *Notices of the AMS*, 54(5), 592–604.
     fn random_point<R: Rng>(&self, rng: &mut R) -> Self::Point {
-        // Sample Haar-uniform rotations using the modified Gram-Schmidt algorithm.
+        // Sample Haar-uniform rotations using the modified Gram–Schmidt algorithm.
         //
-        // This implements the Mezzadri (2006) algorithm using modified Gram-Schmidt
-        // instead of nalgebra's QR decomposition. We avoid nalgebra's `qr()` because
-        // it requires `Const<N>: ToTypenum`, which is not available for generic const N.
+        // This implements the Mezzadri (2006) algorithm using modified Gram–Schmidt.
+        // nalgebra's `qr()` would need `Const<N>: ToTypenum`, which is not available for
+        // generic const N.
         //
         // **Algorithm:**
         // 1. Sample G ~ N(0,1)^{N×N} (each entry i.i.d. standard Gaussian).
-        // 2. Apply modified Gram-Schmidt to the columns of G, tracking the sign of
+        // 2. Apply modified Gram–Schmidt to the columns of G, tracking the sign of
         //    each diagonal element of the upper-triangular factor R_upper.
         //    The sign of R_upper[j,j] determines which sign to assign to column j.
         // 3. Correct for det = -1 if needed.
         //
-        // Modified Gram-Schmidt is numerically more stable than classical GS,
+        // Modified Gram–Schmidt is numerically more stable than classical GS,
         // and for our purpose (orthonormalizing Gaussian columns) it is equivalent
         // to the Householder QR up to column signs.
         //
@@ -563,7 +563,7 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
         // Step 1: Sample G ~ N(0,1)^{N×N}.
         let g: SMatrix<Real, N, N> = SMatrix::from_fn(|_, _| rng.sample(StandardNormal));
 
-        // Step 2: Modified Gram-Schmidt orthogonalization.
+        // Step 2: Modified Gram–Schmidt orthogonalization.
         // We store the orthonormalized columns as rows of a Vec for easy mutation.
         // q_cols[j] = the j-th orthonormalized column of Q.
         let mut q = SMatrix::<Real, N, N>::zeros();
@@ -578,11 +578,11 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
         // The sign of the j-th diagonal of R_upper (needed for Haar uniformity).
         // This is the sign of <g_j, e_j'> where e_j' is the normalized residual.
         // In MGS, the sign of R[j,j] is the sign of ||v_j|| where v_j is the
-        // residual after projection — we can recover it as the sign of the first
+        // residual after projection: we can recover it as the sign of the first
         // non-projected component.
         //
         // Actually, for the standard Mezzadri construction, the sign correction is:
-        // sign(R[j,j]) = sign(norm of column j BEFORE normalization) — i.e., always +1
+        // sign(R[j,j]) = sign(norm of column j BEFORE normalization), always +1
         // if we normalize by positive norms. To get the Haar measure, we instead
         // use: multiply column j of Q by sign(g[j,j] - projection_component), but
         // this is complex. A simpler approach: track the sign of the projection.
@@ -655,7 +655,7 @@ impl<const N: usize> Manifold for SpecialOrthogonal<N> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Retraction — Cayley map
+// Retraction: Cayley map
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> Retraction for SpecialOrthogonal<N> {
@@ -682,7 +682,7 @@ impl<const N: usize> Retraction for SpecialOrthogonal<N> {
     ///   and (I-A)^{-1}(I+A) · (I+A)^{-1}(I-A) = (I-A)^{-1}(I-A) = I. ✓
     ///
     /// **When to use over exp:** The Cayley retraction avoids matrix exponential (no trig,
-    /// just a matrix solve), making it faster for large N where trig-based methods are expensive.
+    /// only a matrix solve) and is faster for large N where trig-based methods are expensive.
     /// For first-order optimization (gradient descent, CG), the retraction axioms are sufficient.
     ///
     /// **Limitation:** The Cayley map does not commute with exp: retract ≠ exp in general.
@@ -705,11 +705,11 @@ impl<const N: usize> Retraction for SpecialOrthogonal<N> {
         // For skew-symmetric Ω, (I - Ω/2) is guaranteed non-singular (its eigenvalues
         // are 1 ± iθ_k/2, all with positive real part, hence |·| ≥ 1 > 0).
         //
-        // We use try_inverse() instead of lu().solve() because try_inverse() works for
-        // generic const N without requiring the `Const<N>: ToTypenum` bound.
+        // try_inverse() is used because it works for generic const N without requiring
+        // the `Const<N>: ToTypenum` bound.
         let lhs_inv = lhs
             .try_inverse()
-            .expect("Cayley retraction: (I - Ω/2) is singular — should not occur for skew Ω");
+            .expect("Cayley retraction: (I - Ω/2) is singular; should not occur for skew Ω");
         let cayley = lhs_inv * rhs;
 
         // Step 4: Left-translate: retract(R, V) = R · cayley.
@@ -751,16 +751,16 @@ impl<const N: usize> Retraction for SpecialOrthogonal<N> {
         let m_plus_i = m + id; // (M + I)
         let m_minus_i = m - id; // (M - I)
 
-        // Step 3: Compute Ω/2 = (M + I)^{-1} (M - I), giving Ω = 2 (M+I)^{-1} (M-I).
+        // Step 3: Compute Ω/2 = (M + I)^{-1} (M - I), so Ω = 2 (M+I)^{-1} (M-I).
         // (M + I) is singular iff M has eigenvalue -1, i.e., Q is the "antipode" of R.
         //
-        // We use try_inverse() instead of lu().solve() for generic const N compatibility.
+        // try_inverse() is used for generic const N compatibility.
         let m_plus_i_inv = m_plus_i.try_inverse().ok_or_else(|| {
             #[cfg(feature = "alloc")]
             {
                 CartanError::NumericalFailure {
                     operation: "inverse_retract(SO(N))".to_string(),
-                    message: "matrix (M + I) is singular — Q may be at the Cayley cut locus of R \
+                    message: "matrix (M + I) is singular; Q may be at the Cayley cut locus of R \
                               (R^T Q has eigenvalue -1). Consider using log instead."
                         .to_string(),
                 }
@@ -782,7 +782,7 @@ impl<const N: usize> Retraction for SpecialOrthogonal<N> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Parallel transport — left-translation formula
+// Parallel transport: left-translation formula
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> ParallelTransport for SpecialOrthogonal<N> {
@@ -820,14 +820,14 @@ impl<const N: usize> ParallelTransport for SpecialOrthogonal<N> {
         //   = Q * (left-pulled body-frame vector at R)
         //   = re-expressed body-frame vector at Q
         //
-        // No intermediate quantities can fail here (it's just two matrix multiplications),
+        // No intermediate quantities can fail here (it is two matrix multiplications),
         // so we always return Ok.
         Ok(q * (p.transpose() * v))
     }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Connection — Riemannian Hessian
+// Connection: Riemannian Hessian
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> Connection for SpecialOrthogonal<N> {
@@ -886,7 +886,7 @@ impl<const N: usize> Connection for SpecialOrthogonal<N> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Curvature — bi-invariant metric gives constant K = 1/4
+// Curvature: bi-invariant metric gives constant K = 1/4
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> Curvature for SpecialOrthogonal<N> {
@@ -988,57 +988,10 @@ impl<const N: usize> Curvature for SpecialOrthogonal<N> {
         // Compute the commutator [Ω_U, Ω_V] = Ω_U Ω_V - Ω_V Ω_U.
         let bracket = omega_u * omega_v - omega_v * omega_u;
 
-        // Numerator: (1/4) ||[Ω_U, Ω_V]||² under the metric (1/2) tr(·^T ·).
-        // ||A||² = (1/2) tr(A^T A) = (1/2) tr(A^T A).
-        // So numerator = (1/4) * (1/2) * tr(bracket^T * bracket).
-        // But we need K = <R(U,V)V, U> / (||U||²||V||² - <U,V>²).
-        // <R(U,V)V, U>_R = (1/2) tr( (R(U,V)V)^T U )
-        //                = (1/2) tr( (-(1/4) R [[Ω_U, Ω_V], Ω_V])^T · (R Ω_U) )
-        //                = -(1/8) tr( [[Ω_U,Ω_V],Ω_V]^T Ω_U )
-        //
-        // This gets complicated. Let's use the standard formula from the default
-        // implementation (inherited from the Curvature trait) and override it.
-        //
-        // We use the formula: K(U,V) = <R(U,V)V, U> / (||U||²||V||² - <U,V>²)
-        // = -(1/4) <R [Ω_U, [Ω_V, Ω_V]], U> / (||U||²||V||² - <U,V>²)
-        // But [Ω_V, Ω_V] = 0, so R(U,V)V = -(1/4) R [Ω_U, [Ω_V, Ω_V]] = 0?
-        // No: the curvature tensor uses w = v in sectional curvature:
-        //   K(u,v) = <R(u,v)v, u> — NOTE: the third argument is v, not w.
-        //
-        // Let me re-derive using the correct notation:
-        //   R(U,V)V = -(1/4) R [Ω_U, [Ω_V, Ω_V]]
-        //            = -(1/4) R [Ω_U, 0] = 0  ← WRONG?
-        //
-        // Wait, I need to re-check. The formula is R(U,V)W = -(1/4) R [Ω_U, [Ω_V, Ω_W]].
-        // For sectional curvature K(U,V) = <R(U,V)V, U>, we have W = V:
-        //   R(U,V)V = -(1/4) R [Ω_U, [Ω_V, Ω_V]] = 0 ← still zero.
-        //
-        // The issue is the formula R(U,V)W = -(1/4) [X, [Y,Z]] is in Milnor's convention
-        // where {X, Y, Z} are LEFT-invariant vector fields on the Lie algebra (the body frame),
-        // not the tangent vectors directly. Let me verify by computing via the base trait.
-        //
-        // Use the default implementation (riemann_curvature then inner product).
-        // The default sectional_curvature in Curvature is:
-        //   let r_uvv = self.riemann_curvature(p, u, v, v);
-        //   let numerator = self.inner(p, u, &r_uvv);
-        //   denominator = ||u||²||v||² - <u,v>²;
-        //   return numerator / denominator;
-        //
-        // We'll use the alternative curvature formula:
-        //   <R(X,Y)Y, X> = (1/4) ||[Ω_X, Ω_Y]||²_F
-        //
-        // This is Milnor (1976), eq. (3.1): for bi-invariant metric,
-        //   sectional_curvature(X,Y) = (1/4) ||[ad_X Y]||² / (||X||²||Y||² - <X,Y>²)
-        //   where [ad_X Y] = [X, Y] as Lie algebra elements.
-        //
-        // In our notation: [Ω_U, Ω_V] is the Lie bracket, and
-        //   K(U,V) = (1/4) <[Ω_U, Ω_V], [Ω_U, Ω_V]>_I / (||U||²_R ||V||²_R - <U,V>²_R)
-        //          = (1/4) ||[Ω_U, Ω_V]||²_I / (||U||²_R ||V||²_R - <U,V>²_R)
-        //
-        // where <·,·>_I is the metric at the identity = (1/2) tr(Ω^T Ω).
-        //
-        // So: numerator = (1/4) * (1/2) tr(bracket^T bracket)
-        //     denominator = ||u||²_R ||v||²_R - <u,v>²_R
+        // Milnor (1976), eq. (3.1): for a bi-invariant metric,
+        //   K(U, V) = (1/4) ||[Ω_U, Ω_V]||²_I / (||U||²_R ||V||²_R - <U,V>²_R),
+        // where <·,·>_I = (1/2) tr(Ω^T Ω) is the metric at the identity and
+        // [Ω_U, Ω_V] is the Lie bracket of the body-frame representatives.
 
         // Numerator: (1/4) * (1/2) * tr(bracket^T * bracket) = (1/8) * ||bracket||_F²
         // (where ||A||_F² = tr(A^T A))
@@ -1178,7 +1131,7 @@ impl<const N: usize> GeodesicInterpolation for SpecialOrthogonal<N> {
 /// We track only the sign (not the magnitude), accumulating ±1 for each pivot.
 ///
 /// **Why implement manually?** nalgebra's `matrix.determinant()` requires `Const<N>: ToTypenum`,
-/// which is only available for concrete N values (N = 1..127) in nalgebra 0.33.x, not
+/// which is only available for specific N values (N = 1..127) in nalgebra 0.33.x, not
 /// for generic `const N` in an `impl<const N: usize>` block. This implementation uses
 /// only indexing and scalar arithmetic, working for any N.
 ///
@@ -1230,7 +1183,7 @@ fn gauss_det_sign<const N: usize>(a: &SMatrix<Real, N, N>) -> Real {
             det_sign = -det_sign;
         }
 
-        // The pivot element is now mat[col][col].
+        // The pivot element is mat[col][col].
         // Accumulate its sign into det_sign.
         if mat[col][col] < 0.0 {
             det_sign = -det_sign;
@@ -1403,17 +1356,16 @@ mod tests {
     use rand::rngs::SmallRng;
 
     // ── Tolerances ─────────────────────────────────────────────────────────────
-    // TIGHT: 1e-12  — for roundtrip tests where both exp and log are applied
-    // MED:   1e-8   — for tests involving numerical projections (SVD, QR)
-    // LOOSE: 1e-6   — for tests with accumulated floating-point operations
+    // TIGHT: 1e-12, for roundtrip tests where both exp and log are applied
+    // MED:   1e-8,  for tests involving numerical projections (SVD, QR)
+    // LOOSE: 1e-6,  for tests with accumulated floating-point operations
 
     const TIGHT: Real = 1e-12;
     const MED: Real = 1e-8;
 
     /// Create a deterministic RNG seeded at 42 for reproducible tests.
     ///
-    /// We use `SmallRng` from the `rand` crate (already a workspace dependency)
-    /// rather than `rand_chacha` to avoid adding a new dependency.
+    /// `SmallRng` comes from the `rand` crate, an existing workspace dependency.
     fn rng() -> SmallRng {
         SmallRng::seed_from_u64(42)
     }
@@ -1431,7 +1383,7 @@ mod tests {
             label,
             orth_err
         );
-        // Use gauss_det_sign() instead of r.determinant() since the latter requires
+        // Use gauss_det_sign() since r.determinant() requires
         // `Const<N>: ToTypenum` which is not available for generic const N in test helpers.
         let det_approx = gauss_det_sign(r);
         let det_err = (det_approx - 1.0).abs();

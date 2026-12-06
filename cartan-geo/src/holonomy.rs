@@ -357,7 +357,7 @@ mod tests {
 
     #[test]
     fn scan_disclinations_planted_defect() {
-        // Construct a genuine +1/2 disclination in a 2x2 grid (one plaquette).
+        // Construct a +1/2 disclination in a 2x2 grid (one plaquette).
         //
         // For a +1/2 disclination the director rotates by pi as you traverse the
         // plaquette loop. We model this with pure z-axis rotations:
@@ -367,7 +367,7 @@ mod tests {
         //
         // The CCW loop (0,0)->(1,0)->(1,1)->(0,1)->(0,0) accumulates
         // four edge transitions of rot_z(pi/4) each (the last one via D2 gauge
-        // fixing), giving holonomy = rot_z(pi) -- a pi rotation, i.e., a +1/2
+        // fixing). The holonomy is rot_z(pi), a pi rotation, i.e., a +1/2
         // disclination charge.
         //
         // Vertex linear index: i*ny + j = i*2 + j for ny=2.

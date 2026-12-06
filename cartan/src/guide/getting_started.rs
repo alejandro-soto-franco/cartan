@@ -23,7 +23,7 @@
 //! // Walk along the geodesic leaving p with velocity v.
 //! let q = s2.exp(&p, &v);
 //!
-//! // Recover the velocity that carries p to q.
+//! // Recover the velocity that takes p to q.
 //! let v_back = s2.log(&p, &q).unwrap();
 //! assert!((v - v_back).norm() < 1e-10);
 //!
@@ -37,7 +37,7 @@
 //! assert!((s2.sectional_curvature(&p, &v, &w) - 1.0).abs() < 1e-9);
 //! ```
 //!
-//! ## exp and log are inverses, within the injectivity radius
+//! ## Exp and log as inverses inside the injectivity radius
 //!
 //! `log` returns a [`Result`] because it fails past the cut locus, where the
 //! minimising geodesic stops being unique. On a sphere that is the antipode:

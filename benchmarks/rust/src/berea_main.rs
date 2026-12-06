@@ -18,8 +18,8 @@
 //! |---|---|---|
 //! | Drained K @ 10 MPa | 6.6 GPa | Hart 1995 (laboratory measurement) |
 //! | FEM-computed K @ ϕ=0.22 | ≈ 13.0 GPa | Arns et al. 2002 |
-//! | Hashin-Shtrikman lower bound | computed | Hashin-Shtrikman 1963 |
-//! | Hashin-Shtrikman upper bound | computed | Hashin-Shtrikman 1963 |
+//! | Hashin–Shtrikman lower bound | computed | Hashin–Shtrikman 1963 |
+//! | Hashin–Shtrikman upper bound | computed | Hashin–Shtrikman 1963 |
 //!
 //! The benchmark emits a JSON summary: each cartan scheme's predicted K and μ,
 //! the HS envelope, the comparison against measured/FEM targets, and the

@@ -6,7 +6,7 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum PaticError {
     /// The rotor connection does not lift consistently: the product of the
-    /// three edge rotors around a triangle is -1 rather than +1. This is the
+    /// three edge rotors around a triangle is -1. This is the
     /// discrete appearance of a non-vanishing second Stiefel-Whitney class.
     #[error("inconsistent spin lift: triangle {triangle} has holonomy -1")]
     InconsistentSpinLift { triangle: usize },

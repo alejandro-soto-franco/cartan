@@ -4,9 +4,9 @@
 //!
 //! The crate builds on `no_std` targets with `default-features = false,
 //! features = ["alloc"]`. One numerical behaviour differs at that tier:
-//! `SelfConsistent` damps its fixed-point iteration linearly rather than along
-//! SPD geodesics, because the geodesic step needs an eigen decomposition that
-//! requires std. It converges to the same fixed point, more slowly.
+//! `SelfConsistent` damps its fixed-point iteration linearly, because the geodesic
+//! step along SPD geodesics needs an eigen decomposition that requires std. It
+//! converges to the same fixed point, more slowly.
 //!
 //! `full-field`, `stochastic` and `gpu-fft` all require std.
 

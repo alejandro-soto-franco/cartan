@@ -1,4 +1,4 @@
-//! Penny-shaped crack: vanishingly oblate spheroid + Budiansky-O'Connell density ε = n·a³.
+//! Penny-shaped crack: vanishingly oblate spheroid + Budiansky–O'Connell density ε = n·a³.
 
 use crate::{
     error::HomogError,
@@ -17,7 +17,7 @@ pub struct PennyCrack {
 impl PennyCrack {
     pub fn new(normal: Unit<Vector3<f64>>, density: f64) -> Self {
         // tiny_aspect: default 1e-3, the standard penny-crack convention
-        // (spheroidal(1e-3)). Smaller values reproduce the Kachanov/Budiansky-O'Connell
+        // (spheroidal(1e-3)). Smaller values reproduce the Kachanov/Budiansky–O'Connell
         // limit more faithfully but cause conditioning issues in I + P:(δC)^{-1}
         // near the void limit. 1e-3 is a pragmatic compromise.
         Self {

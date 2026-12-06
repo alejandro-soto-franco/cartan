@@ -14,13 +14,13 @@
 //!
 //! ## Algorithm
 //!
-//! We integrate the Jacobi ODE using a 4th-order Runge-Kutta scheme on the
+//! We integrate the Jacobi ODE using a 4th-order Runge–Kutta scheme on the
 //! *tangent* bundle. The state is (J, J') in T_{gamma(t)} M × T_{gamma(t)} M.
 //!
 //! Because we work in ambient (extrinsic) coordinates and the Curvature trait
 //! gives us R(u,v)w directly, we can integrate without explicitly constructing
 //! the Levi-Civita connection. The covariant derivative is approximated by the
-//! ambient derivative followed by tangent projection — exact for submanifolds
+//! ambient derivative followed by tangent projection, exact for submanifolds
 //! of Euclidean space (sphere, Grassmann, SPD, SO(N)).
 //!
 //! ## Limitations
@@ -56,13 +56,13 @@ pub struct JacobiResult<T> {
 }
 
 #[cfg(feature = "alloc")]
-/// Integrate a Jacobi field along a geodesic using 4th-order Runge-Kutta.
+/// Integrate a Jacobi field along a geodesic using 4th-order Runge–Kutta.
 ///
 /// # Arguments
 ///
 /// - `geodesic`: The base geodesic gamma(t) = Exp_p(t * v).
-/// - `j0`: Initial value J(0) — a tangent vector at gamma(0).
-/// - `j0_dot`: Initial covariant velocity J'(0) — a tangent vector at gamma(0).
+/// - `j0`: Initial value J(0), a tangent vector at gamma(0).
+/// - `j0_dot`: Initial covariant velocity J'(0), a tangent vector at gamma(0).
 /// - `n_steps`: Number of integration steps on [0, 1].
 ///
 /// # Returns
@@ -101,8 +101,8 @@ where
     let mut j = j0;
     let mut j_dot = j0_dot;
 
-    // The endpoint of one step is the base point of the next, so it is reused
-    // rather than recomputed. Evaluating the geodesic means an
+    // The endpoint of one step is the base point of the next, so it is reused.
+    // Evaluating the geodesic means an
     // exponential map, which on SPD or SO(N) is the most expensive call in the
     // loop; the previous form paid for it twice per step.
     //
@@ -179,7 +179,7 @@ where
 /// Integrate a Jacobi field along an **arbitrary base curve** using RK4.
 ///
 /// The Jacobi equation `D²J/dt² + R(J, γ') γ' = 0` holds for any smooth
-/// curve `γ`, not only geodesics. This lets Jacobi-field integration ride
+/// curve `γ`, geodesics included. This lets Jacobi-field integration ride
 /// on an SDE path from `cartan-stochastic::stochastic_development` or any
 /// piecewise-linear trajectory on `M`.
 ///

@@ -12,7 +12,7 @@
 //! - [`SpecialOrthogonal<N>`] -- SO(N) with bi-invariant metric
 //! - [`SpecialEuclidean<N>`] -- SE(N) with product metric
 //! - [`Corr<N>`] -- Corr(N) correlation matrices with Frobenius metric (flat)
-//! - [`Spd<N>`] -- SPD(N) with affine-invariant metric (Cartan-Hadamard)
+//! - [`Spd<N>`] -- SPD(N) with affine-invariant metric (Cartan–Hadamard)
 //! - [`Grassmann<N, K>`] -- Gr(N, K) with canonical metric
 //!
 //! ## no_std support

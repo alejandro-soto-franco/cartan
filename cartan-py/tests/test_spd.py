@@ -129,7 +129,7 @@ class TestSPDDist:
 
 class TestSPDCurvature:
     def test_nonpositive_sectional_curvature(self):
-        """SPD is a Cartan-Hadamard manifold: sectional curvature <= 0."""
+        """SPD is a Cartan–Hadamard manifold: sectional curvature <= 0."""
         m = cartan.SPD(2)
         p = np.eye(2)
         # Symmetric tangent vectors (traceless, symmetric)

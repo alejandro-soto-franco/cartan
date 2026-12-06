@@ -33,7 +33,7 @@ ECHOES (Jean-François Barthélémy's C++/Python library, Zenodo DOI
 | Max \|rel err\| | 5.02e-04 |
 | Cases with \|rel err\| > 1e-6 | 10 (all DIFF: formulation variant, see below) |
 
-**Hashin-Shtrikman envelope check:** all 60 sphere/Order2 cases from the
+**Hashin–Shtrikman envelope check:** all 60 sphere/Order2 cases from the
 interaction-corrected scheme set (`MT, SC, ASC, MAX, PCW, DIFF`) respect the
 two-phase HS bounds to machine precision. Voigt / Reuss / Dilute are
 explicitly broader and excluded from the envelope check.
@@ -49,8 +49,8 @@ branch and brings cartan's ASC into exact agreement with ECHOES.
 ECHOES's DIFF converge to *different* fixed points (e.g. at φ=0.4 for sphere
 Order2: cartan 1.98418, ECHOES 1.98351). The gap is step-size-independent
 (verified up to n_steps=100,000), so it's a formulation difference: cartan
-implements the Roscoe-Brinkman ODE `dC/df = (1/(1-f))·(C_1 - C) : A_r`,
-ECHOES appears to use a Norris-Davies dual variant on compliances when the
+implements the Roscoe–Brinkman ODE `dC/df = (1/(1-f))·(C_1 - C) : A_r`,
+ECHOES appears to use a Norris–Davies dual variant on compliances when the
 inclusion is softer than the matrix. Max residual ~5e-4 relative.
 
 ## Reproducing
@@ -71,7 +71,7 @@ python analyze_homog.py \
     --echoes ../results/homog_echoes.jsonl \
     --out-dir ../figures/out
 
-# 4. Hashin-Shtrikman envelope check.
+# 4. Hashin–Shtrikman envelope check.
 python validate_bounds.py \
     --cartan ../results/homog_cartan.jsonl \
     --echoes ../results/homog_echoes.jsonl
@@ -86,13 +86,13 @@ Outputs:
 
 ## Real-data references used
 
-- **Hashin-Shtrikman bounds** (Hashin & Shtrikman 1963, Milton 2002 Ch. 23):
+- **Hashin–Shtrikman bounds** (Hashin & Shtrikman 1963, Milton 2002 Ch. 23):
   the tightest two-phase isotropic bounds, derived from variational principles.
   Any valid interaction-corrected scheme must fall within them.
-- **Analytic Mori-Tanaka formula** (sphere in iso matrix):
+- **Analytic Mori–Tanaka formula** (sphere in iso matrix):
   `k_eff = k_0 (1 + 3·f·Δk / (3k_0 + (1-f)·Δk))`. Used in unit tests for
   cartan's MT and as a cross-check against ECHOES.
-- **Budiansky-O'Connell 1976** penny-crack effective moduli: informs the
+- **Budiansky–O'Connell 1976** penny-crack effective moduli: informs the
   capstone pipeline's crack-induced anisotropy assertion (separate from this
   timing benchmark).
 

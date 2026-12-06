@@ -462,7 +462,7 @@ pub fn pcg_amg(
     })
 }
 
-/// Solve ladder: Jacobi-PCG -> ILU(0)-PCG -> AMG-PCG -> dense LU.
+/// Solve sequence: Jacobi-PCG -> ILU(0)-PCG -> AMG-PCG -> dense LU.
 /// Each step is tried in turn with the given `tol`/`max_iter`.
 pub fn solve_with_fallback(
     a: &CscMatrix<f64>,

@@ -23,7 +23,7 @@
 //! equal to π (half-turn). These are the matrices where the logarithm is either
 //! undefined or non-unique.
 //!
-//! - SO(2): no cut locus (S¹ is a group but the logarithm wraps — we return the
+//! - SO(2): no cut locus (S¹ is a group but the logarithm wraps; we return the
 //!   principal value θ ∈ (-π, π]).
 //! - SO(3): cut locus = rotations by exactly π (any axis). The log is undefined
 //!   because the geodesic from I to R is not unique.
@@ -171,7 +171,7 @@ fn log_rodrigues<const N: usize>(
     let cos_theta = ((r.trace() - 1.0) / 2.0).clamp(-1.0, 1.0);
     let theta = cos_theta.acos(); // θ ∈ [0, π]
 
-    // Step 2: Taylor branch — θ near 0 (identity-like rotation).
+    // Step 2: Taylor branch: θ near 0 (identity-like rotation).
     if theta < 1e-7 {
         // At θ → 0, Rodrigues' formula degenerates gracefully:
         //   Ω = (R - R^T) / 2 = skew(R)
@@ -180,7 +180,7 @@ fn log_rodrigues<const N: usize>(
         return Ok((r - r.transpose()) * 0.5);
     }
 
-    // Step 3: Cut locus branch — θ near π (half-turn).
+    // Step 3: Cut locus branch: θ near π (half-turn).
     // When θ is within 1e-7 of π, the formula coefficient θ/(2 sin θ)
     // diverges (sin(π) = 0), and the geodesic is non-unique.
     let pi: Real = core::f64::consts::PI;
@@ -294,12 +294,12 @@ fn log_normal<const N: usize>(r: &SMatrix<Real, N, N>) -> Result<SMatrix<Real, N
     let (v, lambda) = crate::util::eig::sym_eigen_s(&s);
 
     // Both the cosine and the sine of each angle, read off the two parts of R
-    // rather than derived from one another.
+    // independently.
     //
     // `A` acts on the invariant 2-plane of `θ_k` as the rotation generator
     // scaled by `sin θ_k`, so `||A v_k|| = |sin θ_k|` for a unit eigenvector
-    // `v_k` of `S`. Taking the sine this way rather than as
-    // `sin(arccos(λ_k))` is what makes the formula usable near a half-turn:
+    // `v_k` of `S`. Taking the sine this way makes the formula usable near a
+    // half-turn, unlike `sin(arccos(λ_k))`:
     // at `θ` close to `π`, `arccos` amplifies the error in `λ_k` by
     // `1 / sin θ`, and the `θ / sin θ` factor then amplifies it again by the
     // same amount. Measuring the sine directly costs one N x N product and
@@ -330,8 +330,8 @@ fn log_normal<const N: usize>(r: &SMatrix<Real, N, N>) -> Result<SMatrix<Real, N
             });
         }
 
-        // θ / sin θ, from the sine that was measured rather than a second one
-        // recovered from θ, so the ratio stays consistent with `A` itself.
+        // θ / sin θ, from the sine that was measured,
+        // so the ratio stays consistent with `A` itself.
         factors[k] = if theta < 1e-4 {
             theta_over_sin(theta)
         } else {
@@ -440,7 +440,7 @@ mod tests {
     /// We use a small angle (||Ω|| ≈ 0.5) to stay well away from the cut locus.
     #[test]
     fn test_log_roundtrip_exp_log_3d() {
-        // hat([0.1, 0.2, 0.3]) — axis-angle with ||axis|| ≈ 0.374 rad
+        // hat([0.1, 0.2, 0.3]): axis-angle with ||axis|| ≈ 0.374 rad
         let omega = hat3(0.1, 0.2, 0.3);
         let r = matrix_exp_skew(&omega);
         let omega_recovered = matrix_log_orthogonal(&r).expect("log should succeed");
@@ -503,12 +503,12 @@ mod tests {
         assert!(err < MED, "N=4: exp(log(R)) ≠ R: error = {:.2e}", err);
     }
 
-    /// Two Householder reflections, giving a matrix orthogonal to machine
+    /// Two Householder reflections give a matrix orthogonal to machine
     /// precision with determinant +1.
     ///
     /// Conjugating by an exactly orthogonal `Q` lets a test state the answer
     /// in closed form, so the accuracy of the logarithm is measured on its
-    /// own rather than through `matrix_exp_skew`.
+    /// own, independent of `matrix_exp_skew`.
     fn householder_pair<const N: usize>(seed: usize) -> SMatrix<Real, N, N> {
         let reflect = |off: usize| -> SMatrix<Real, N, N> {
             let mut v = SVector::<Real, N>::zeros();

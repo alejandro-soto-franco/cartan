@@ -1,4 +1,4 @@
-//! # Fields: discrete exterior calculus
+//! # Discrete exterior calculus on fields
 //!
 //! Where [`optimisation`](super::optimisation) works with single points, this
 //! layer works with functions defined over a whole mesh. `cartan-dec`
@@ -6,9 +6,9 @@
 //! simplicial complex.
 //!
 //! The exterior derivative is purely combinatorial: it encodes the boundary map
-//! and knows nothing about the metric. The Hodge star carries all the geometry,
-//! as a ratio of dual to primal volumes. Splitting them this way is what makes
-//! the discretisation work on a curved mesh without extra machinery.
+//! and knows nothing about the metric. The Hodge star holds all the geometry as a
+//! ratio of dual to primal volumes. This split lets the discretisation work on a
+//! curved mesh without extra machinery.
 //!
 //! ```
 //! use cartan::dec::{ExteriorDerivative, HodgeStar, Operators};
@@ -21,16 +21,15 @@
 //! let ext = ExteriorDerivative::from_mesh_sparse(&mesh);
 //!
 //! // d compose d = 0 holds exactly, to machine precision, because it is a
-//! // statement about the topology rather than about the geometry.
+//! // statement about the topology only.
 //! assert!(ext.check_exactness() < 1e-13);
 //! ```
 //!
-//! ## The Laplacian
+//! ## Laplacian
 //!
-//! `Operators` assembles the scalar Laplace-Beltrami operator as
+//! `Operators` assembles the scalar Laplace–Beltrami operator as
 //! `star0^-1 d0^T diag(star1) d0`, the standard cotangent-weight Laplacian.
-//! Constants are in its kernel, which is the discrete statement that a constant
-//! function has no curvature of its own.
+//! Constants lie in its kernel: a constant function has no curvature of its own.
 //!
 //! ```
 //! use cartan::dec::Operators;
@@ -52,6 +51,6 @@
 //! ## Sparse storage
 //!
 //! Operators are `nalgebra_sparse::CscMatrix`. Column-major storage suits the
-//! matvec used throughout, which accumulates `y += A[:, j] * x[j]`. The same
+//! matvec used throughout, `y += A[:, j] * x[j]`. The same
 //! type is used by `cartan-io` and `cartan-maxwell`, so the layers compose
 //! without conversion.

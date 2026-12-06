@@ -9,12 +9,12 @@ Part of the [cartan](https://crates.io/crates/cartan) workspace.
 
 ## Overview
 
-`cartan-manifolds` provides const-generic manifold types that implement the
-trait hierarchy from `cartan-core`. All geometry uses `nalgebra` `SVector`
-and `SMatrix` types for statically-sized, stack-allocated storage. Manifold
-types are zero-sized; dimensions are checked at compile time.
+`cartan-manifolds` has const-generic manifold types implementing the trait
+hierarchy from `cartan-core`. Geometry uses `nalgebra` `SVector` and `SMatrix`
+types with static sizes and stack storage. Manifold types are
+zero-sized and the compiler checks dimensions.
 
-Available manifolds:
+The manifolds are:
 
 | Type | Space |
 |------|-------|
@@ -23,12 +23,12 @@ Available manifolds:
 | `SpecialOrthogonal<N>` | SO(N) with bi-invariant metric |
 | `SpecialEuclidean<N>` | SE(N) with product metric |
 | `Spd<N>` | SPD(N) with affine-invariant metric |
-| `SpdBuresWasserstein<N>` | SPD(N) with the Bures-Wasserstein metric |
+| `SpdBuresWasserstein<N>` | SPD(N) with the Bures–Wasserstein metric |
 | `Grassmann<N, K>` | Gr(N,K) with canonical metric |
 | `Corr<N>` | Correlation matrices with Frobenius metric |
 | `QTensor3` | Traceless symmetric Q-tensors in 3D |
 
-The crate also provides `FrameField3D` for director/frame-field operations.
+`FrameField3D` handles director and frame-field operations.
 
 ## Example
 
@@ -48,7 +48,7 @@ assert!(s2.check_point(&q).is_ok());
 
 Median nanoseconds per call on an AMD Ryzen 9 8940HX, from
 `cargo bench -p cartan-manifolds`. Ratios are against Manifolds.jl on identical
-inputs; see [CROSSLANG.md](../benchmarks/CROSSLANG.md) for the full comparison
+inputs. [CROSSLANG.md](../benchmarks/CROSSLANG.md) gives the full comparison
 and its caveats.
 
 | operation | size | cartan | vs Manifolds.jl |
@@ -68,18 +68,18 @@ Every operation is cross-validated against Manifolds.jl and geomstats on shared
 fixtures: 84 comparisons agree to better than 1e-12, worst 8.9e-14.
 
 `exp_into`, `log_into` and `transport_into` write into a caller-owned buffer
-and are worth up to 1.6x over the value-returning forms at larger ambient
+and run up to 1.6x faster than the value-returning forms at larger ambient
 dimension.
 
 ## no_std
 
-Disable default features and enable `alloc` for embedded targets. Some
-manifolds (`Spd`, `Corr`, `QTensor3`, `FrameField3D`) require `std`.
+For embedded targets, disable default features and enable `alloc`. `Spd`,
+`Corr`, `QTensor3` and `FrameField3D` require `std`.
 
 ```toml
 cartan-manifolds = { version = "0.9", default-features = false, features = ["alloc"] }
 ```
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

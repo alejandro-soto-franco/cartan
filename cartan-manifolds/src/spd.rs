@@ -35,9 +35,9 @@
 //!
 //! where lambda_i are the eigenvalues of P^{-1/2} Q P^{-1/2} (= gen. eigenvalues of Q, P).
 //!
-//! ## Geometry: Cartan-Hadamard manifold
+//! ## Geometry: Cartan–Hadamard manifold
 //!
-//! SPD(N) with the affine-invariant metric is a *Cartan-Hadamard manifold*:
+//! SPD(N) with the affine-invariant metric is a *Cartan–Hadamard manifold*:
 //!
 //! - Non-positive sectional curvature: K ≤ 0 everywhere.
 //! - Geodesically complete: the exponential map is a global diffeomorphism.
@@ -123,7 +123,7 @@ const MIN_EIG: Real = 1e-8;
 /// The manifold of N×N symmetric positive definite matrices with the
 /// affine-invariant metric.
 ///
-/// SPD(N) is a Cartan-Hadamard manifold: non-positive sectional curvature,
+/// SPD(N) is a Cartan–Hadamard manifold: non-positive sectional curvature,
 /// globally defined exponential map, no cut locus. The geodesic between
 /// any two points is unique.
 ///
@@ -194,13 +194,13 @@ fn transport_op<const N: usize>(
 ///
 /// Both the exponential and the logarithm conjugate by an inverse square root
 /// of `P`. The affine-invariant formulae hold for *any* factor `A` with
-/// `P = A A^T`, not only the symmetric root: writing `A = P^{1/2} R` with `R`
+/// `P = A A^T`, the symmetric root included: writing `A = P^{1/2} R` with `R`
 /// orthogonal, `R` passes through `log` and `exp` unchanged because
 /// `log(R^T X R) = R^T log(X) R`, and cancels against `R^T` on the other side.
 ///
 /// So the symmetric root can be replaced by a Cholesky factor, trading a full
 /// eigendecomposition for a Cholesky and two triangular solves. That leaves
-/// one eigendecomposition per call instead of two.
+/// one eigendecomposition per call.
 ///
 /// Returns `None` if `P` is not positive definite enough for the solves, which
 /// leaves the caller to fall back to the symmetric-root path.
@@ -211,7 +211,7 @@ fn cholesky_congruence<const N: usize>(
     let a = l.solve_lower_triangular(x)?;
     let m = l.solve_lower_triangular(&a.transpose())?;
     // Symmetric in exact arithmetic; the eigensolvers assume it, so the
-    // rounding asymmetry is removed rather than left to them.
+    // rounding asymmetry is removed first.
     Some(sym_symmetrize(&m))
 }
 
@@ -231,7 +231,7 @@ impl<const N: usize> Manifold for Spd<N> {
         N * N
     }
 
-    /// Injectivity radius: ∞ (Cartan-Hadamard manifold, no cut locus).
+    /// Injectivity radius: ∞ (Cartan–Hadamard manifold, no cut locus).
     fn injectivity_radius(&self, _p: &Self::Point) -> Real {
         Real::INFINITY
     }
@@ -255,7 +255,7 @@ impl<const N: usize> Manifold for Spd<N> {
     /// matrix to read its trace.
     ///
     /// A `P` too close to singular to factor falls back to the spectral
-    /// inverse, which floors small eigenvalues rather than failing.
+    /// inverse. That inverse floors small eigenvalues.
     fn inner(&self, p: &Self::Point, u: &Self::Tangent, v: &Self::Tangent) -> Real {
         if let Some(chol) = p.cholesky() {
             let l = chol.l();
@@ -265,7 +265,7 @@ impl<const N: usize> Manifold for Spd<N> {
         }
 
         // tr(AB) needs only the diagonal of the product, so the two halves are
-        // formed and contracted rather than multiplied out.
+        // formed and contracted.
         let p_inv = sym_inv(p);
         (p_inv * u).dot(&(p_inv * v).transpose())
     }
@@ -292,7 +292,7 @@ impl<const N: usize> Manifold for Spd<N> {
     /// `sym_log`, so a point that has lost positive-definiteness to roundoff
     /// degrades the same way it would through the general path.
     ///
-    /// SPD(N) is a Cartan-Hadamard manifold with empty cut locus, so this is
+    /// SPD(N) is a Cartan–Hadamard manifold with empty cut locus, so this is
     /// defined for every pair and fails only if `P` is not positive definite.
     fn dist(&self, p: &Self::Point, q: &Self::Point) -> Result<Real, CartanError> {
         let chol = p.cholesky().ok_or_else(|| {
@@ -376,7 +376,7 @@ impl<const N: usize> Manifold for Spd<N> {
     /// Log_P(Q) = P^{1/2} log(P^{-1/2} Q P^{-1/2}) P^{1/2}
     /// ```
     ///
-    /// Globally defined: SPD(N) is a Cartan-Hadamard manifold (no cut locus).
+    /// Globally defined: SPD(N) is a Cartan–Hadamard manifold (no cut locus).
     fn log(&self, p: &Self::Point, q: &Self::Point) -> Result<Self::Tangent, CartanError> {
         // Log_P(Q) = L log(L^{-1} Q L^{-T}) L^T with P = L L^T; see
         // `cholesky_congruence` for why any factor of P will do.
@@ -395,7 +395,7 @@ impl<const N: usize> Manifold for Spd<N> {
 
     /// Project ambient matrix onto T_P SPD(N): symmetrize.
     ///
-    /// T_P SPD(N) = Sym(N) (all symmetric matrices). Projection is just
+    /// T_P SPD(N) = Sym(N) (all symmetric matrices). Projection is
     /// (V + V^T) / 2.
     fn project_tangent(&self, _p: &Self::Point, v: &Self::Tangent) -> Self::Tangent {
         sym_symmetrize(v)
@@ -501,7 +501,7 @@ impl<const N: usize> Manifold for Spd<N> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> Retraction for Spd<N> {
-    /// Retraction: Exp_P(V) — the affine-invariant geodesic exponential.
+    /// Retraction: Exp_P(V), the affine-invariant geodesic exponential.
     ///
     /// Using exp as the retraction makes `retract`/`inverse_retract` a
     /// consistent inverse pair (retract = exp, inverse_retract = log),
@@ -512,7 +512,7 @@ impl<const N: usize> Retraction for Spd<N> {
 
     /// Inverse retraction: Log_P(Q).
     ///
-    /// On a Cartan-Hadamard manifold, Log is globally defined, so this
+    /// On a Cartan–Hadamard manifold, Log is globally defined, so this
     /// always succeeds.
     fn inverse_retract(
         &self,
@@ -712,10 +712,9 @@ mod tests {
         SMatrix::<Real, 3, 3>::from_row_slice(&[3.0, 1.0, 0.5, 1.0, 4.0, 1.5, 0.5, 1.5, 2.5])
     }
 
-    /// `exp` and `log` factor P by Cholesky rather than by its symmetric
-    /// square root. That is a different factor, justified by the congruence
-    /// argument on `cholesky_congruence`, so it is checked against the formula
-    /// it replaced rather than left to the round-trip tests.
+    /// `exp` and `log` factor P by Cholesky. That factor differs from the symmetric
+    /// square root and is justified by the congruence argument on `cholesky_congruence`,
+    /// so it is checked against the formula it replaced.
     #[test]
     fn test_exp_log_match_symmetric_root_formula() {
         use crate::util::sym::sym_sqrt_pair;
@@ -775,8 +774,7 @@ mod tests {
 
     /// `dist` has a specialised implementation that never forms the matrix
     /// logarithm. This pins it to the definition it replaced,
-    /// `d(P, Q) = ||Log_P(Q)||_P`, so a divergence fails loudly rather than
-    /// silently returning a slightly different metric.
+    /// `d(P, Q) = ||Log_P(Q)||_P`, so a divergence fails loudly.
     #[test]
     fn test_dist_matches_norm_of_log() {
         use rand::SeedableRng;
@@ -805,7 +803,7 @@ mod tests {
 
     /// The affine-invariant distance is symmetric and vanishes only on the
     /// diagonal. A formula built from one operand's Cholesky factor could
-    /// plausibly break symmetry, so it is checked rather than assumed.
+    /// plausibly break symmetry, so it is checked.
     #[test]
     fn test_dist_symmetric_and_zero_on_diagonal() {
         let m = Spd::<3>;

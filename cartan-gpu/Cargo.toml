@@ -1,6 +1,6 @@
 [package]
 name = "cartan-gpu"
-description = "Portable GPU compute primitives for the cartan ecosystem: wgpu device/buffer/kernel abstractions. FFT lives in the standalone gpufft crate (re-exported via the `fft` feature)."
+description = "wgpu device, buffer and kernel primitives for cartan. FFT lives in the gpufft crate, re-exported by the `fft` feature."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

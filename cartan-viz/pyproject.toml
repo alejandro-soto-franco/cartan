@@ -1,7 +1,7 @@
 [project]
 name = "cartan-viz"
 version = "0.1.0"
-description = "Flowforms-style dashboard visualization for cartan run directories"
+description = "Dashboard video renderer for cartan run directories"
 requires-python = ">=3.13"
 dependencies = [
     "pyvista>=0.48",

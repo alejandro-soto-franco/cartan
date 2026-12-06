@@ -5,7 +5,7 @@
 //! Geodesic computation and geometric tools for the cartan library.
 //!
 //! This crate provides higher-level geometric utilities built on top of
-//! the `Manifold` trait from `cartan-core` and the concrete manifolds from
+//! the `Manifold` trait from `cartan-core` and the manifolds from
 //! `cartan-manifolds`. It focuses on *global* geometry: geodesic curves,
 //! curvature queries, and Jacobi field integration.
 //!
@@ -16,7 +16,7 @@
 //! | [`geodesic`] | `Geodesic<M>` -- parameterized geodesic, sampling, two-point construction |
 //! | [`curvature`] | `CurvatureQuery<M>` -- sectional, Ricci, scalar curvature at a point |
 //! | [`jacobi`] | `integrate_jacobi` -- RK4 Jacobi field ODE integration |
-//! | [`chern_simons`] | `U1Connection`, `Su2Connection` -- Chern-Simons 3-form density and box integration |
+//! | [`chern_simons`] | `U1Connection`, `Su2Connection` -- Chern–Simons 3-form density and box integration |
 //!
 //! ## no_std support
 //!

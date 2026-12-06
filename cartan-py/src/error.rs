@@ -28,7 +28,7 @@ create_exception!(cartan, NumericalError, PyRuntimeError);
 // Raised when a point or tangent vector fails a manifold constraint.
 create_exception!(cartan, ValidationError, PyValueError);
 
-// Raised when an optimizer does not converge or line search fails.
+// Raised when an optimiser does not converge or line search fails.
 create_exception!(cartan, ConvergenceError, PyRuntimeError);
 
 // Raised for errors from discrete exterior calculus operations.

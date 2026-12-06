@@ -9,7 +9,7 @@ mod geo;
 mod holonomy;
 mod stochastic;
 
-/// cartan: Riemannian geometry, manifold optimization, and geodesic computation.
+/// cartan: Riemannian geometry, manifold optimisation, and geodesic computation.
 #[pymodule(gil_used = false)]
 fn cartan(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;

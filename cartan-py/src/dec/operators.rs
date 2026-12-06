@@ -215,13 +215,13 @@ impl PyHodgeStar {
 
 /// Assembled discrete differential operators for a flat 2D mesh.
 ///
-/// Contains the Laplace-Beltrami, Bochner, and Lichnerowicz Laplacians,
+/// Contains the Laplace–Beltrami, Bochner, and Lichnerowicz Laplacians,
 /// plus the underlying ExteriorDerivative and HodgeStar for lower-level use.
 ///
 /// Attributes
 /// ----------
 /// laplace_beltrami : ndarray, shape (n_vertices, n_vertices)
-///     Scalar Laplace-Beltrami matrix (cotangent-weight Laplacian).
+///     Scalar Laplace–Beltrami matrix (cotangent-weight Laplacian).
 ///
 /// # Examples
 ///
@@ -251,13 +251,13 @@ impl PyOperators {
         }
     }
 
-    /// Scalar Laplace-Beltrami matrix as a (n_vertices, n_vertices) float64 array.
+    /// Scalar Laplace–Beltrami matrix as a (n_vertices, n_vertices) float64 array.
     #[getter]
     pub fn laplace_beltrami<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray2<f64>> {
         dmatrix_to_pyarray(py, &csmat_to_dmatrix(&self.inner.laplace_beltrami))
     }
 
-    /// Apply the scalar Laplace-Beltrami operator to a 0-form.
+    /// Apply the scalar Laplace–Beltrami operator to a 0-form.
     ///
     /// Parameters
     /// ----------

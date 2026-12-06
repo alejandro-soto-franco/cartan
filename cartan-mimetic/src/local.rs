@@ -7,9 +7,9 @@ use crate::combinatorics::{form_indices, k_faces};
 
 /// A simplex, by the coordinates of its vertices in whatever space it sits in.
 ///
-/// The ambient dimension may exceed the simplex's own, which is the surface
-/// case: a triangle in three dimensions has a two-dimensional tangent space and
-/// the constant 1-forms on it span two dimensions rather than three. Everything
+/// The ambient dimension may exceed the simplex's own, as for a surface: a
+/// triangle in three dimensions has a two-dimensional tangent space and the
+/// constant 1-forms on it span two dimensions, not three. Everything
 /// below works in that tangent space, so the ambient dimension never enters the
 /// answer.
 #[derive(Debug, Clone)]
@@ -40,8 +40,8 @@ impl Simplex {
     /// An orthonormal basis of the tangent space, and the edge vectors from
     /// vertex zero expressed in it.
     ///
-    /// Gram-Schmidt on the edges out of the first vertex. A degenerate simplex,
-    /// whose edges do not span, returns `None` rather than a basis that silently
+    /// Gram–Schmidt on the edges out of the first vertex. A degenerate simplex,
+    /// whose edges do not span, returns `None`; no basis is returned that silently
     /// omits a direction.
     fn tangent_frame(&self) -> Option<DMatrix<f64>> {
         let n = self.dim();
@@ -94,7 +94,7 @@ impl Simplex {
     /// Row `f`, column `I` is the integral over the `f`-th k-face of the basis
     /// k-form `dx_I`, which for a constant form is its value on the face's
     /// k-vector divided by `k!`. The k-vector's components are the `k x k`
-    /// minors of the face's edge matrix, so this is exact rather than quadrature.
+    /// minors of the face's edge matrix, so this is exact and involves no quadrature.
     pub fn consistency(&self, k: usize) -> Option<Consistency> {
         let n = self.dim();
         if k > n {
@@ -144,7 +144,7 @@ impl DiagonalStar {
         self.residual < 1e-10
     }
 
-    /// Whether every entry is positive, which a stable star needs.
+    /// Whether every entry is positive. A stable star needs this.
     pub fn is_positive(&self) -> bool {
         self.entries.iter().all(|&x| x > 0.0)
     }
@@ -153,7 +153,7 @@ impl DiagonalStar {
     ///
     /// The two fail independently and for different reasons, so a caller
     /// deciding whether the cheap diagonal path is available on a given mesh
-    /// wants this rather than either alone.
+    /// needs both.
     pub fn is_usable(&self) -> bool {
         self.is_consistent() && self.is_positive()
     }

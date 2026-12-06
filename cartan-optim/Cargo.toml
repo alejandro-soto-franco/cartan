@@ -1,6 +1,6 @@
 [package]
 name = "cartan-optim"
-description = "Riemannian optimization algorithms for cartan: Riemannian gradient descent, conjugate gradient, trust region"
+description = "Riemannian optimisation for cartan: gradient descent, conjugate gradient, trust region and Fréchet mean"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

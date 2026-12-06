@@ -1,12 +1,12 @@
 //! Gradient flow of the p-atic functional.
 //!
 //! The state moves in `so(3)` and in the amplitudes. Rotor updates are a
-//! left multiplication by `exp(-dt xi)`, which is a unit rotor by
+//! left multiplication by `exp(-dt xi)`. That factor is a unit rotor by
 //! construction, so the admissible set `|R| = 1` is preserved to machine
-//! precision rather than by renormalising.
+//! precision without renormalising.
 //!
 //! Two integrators. The explicit one is cheap and conditionally stable, with
-//! its threshold measured rather than assumed. The discrete-gradient one
+//! its threshold measured. The discrete-gradient one
 //! satisfies `E^{n+1} - E^n = -dt |g_bar|^2` at any step size it solves, and
 //! takes a fixed-point solve per step.
 //!
@@ -15,13 +15,12 @@
 //! Both integrators here move the state down the gradient of `F`, and the
 //! identity is about that motion. It says nothing about a coupled run.
 //!
-//! The active stress is not a gradient of anything: it injects energy, which
-//! is what makes the system active. In [`crate::simulation`] the free energy
-//! is therefore no longer a Lyapunov function, and the governing statement
-//! becomes a balance rather than a decrease: at a steady state the power the
-//! active force does on the flow equals the viscous dissipation, which is what
-//! `power_input_equals_dissipation` measures. Reading the identity below as a
-//! guarantee about an active run is the mistake to avoid.
+//! The active stress is not a gradient of anything: it injects energy. In
+//! [`crate::simulation`] the free energy is therefore no longer a Lyapunov
+//! function, and the governing statement is a balance: at a steady state the
+//! power the active force does on the flow equals the viscous dissipation, as
+//! `power_input_equals_dissipation` measures. The identity below does not
+//! apply to an active run.
 
 use cartan_core::rotor::Rotor3;
 
@@ -87,12 +86,11 @@ impl ExplicitFlow {
 /// The discrete gradient `g_bar` is the midpoint gradient corrected along the
 /// step so that `<g_bar, delta> = E^{n+1} - E^n` exactly. The step
 /// `delta = -dt g_bar` then gives `E^{n+1} - E^n = -dt |g_bar|^2` at any step
-/// size the fixed point reaches, rather than an estimate under a step
-/// restriction.
+/// size the fixed point reaches, with no step restriction.
 ///
 /// This is a statement about the gradient flow of `F`. Activity is not a
-/// gradient and injects energy, so a coupled run obeys a balance instead; see
-/// the module documentation.
+/// gradient and injects energy, so a coupled run obeys a balance; see the
+/// module documentation.
 pub struct DiscreteGradientFlow {
     dt: f64,
     tol: f64,
@@ -111,7 +109,7 @@ impl DiscreteGradientFlow {
     /// The fixed point is on the step direction: propose one, retract by it,
     /// form the corrected discrete gradient, repeat. Plain Picard iteration
     /// contracts only for small `dt`, so the update is damped and the damping
-    /// halves on a retry, which is what makes the large-step cases converge.
+    /// halves on a retry. The retry makes the large-step cases converge.
     pub fn step(
         &self,
         energy: &Energy,

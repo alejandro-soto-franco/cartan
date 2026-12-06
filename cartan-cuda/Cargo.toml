@@ -40,7 +40,7 @@ default = ["harness"]
 
 # The CPU reference and its random batches. On by default so
 # `cargo oxide run cartan-cuda` needs no flags; turn it off to depend on the
-# library alone, which carries nothing beyond the cuda-oxide crates.
+# library alone, which depends on nothing beyond the cuda-oxide crates.
 harness = ["dep:cartan-core", "dep:cartan-manifolds", "dep:nalgebra", "dep:rand"]
 
 # The Hodge mass accuracy and throughput harness, which needs a mesh and the

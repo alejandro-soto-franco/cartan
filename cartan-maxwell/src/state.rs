@@ -31,7 +31,7 @@ impl MaxwellState {
     /// Synchronized half-step energy: U_sync = 1/2 (E_half^T M1 E_half + B^T M2 B),
     /// where E_half = 0.5 * (E^n + E^{n+1}) is the average of the electric field
     /// at two consecutive integer steps. This evaluates E and B at the same stagger
-    /// point as B (the half-integer step), giving a better-conserved diagnostic than
+    /// point as B (the half-integer step). It is better conserved than
     /// the cross-time energy from `energy()`.
     pub fn synchronized_energy(
         &self,

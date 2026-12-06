@@ -117,7 +117,7 @@ mod tests {
         // The CovLaplacian should give the NEGATIVE of the standard FD Laplacian.
         // FD: lap[v] = (sum_neighbors - 6*f_v) / dx^2  (negative-semidef)
         // Cov: lap[v] = sum_e (f_v - f_neighbor) / A_v  (positive-semidef)
-        // So CovLap = -FDLap / dx^2 * A_v... let me just check the sign and magnitude.
+        // The test checks the sign and magnitude of CovLap against -FDLap.
         let nx = 8;
         let dx = 0.5;
         let (transport, cov_lap) = cartesian_3d_connection(nx, nx, nx, dx);

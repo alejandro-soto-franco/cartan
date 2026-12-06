@@ -10,43 +10,43 @@ Part of the [cartan](https://crates.io/crates/cartan) workspace.
 ## Overview
 
 `cartan-maxwell` evolves the electromagnetic field on a background whose
-geometry changes with time. The background is prescribed rather than solved
-for, so this is Maxwell on a given spacetime, not Einstein-Maxwell.
+geometry changes with time. The background is prescribed and not solved
+for: this is Maxwell on a given spacetime.
 
-Geometry is represented by **squared edge lengths** (`MeshLengthsSq`), the Regge
-primitive. The per-cell metric is linear in them, so a prescribed metric
-evolution enters polynomially rather than through square roots, and indefinite
-signatures stay representable.
+Geometry is stored as squared edge lengths (`MeshLengthsSq`), the Regge
+primitive. The per-cell metric is linear in them. A prescribed metric evolution
+enters polynomially with no square roots and indefinite signatures stay
+representable.
 
-The FEEC layer comes from the upstream
+The FEEC layer uses the upstream
 [`formoniq`](https://crates.io/crates/formoniq) crates.
 
 ## Structure
 
-| Module | Role |
+| module | role |
 |---|---|
 | `driver` | prescribes the background: a metric as a function of time |
 | `evolver` | leapfrog Ampere and Faraday updates on that background |
 | `state` | field state as cochains |
 
-`FlrwDriver` supplies a Friedmann-Lemaitre-Robertson-Walker background, scaling
-its stored data by `a(t)^2`, since the data is squared lengths.
+`FlrwDriver` supplies a Friedmann–Lemaître–Robertson–Walker background. It
+scales its stored data by `a(t)^2` because the data is squared lengths.
 
 ## Ampere solve
 
-The metric moves every step, so the grade-1 Hodge mass moves with it. The
+The metric changes every step and the grade-1 Hodge mass changes with it. The
 evolver applies that mass in element form through
 [`cartan-matfree`](https://crates.io/crates/cartan-matfree) and solves with
-Jacobi-preconditioned conjugate gradients, rebuilding neither a sparse matrix
-nor a factorisation.
+Jacobi-preconditioned conjugate gradients. No sparse matrix or factorisation is
+rebuilt.
 
 A mass matrix is spectrally equivalent to its diagonal with a mesh-independent
-constant, so the iteration count stops growing once past the pre-asymptotic
-regime: 31 iterations at both 10,836 and 17,486 interior degrees of freedom.
+constant. The iteration count stops growing once past the pre-asymptotic
+regime, at 31 iterations at both 10,836 and 17,486 interior degrees of freedom.
 
-This replaced a dense Cholesky factorisation rebuilt on every step, which was
-cubic in the interior degree-of-freedom count and capped the reachable mesh.
-One Ampere solve, measured on a unit cube:
+A dense Cholesky factorisation rebuilt on every step was cubic in the interior
+degree-of-freedom count and capped the reachable mesh. Timings for one Ampere
+solve on a unit cube:
 
 | interior dofs | dense | matrix-free | speedup |
 |---:|---:|---:|---:|
@@ -61,13 +61,13 @@ and reached in about 31 iterations.
 
 ## Example
 
-See `examples/maxwell_record.rs`, which evolves a field on an expanding
-background and records it through `cartan-io` for ParaView.
+`examples/maxwell_record.rs` evolves a field on an expanding background and
+records it through `cartan-io` for ParaView.
 
 ```bash
 cargo run -p cartan-maxwell --example maxwell_record
 ```
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

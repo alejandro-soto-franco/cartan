@@ -17,7 +17,7 @@
 //!
 //! P1-FEM on a structured tet mesh of the slab (Kuhn triangulation). Uses the
 //! fullfield::cell_problem primitives for assembly and fullfield::solver for the
-//! linear solve (dense LU fallback for robustness under strong anisotropy).
+//! linear solve (dense LU fallback for strong anisotropy).
 
 use crate::{
     error::HomogError,

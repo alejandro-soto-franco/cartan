@@ -2,7 +2,7 @@
 //!
 //! Reproduces the blog's worked example: transversely isotropic fractured
 //! sandstone slab with depth-varying penny-crack density. Exercises the
-//! homogenisation stage with Mori-Tanaka and asserts ECHOES agreement + the
+//! homogenisation stage with Mori–Tanaka and asserts ECHOES agreement + the
 //! crack-induced anisotropy bound.
 //!
 //! ## Stages
@@ -15,9 +15,9 @@
 //!
 //! ## Assertions that run in v1
 //!
-//! - A1: Homogenisation agreement — d_AI(K_cartan(z), K_ECHOES(z)) < 1e-6 at
-//!   each sampled depth. Mori-Tanaka, penny-crack shape, iso matrix.
-//! - A4: Crack-induced anisotropy — k_xx(z) / k_zz(z) > 1 for non-zero density,
+//! - A1: Homogenisation agreement: d_AI(K_cartan(z), K_ECHOES(z)) < 1e-6 at
+//!   each sampled depth. Mori–Tanaka, penny-crack shape, iso matrix.
+//! - A4: Crack-induced anisotropy: k_xx(z) / k_zz(z) > 1 for non-zero density,
 //!   horizontal-dominant as expected for horizontal cracks.
 //!
 //! ## Assertions deferred to v1.1 (pending full-field mesh impl)
@@ -53,7 +53,7 @@ fn crack_density(z: f64) -> f64 {
 }
 
 /// RVE at depth z: isotropic matrix (k₀·I) + penny-crack phase with horizontal normal ẑ.
-/// Crack phase contribution is modelled via Mori-Tanaka with a spheroidal inclusion
+/// Crack phase contribution is modelled via Mori–Tanaka with a spheroidal inclusion
 /// of vanishing aspect; its "volume fraction" is a proxy for crack density.
 /// For a clean v1 assertion we use the Kachanov dilute approximation: fraction ≈ ρ.
 fn rve_at_depth(z: f64) -> Rve<Order2> {

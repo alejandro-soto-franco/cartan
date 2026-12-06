@@ -3,7 +3,7 @@
 //! Python wrapper for `cartan_manifolds::Spd<N>`.
 //!
 //! SPD(n) is the manifold of n x n symmetric positive-definite matrices.
-//! It is a Cartan-Hadamard manifold with nonpositive sectional curvature
+//! It is a Cartan–Hadamard manifold with nonpositive sectional curvature
 //! and infinite injectivity radius. Points are n x n matrices passed as
 //! 2-D numpy arrays. Supported sizes: 2 through 8.
 

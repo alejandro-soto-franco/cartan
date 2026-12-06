@@ -57,7 +57,7 @@ pub struct MaxwellEvolver<'d, D: MetricDriver> {
     d1t: CsrMatrix<f64>,        // its transpose, cached
     d2: Option<CsrMatrix<f64>>, // metric-free coboundary 2 -> 3 (None in 2D)
     /// The unconstrained grade-1 degrees of freedom. Purely topological, so it
-    /// survives every metric change and is built once.
+    /// is unchanged by any metric change and is built once.
     interior: Interior,
     dt: f64,
     t: f64,
@@ -208,7 +208,7 @@ impl<'d, D: MetricDriver> MaxwellEvolver<'d, D> {
     /// The synchronized energy U_sync = 1/2 (E_half^T M1_half E_half + B^T M2_half B)
     /// is evaluated at the half-step point (t + dt/2), where E_half = 0.5 * (E^n + E^{n+1})
     /// averages the electric field across the step. This places E and B at the same stagger
-    /// point, giving a better-conserved observable than the cross-time energy.
+    /// point. It is better conserved than the cross-time energy.
     ///
     /// The step itself is identical to `step()`.
     pub fn step_with_energy(&mut self, state: &mut MaxwellState, source: Option<&Cochain>) -> f64 {

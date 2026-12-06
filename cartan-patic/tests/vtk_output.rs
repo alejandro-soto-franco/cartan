@@ -95,7 +95,7 @@ fn the_collection_lists_every_frame() {
 }
 
 /// The director is a unit vector at every point, so a glyph filter scales it
-/// by the order rather than by an accidental length.
+/// by the order only.
 #[test]
 fn the_exported_director_is_a_unit_field() {
     let c = Complex3::cube_grid(2);

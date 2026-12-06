@@ -21,7 +21,7 @@
 //!
 //! ## Key differences from vector harness
 //!
-//! - Use `SMatrix<Real, N, N>` instead of `SVector<Real, N>`.
+//! - Points are `SMatrix<Real, N, N>`, where the vector harness uses `SVector<Real, N>`.
 //! - Random ambient matrices: `SMatrix::from_fn(|_, _| rng.sample(StandardNormal))`.
 //! - Norm/equality checks use the Frobenius norm `(a - b).norm()`.
 //! - The `v * scale` scalar multiplication is replaced by `v * scale` using SMatrix's
@@ -49,7 +49,7 @@ use cartan_core::*;
 use super::approx::*;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Internal assertion helper — matrix version
+// Internal assertion helper: matrix version
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Assert two N×N matrices are approximately equal, measured by Frobenius norm.
@@ -405,7 +405,7 @@ where
 /// where `q` is the destination point.
 ///
 /// Parallel transport is isometric: ||P_{p→q} u||_q = ||u||_p exactly.
-/// This is stricter than vector transport, which is only approximately isometric.
+/// Vector transport is only approximately isometric, so this test is stricter.
 pub fn test_matrix_parallel_transport<const N: usize, M>(manifold: &M, tol: Real, n_samples: usize)
 where
     M: Manifold<Point = SMatrix<Real, N, N>, Tangent = SMatrix<Real, N, N>> + ParallelTransport,
@@ -438,7 +438,7 @@ where
             manifold.transport(&p, &q, &w),
         ) {
             // -- Exact inner product preservation --
-            // <P(u), P(w)>_q = <u, w>_p exactly (not just approximately).
+            // <P(u), P(w)>_q = <u, w>_p exactly.
             let inner_before = manifold.inner(&p, &u, &w);
             let inner_after = manifold.inner(&q, &u_t, &w_t);
             assert_real_eq(
@@ -558,7 +558,7 @@ where
         );
 
         // -- First Bianchi identity: R(u,v)w + R(v,w)u + R(w,u)v = 0 --
-        // This is the algebraic Bianchi identity, which holds for any Levi-Civita connection.
+        // This is the algebraic Bianchi identity, valid for any Levi-Civita connection.
         let r_vwu = manifold.riemann_curvature(&p, &v, &w, &u);
         let r_wuv = manifold.riemann_curvature(&p, &w, &u, &v);
         let bianchi = r_uvw + r_vwu + r_wuv;

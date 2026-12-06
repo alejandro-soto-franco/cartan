@@ -9,8 +9,8 @@
 //! 2. For a degenerate initial condition (`J(0) = 0`, `J'(0) = 0`) the
 //!    Jacobi field must stay identically zero along the entire path.
 //! 3. For a short-horizon generic initial condition the Jacobi norm must
-//!    remain bounded (no blow-up) — the unit sphere has positive curvature
-//!    K = 1, which causes focusing rather than divergence.
+//!    remain bounded (no blow-up); the unit sphere has positive curvature
+//!    K = 1 and geodesics focus.
 
 use cartan_core::{Manifold, Real};
 use cartan_geo::integrate_jacobi_along_path;
@@ -74,7 +74,7 @@ fn jacobi_norm_bounded_on_short_horizon() {
     // on short horizons. Specifically, on a geodesic with unit speed, J
     // is dominated by cos(t)·J(0) + sin(t)·J'(0); for an SDE path the
     // same boundedness holds with a slightly larger amplification factor
-    // driven by the varying velocity. We check a loose 5× bound — a blow-up
+    // driven by the varying velocity. We check a loose 5× bound; a blow-up
     // would produce 10^5+ growth within 50 RK4 steps on any bug.
     let (s, path) = sphere_path(0xCAFE, 50, 0.002);
     let p0 = path[0];

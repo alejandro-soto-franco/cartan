@@ -5,15 +5,15 @@
 //! ## Design: type-erased ManifoldTag
 //!
 //! `cartan_geo::Geodesic<'a, M>` and `CurvatureQuery<'a, M>` both borrow the manifold
-//! by reference. PyO3 `#[pyclass]` types cannot hold borrows, so instead we store:
+//! by reference. PyO3 `#[pyclass]` types cannot hold borrows, so each wrapper stores:
 //!
 //! - A `ManifoldTag` enum that captures the manifold kind and dimension.
 //! - `base_data` / `velocity_data` / `point_data` as `Vec<f64>` in nalgebra
 //!   column-major order (the natural layout from `.iter().copied().collect()`).
 //!
 //! On every method call we reconstruct the concrete Rust type, build the geodesic
-//! or curvature query on the stack, and dispatch. This is a small allocation per
-//! call but avoids all lifetime headaches.
+//! or curvature query on the stack, and dispatch. The cost is a small allocation
+//! per call, and no lifetimes appear in the wrapper types.
 //!
 //! ## Storage convention for matrix manifolds
 //!
@@ -36,7 +36,7 @@ use crate::manifolds::spd::PySpd;
 use crate::manifolds::sphere::PySphere;
 
 // ---------------------------------------------------------------------------
-// ManifoldTag: carries type identity at runtime
+// ManifoldTag: type identity at runtime
 // ---------------------------------------------------------------------------
 
 /// Runtime tag that identifies a manifold type and its dimension.
@@ -144,7 +144,7 @@ fn extract_mat_n(arr: impl FlatF64, n: usize, name: &str) -> PyResult<Vec<f64>> 
 ///     geo = cartan.Geodesic(manifold, p, v)
 ///     geo = cartan.Geodesic.from_two_points(manifold, p, q)
 ///
-/// The velocity is NOT normalized. Setting `v = manifold.log(p, q)` produces
+/// The velocity is NOT normalised. Setting `v = manifold.log(p, q)` produces
 /// a geodesic with `geo.eval(0) == p` and `geo.eval(1) == q`.
 #[pyclass(name = "Geodesic", skip_from_py_object)]
 #[derive(Debug, Clone)]
@@ -1064,7 +1064,7 @@ impl PyJacobiResult {
 // integrate_jacobi pyfunction
 // ---------------------------------------------------------------------------
 
-/// Integrate a Jacobi field along a geodesic using 4th-order Runge-Kutta.
+/// Integrate a Jacobi field along a geodesic using 4th-order Runge–Kutta.
 ///
 /// A Jacobi field J(t) satisfies the geodesic deviation equation:
 ///

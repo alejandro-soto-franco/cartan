@@ -3,7 +3,7 @@
 //! Matrix utility functions shared across manifold implementations.
 //!
 //! These are **internal** helpers for SO(N), SE(N), and future matrix manifolds.
-//! They are `pub(crate)` at the module level — exposed publicly within this crate
+//! They are `pub(crate)` at the module level: exposed publicly within this crate
 //! for use in `euclidean`, `sphere`, and the planned matrix manifolds, but NOT
 //! re-exported from the crate root to downstream users.
 //!
@@ -19,8 +19,8 @@
 //!
 //! ## Design rationale
 //!
-//! We specialize the matrix exponential and logarithm for *skew-symmetric* inputs
-//! rather than implementing a general matrix exp/log, for two reasons:
+//! The matrix exponential and logarithm are specialised to *skew-symmetric* inputs.
+//! There is no general matrix exp/log, for two reasons:
 //!
 //! 1. **Correctness:** SO(N) elements are exactly the matrix exponentials of
 //!    skew-symmetric matrices (the Lie algebra so(N)). Specializing lets us use

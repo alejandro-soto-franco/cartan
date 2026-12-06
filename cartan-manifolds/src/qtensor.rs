@@ -40,7 +40,7 @@
 //! B_5 = [[0,0,0],[0,0,1],[0,1,0]]            (Qyz)
 //! ```
 //!
-//! (not used internally — the Manifold impl works with the full 3×3 matrix).
+//! (not used internally: the Manifold impl works with the full 3×3 matrix).
 //!
 //! ## Physical interpretation
 //!
@@ -111,7 +111,7 @@ const LAMBDA_MAX: Real = 2.0 / 3.0;
 
 /// The Q-tensor manifold: 3×3 symmetric traceless real matrices.
 ///
-/// A zero-sized type — carries no runtime data. The geometry is fully
+/// A zero-sized type with no runtime data. The geometry is fully
 /// determined by the Q-space structure of `Sym_0(R^3)` with Frobenius metric.
 ///
 /// # Examples
@@ -141,7 +141,7 @@ impl Manifold for QTensor3 {
     /// Points are 3×3 real matrices.
     ///
     /// The physical constraint (symmetric, traceless, eigenvalues in [-1/3, 2/3])
-    /// is NOT enforced by the type — any SMatrix can be stored — but is checked by
+    /// is NOT enforced by the type: any SMatrix can be stored, but is checked by
     /// `check_point` and enforced by `project_point`. This matches the ambient
     /// representation used by other cartan manifolds (SO(N), SPD, etc.).
     type Point = SMatrix<Real, 3, 3>;
@@ -184,8 +184,8 @@ impl Manifold for QTensor3 {
     fn inner(&self, _p: &Self::Point, u: &Self::Tangent, v: &Self::Tangent) -> Real {
         // tr(UV) = sum_ij U_ij V_ji, accumulated directly. Forming the product
         // to read its diagonal computes nine entries to use three. Written as
-        // the trace rather than as a Frobenius dot so it stays exact for a
-        // non-symmetric ambient argument, where the two differ.
+        // the trace so it stays exact for a non-symmetric ambient argument,
+        // where a Frobenius dot differs.
         let mut s = 0.0;
         for i in 0..3 {
             for j in 0..3 {
@@ -198,7 +198,7 @@ impl Manifold for QTensor3 {
     /// Exponential map: Q + V (straight-line geodesic in flat Q-space).
     ///
     /// Since Q-space is an open convex subset of a vector space, geodesics are
-    /// straight lines. The exponential map is just addition.
+    /// straight lines. The exponential map is addition.
     ///
     /// **Note:** The result is NOT projected onto the eigenvalue constraint; this
     /// is intentional for use in optimizers that rely on line-search. Use
@@ -508,7 +508,7 @@ pub fn q_to_frame(q: &SMatrix<Real, 3, 3>) -> SMatrix<Real, 3, 3> {
     let eig = SymmetricEigen::new(q_sym);
     let mut f = eig.eigenvectors;
 
-    // Enforce det(F) = +1 (SO(3) rather than O(3)).
+    // Enforce det(F) = +1, so F lies in SO(3).
     // If det < 0, flip the sign of the third column to get det = +1.
     // This choice is consistent: the third eigenvector (largest eigenvalue,
     // i.e., the director for uniaxial nematics) retains its orientation when S > 0.

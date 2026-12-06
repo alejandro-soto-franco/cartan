@@ -1,11 +1,11 @@
 # cartan-homog-valid
 
-Validation harness for `cartan-homog`. ECHOES-generated NPZ fixtures + Rust tests.
+Validation harness for `cartan-homog`: ECHOES-generated NPZ fixtures and Rust tests.
 
 ## Fixture layout
 
 - `fixtures/basic/v1/`: committed basic set (< 100 KB total). Always runs.
-- `$CARTAN_HOMOG_FIXTURES_DIR/v1/`: extended set, held outside the tree. Skipped silently if unavailable.
+- `$CARTAN_HOMOG_FIXTURES_DIR/v1/`: extended set, stored outside the tree and skipped when absent.
 
 ## Regenerating fixtures
 

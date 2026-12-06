@@ -94,7 +94,7 @@ impl<'a> Simulation<'a> {
 
     /// Constrain the given edges to zero velocity.
     ///
-    /// Refactorises once, here, rather than on every solve.
+    /// Refactorises once, here, and not on every solve.
     #[must_use]
     pub fn with_no_slip(mut self, edges: &[usize]) -> Self {
         self.no_slip_edges = edges.to_vec();

@@ -254,7 +254,7 @@ fn compute_killing_basis<M: Manifold<Point = SVector<f64, D>>>(
         basis.push(b);
     }
 
-    // Gram-Schmidt orthogonalise.
+    // Gram–Schmidt orthogonalise.
     for i in 0..basis.len() {
         for j in 0..i {
             let dot: f64 = basis[i].iter().zip(&basis[j]).map(|(a, b)| a * b).sum();

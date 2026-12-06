@@ -170,7 +170,7 @@ pub fn adaptive_remesh(
         // Sort by length descending: split the longest edge first.
         to_split.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
 
-        // Split just the longest edge, then re-scan (topology changes invalidate indices).
+        // Split the longest edge, then re-scan (topology changes invalidate indices).
         let (edge, _) = to_split[0];
         let split_log = split_edge(mesh, manifold, edge);
         log.merge(split_log);

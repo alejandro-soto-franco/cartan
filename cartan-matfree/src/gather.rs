@@ -12,7 +12,7 @@ use crate::restrict::CONSTRAINED;
 /// result varies between runs and cannot be compared against the host path at
 /// the tolerance the rest of this stack is measured at.
 ///
-/// Transposing the incidence removes the problem rather than working around it.
+/// Transposing the incidence removes the problem.
 /// One thread owns one degree of freedom, gathers every cell row that feeds it,
 /// and writes once. The total memory traffic is unchanged: the scatter form
 /// reads each element-matrix row once and writes it once, and so does this.
@@ -24,7 +24,7 @@ pub struct GatherMap {
     /// trailing total. Length `ndofs + 1`.
     offsets: Vec<u32>,
     /// `cell * nlocal + local_row`, packed so a device kernel reads one `u32`
-    /// per incidence rather than two.
+    /// per incidence, not two.
     entries: Vec<u32>,
 }
 

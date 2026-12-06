@@ -5,7 +5,7 @@
 //! Exposes three primitives:
 //!
 //! - `stochastic_bm_on_sphere(dim, p0, n_steps, dt, seed)`: Brownian motion
-//!   on `S^{dim}` via the Eells-Elworthy-Malliavin construction.
+//!   on `S^{dim}` via the Eells–Elworthy–Malliavin construction.
 //! - `stochastic_bm_on_spd(n, p0, n_steps, dt, seed)`: Brownian motion on
 //!   `SPD(n)` with the affine-invariant metric.
 //! - `wishart_step(x, shape, dt, seed)`: one Itô-Euler step of the Wishart

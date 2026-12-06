@@ -12,7 +12,7 @@
 //! by traversing the adjacency list. The geometric positions of each vertex
 //! on the line are taken from the midpoints of the adjacent segments.
 //!
-//! Frenet-Serret geometry (tangent, curvature, binormal, torsion) is then
+//! Frenet–Serret geometry (tangent, curvature, binormal, torsion) is then
 //! computed along the ordered path via central finite differences.
 //!
 //! ## References
@@ -25,7 +25,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use super::segments::{DisclinationCharge, DisclinationSegment};
 
 /// A reconstructed disclination line: an ordered sequence of vertices with
-/// associated Frenet-Serret geometry.
+/// associated Frenet–Serret geometry.
 #[derive(Debug, Clone)]
 pub struct DisclinationLine {
     /// Ordered vertex positions along the line (in grid units, same as midpoints).
@@ -34,7 +34,7 @@ pub struct DisclinationLine {
     pub tangents: Vec<[f64; 3]>,
     /// Curvature |dT/ds| at each vertex.
     pub curvatures: Vec<f64>,
-    /// Frenet-Serret torsion tau = -N · (dB/ds) at each vertex.
+    /// Frenet–Serret torsion tau = -N · (dB/ds) at each vertex.
     pub torsions: Vec<f64>,
     /// Topological charge of this line (from the first segment).
     pub charge: DisclinationCharge,
@@ -85,7 +85,7 @@ fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
 
-/// Compute Frenet-Serret geometry along an ordered list of positions.
+/// Compute Frenet–Serret geometry along an ordered list of positions.
 ///
 /// Returns (tangents, curvatures, torsions), each of length equal to `positions`.
 ///
@@ -205,7 +205,7 @@ fn compute_frenet(positions: &[[f64; 3]]) -> (Vec<[f64; 3]>, Vec<f64>, Vec<f64>)
 ///
 /// Builds a vertex-adjacency graph from the segment edge pairs, then finds
 /// connected components via BFS. Each component is ordered into a path (or
-/// loop) and its Frenet-Serret geometry is computed.
+/// loop) and its Frenet–Serret geometry is computed.
 ///
 /// # Parameters
 ///
@@ -347,7 +347,7 @@ pub fn connect_disclination_lines(segs: &[DisclinationSegment], _dx: f64) -> Vec
             ordered_positions.push(positions[k]);
         }
 
-        // Compute Frenet-Serret geometry
+        // Compute Frenet–Serret geometry
         let (tangents, curvatures, torsions) = compute_frenet(&ordered_positions);
 
         // Charge from first segment in this component

@@ -6,7 +6,7 @@
 //!
 //! For each edge of the 3D Cartesian grid, compute the holonomy of the dual
 //! loop surrounding that edge. If the holonomy rotation angle exceeds pi/2,
-//! the edge carries a half-integer disclination charge.
+//! the edge has a half-integer disclination charge.
 //!
 //! Each edge direction has a 4-face dual loop:
 //! - x-directed edge (i,j,l): dual loop in the yz-plane

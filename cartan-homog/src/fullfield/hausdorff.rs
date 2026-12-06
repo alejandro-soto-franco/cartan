@@ -7,7 +7,7 @@
 //! indicator on the discrete mesh. Agreement between the two (small Hausdorff
 //! distance) demonstrates that a curvature-CFL-style refinement driver
 //! applied to the K-weighted metric would track the physical transition
-//! layers rather than spurious artefacts.
+//! layers and not spurious artefacts.
 
 use alloc::vec::Vec;
 use nalgebra::Vector3;

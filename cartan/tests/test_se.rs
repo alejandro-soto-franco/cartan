@@ -5,15 +5,15 @@
 //! SE(N) = SO(N) ⋉ R^N is the special Euclidean group: the group of rigid-body
 //! transformations (rotation + translation) in N-dimensional space. Because SE(N)
 //! uses custom point and tangent wrapper types (`SEPoint<N>` and `SETangent<N>`
-//! rather than `SMatrix`), the generic `matrix_harness` from the SO(N) tests
+//! in place of `SMatrix`), the generic `matrix_harness` from the SO(N) tests
 //! cannot be reused here. All tests are written directly against the SE(N) API.
 //!
 //! ## Organization
 //!
-//! 1. **SE(3) core identity tests** — exp/log roundtrip, metric properties,
+//! 1. **SE(3) core identity tests**: exp/log roundtrip, metric properties,
 //!    projection idempotence, check_point/check_tangent, zero tangent.
-//! 2. **SE(3) trait tests** — Retraction, ParallelTransport, GeodesicInterpolation.
-//! 3. **SE-specific structure tests** — pure rotation, pure translation, weight
+//! 2. **SE(3) trait tests**: Retraction, ParallelTransport, GeodesicInterpolation.
+//! 3. **SE-specific structure tests**: pure rotation, pure translation, weight
 //!    effect on distance, SE(2) roundtrip.
 //!
 //! ## Tolerance conventions
@@ -188,7 +188,7 @@ fn se3_exp_log_roundtrip_reverse() {
     for i in 0..10 {
         let p = se3.random_point(&mut rng);
         // To ensure log(p, q) succeeds (rotation component within π),
-        // construct q = exp(p, v_small) rather than fully random.
+        // construct q = exp(p, v_small); a fully random q may lie beyond it.
         // This guarantees q is within the injectivity ball.
         let v = se3.random_tangent(&p, &mut rng);
         let v_norm = se3.norm(&p, &v);
@@ -535,9 +535,9 @@ fn se3_zero_tangent_has_zero_norm() {
 ///
 /// Specifically, the Cayley map for the rotation component is:
 ///   R_new = R · (I - Ω/2)^{-1} (I + Ω/2)
-/// which is exactly orthogonal (not just approximately), so R_new ∈ SO(3) exactly.
+/// which is exactly orthogonal, so R_new ∈ SO(3) exactly.
 ///
-/// The translation component is just t + v_trans, which is always in R^N.
+/// The translation component is t + v_trans, always in R^N.
 ///
 /// Therefore, check_point should succeed for all retracted points.
 #[test]
@@ -573,7 +573,7 @@ fn se3_retraction_lands_on_manifold() {
 ///
 /// This is the exact parallel transport for the SO(N) × R^N product metric.
 /// For the SE(N) semidirect product metric, the coupling introduces O(||Ω||²)
-/// corrections that we neglect, making the transport approximate.
+/// corrections that we neglect, so the transport is approximate.
 ///
 /// We test norm preservation: ||transported_u||_q ≈ ||u||_p.
 ///
@@ -1010,8 +1010,8 @@ fn se3_weight_affects_translation_distance() {
 /// For SE(2) with the product metric (weight = 1.0), we verify:
 ///   log(p, exp(p, v)) = v  for ||v|| < 0.5
 ///
-/// This serves as a dimensionality check: the implementation should work
-/// for arbitrary N, not just N=3.
+/// This checks dimensionality: the implementation should work
+/// for arbitrary N, N=3 included.
 ///
 /// Tolerance 1e-8: same as SE(3), since the key operations (matrix_exp, J, J^{-1})
 /// are equally well-conditioned for SO(2) (1D rotation, exact formula available).

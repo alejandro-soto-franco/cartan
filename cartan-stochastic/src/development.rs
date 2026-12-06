@@ -1,13 +1,13 @@
-//! Stochastic development (Eells-Elworthy-Malliavin).
+//! Stochastic development (Eells–Elworthy–Malliavin).
 //!
 //! The rolling-without-slipping construction: drive `O(M)` along the
 //! horizontal lift of Euclidean Brownian motion `W_t ∈ R^n`. The base-point
-//! projection is a diffusion on `M` with generator `½ Δ_M` (Laplace-Beltrami).
+//! projection is a diffusion on `M` with generator `½ Δ_M` (Laplace–Beltrami).
 //!
 //! Anti-development is the inverse: given a curve on `M`, read off its
 //! representation in any chosen initial frame via repeated parallel-transport
-//! and inner products. That is not implemented here because it is an
-//! application rather than a primitive — call `Manifold::log` to get
+//! and inner products. The crate omits it as an
+//! application of the primitives: call `Manifold::log` to get
 //! consecutive tangent vectors, then `Manifold::inner` against each frame
 //! basis vector.
 
@@ -42,7 +42,7 @@ pub struct DevelopmentPath<M: cartan_core::Manifold> {
 /// SDE on the orthonormal frame bundle. Returns the full base-point path.
 ///
 /// `dt` is the per-step time increment; standard practice is `T / n_steps`
-/// for total horizon `T`. `tol` is the Gram-Schmidt rank-deficiency threshold
+/// for total horizon `T`. `tol` is the Gram–Schmidt rank-deficiency threshold
 /// used to re-orthonormalise the frame after each step.
 pub fn stochastic_development<M: StratonovichDevelopment, R: Rng + ?Sized>(
     manifold: &M,

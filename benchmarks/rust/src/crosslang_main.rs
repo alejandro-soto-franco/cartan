@@ -32,12 +32,12 @@ const MIN_BATCH_NS: u128 = 500_000;
 
 /// Median and interquartile range of one call to `f`, in nanoseconds.
 ///
-/// Calls are timed in batches rather than individually. `Instant::now` costs
+/// Calls are timed in batches. `Instant::now` costs
 /// on the order of 20 ns, which is comparable to the operations being measured
 /// here: timing a 15 ns `exp` one call at a time reports roughly 40 ns, almost
 /// all of it clock overhead. Julia's BenchmarkTools batches for the same
-/// reason, so timing individually would have biased the comparison against
-/// cartan on exactly the fastest operations.
+/// reason. Timing individually would bias the comparison against
+/// cartan on the fastest operations.
 ///
 /// The batch size is chosen so each batch runs for at least `MIN_BATCH_NS`,
 /// which makes a single clock read irrelevant to the result.

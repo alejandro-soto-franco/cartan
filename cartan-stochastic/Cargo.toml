@@ -1,6 +1,6 @@
 [package]
 name = "cartan-stochastic"
-description = "Stochastic analysis on manifolds: orthonormal frame bundle, horizontal lift, Stratonovich development. Foundation for Eells-Elworthy-Malliavin Brownian motion and Bismut-Elworthy-Li Greeks."
+description = "Stochastic analysis on manifolds: orthonormal frame bundle, horizontal lift and Stratonovich development for Eells–Elworthy–Malliavin Brownian motion"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

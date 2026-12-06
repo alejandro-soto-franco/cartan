@@ -4,7 +4,7 @@
 //! `ConnectionAngles`, the covariant `BochnerLaplacian<K>`, and the per-face
 //! topological-charge computation `defect_charges<K>`. Together these let a
 //! caller build a hexatic or nematic texture on a flat triangle mesh, relax it
-//! covariantly, and read its disclination charges (the discrete Poincare-Hopf
+//! covariantly, and read its disclination charges (the discrete Poincare–Hopf
 //! spectrum: +/-1/6 hexatic, +/-1/2 nematic).
 
 use numpy::{IntoPyArray, PyArray1, PyReadonlyArray1};

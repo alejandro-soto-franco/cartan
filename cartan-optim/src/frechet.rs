@@ -113,7 +113,7 @@ where
             }
         }
         if count == 0 {
-            // All points at cut locus — return current estimate.
+            // All points at cut locus: return current estimate.
             let v = variance(&mu);
             return OptResult {
                 point: mu,

@@ -1,7 +1,7 @@
 //! Geometric-algebra rotors for discrete parallel transport.
 //!
 //! A rotor is an element of the even subalgebra Cl+(d): a unit complex number
-//! for d=2 (`Rotor2`) and a unit quaternion for d=3 (`Rotor3`). Rotors carry the
+//! for d=2 (`Rotor2`) and a unit quaternion for d=3 (`Rotor3`). Rotors have the
 //! same SO(d) rotation as a d*d matrix in fewer floats (4 vs 9 for d=3), compose
 //! cheaply, renormalize trivially, and reverse by conjugation. The matrix bridge
 //! (`to_matrix` / `from_matrix`) keeps them interchangeable with the existing

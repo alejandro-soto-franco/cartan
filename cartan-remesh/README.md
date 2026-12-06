@@ -9,24 +9,24 @@ Part of the [cartan](https://crates.io/crates/cartan) workspace.
 
 ## Overview
 
-`cartan-remesh` provides local mesh modification operations for
-`Mesh<M, 3, 2>` from `cartan-dec`. All operations are generic over
-`M: Manifold`, and every mutation is recorded in a `RemeshLog` so that
-downstream solvers can interpolate fields across topology changes.
+`cartan-remesh` implements local modification operations for `Mesh<M, 3, 2>`
+from `cartan-dec`, generic over `M: Manifold`. Each mutation is recorded in a
+`RemeshLog` for downstream solvers to interpolate fields across topology
+changes.
 
 Primitives:
 
-- `split_edge`, bisects an edge and inserts a new vertex.
-- `collapse_edge`, removes a short edge by merging its endpoints.
-- `flip_edge`, swaps the diagonal of two adjacent triangles.
-- `shift_vertex`, repositions a vertex within its one-ring.
+- `split_edge` bisects an edge and inserts a new vertex.
+- `collapse_edge` removes a short edge by merging its endpoints.
+- `flip_edge` swaps the diagonal of two adjacent triangles.
+- `shift_vertex` repositions a vertex within its one-ring.
 
-Higher-level tools:
+Higher-level operations:
 
-- `length_cross_ratio` and LCR conformal regularisation (spring energy
-  and gradient) for maintaining mesh quality.
-- `adaptive_remesh`, a driver that applies split/collapse/flip/shift
-  passes with a curvature-CFL criterion controlled by `RemeshConfig`.
+- `length_cross_ratio` and LCR conformal regularisation (spring energy and
+  gradient) to maintain mesh quality.
+- `adaptive_remesh` applies split, collapse, flip and shift passes under a
+  curvature-CFL criterion set by `RemeshConfig`.
 
 ## Example
 
@@ -41,6 +41,6 @@ let log = adaptive_remesh(&mut mesh, &Euclidean::<2>, &config);
 println!("remesh ops: {} splits, {} collapses", log.splits.len(), log.collapses.len());
 ```
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

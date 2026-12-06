@@ -13,11 +13,11 @@
 //! 1. Form horizontal velocity `u = Σ dW_i · e_i ∈ T_p M`.
 //! 2. Advance the base point: `p' = retract_p(u · √dt)`.
 //! 3. Parallel-transport the frame from `p` to `p'` along the step, then
-//!    Gram-Schmidt re-orthonormalise to absorb discretisation drift.
+//!    Gram–Schmidt re-orthonormalise to absorb discretisation drift.
 //!
 //! This is first-order accurate in `dt` for Stratonovich SDEs (the
 //! Stratonovich correction is absent because the drift is zero in frame
-//! coordinates — the discretisation bias appears only as `O(dt)` in the
+//! coordinates; the discretisation bias appears only as `O(dt)` in the
 //! base-point projection).
 
 use cartan_core::{Manifold, Real, Retraction, VectorTransport};
@@ -45,10 +45,10 @@ impl<M: Manifold + Retraction + VectorTransport> StratonovichDevelopment for M {
 ///
 /// Returns the new base point and the transported-and-reorthonormalised
 /// frame. Fails if `dw.len() != frame.len()` or if parallel transport lands
-/// on a frame that Gram-Schmidt cannot orthonormalise (rank-deficient,
+/// on a frame that Gram–Schmidt cannot orthonormalise (rank-deficient,
 /// indicating a numerical collapse, typically at a cut locus).
 ///
-/// `tol` is the Gram-Schmidt rank-deficiency threshold (1e-10 is a good
+/// `tol` is the Gram–Schmidt rank-deficiency threshold (1e-10 is a good
 /// default for f64 on well-conditioned manifolds; loosen to 1e-6 near
 /// near-singular points).
 pub fn stratonovich_step<M: StratonovichDevelopment>(
@@ -72,7 +72,7 @@ pub fn stratonovich_step<M: StratonovichDevelopment>(
 
     // Transport the frame along the step. The vector-transport trait reports
     // Result<Tangent, CartanError> per basis vector; collect them, bailing on
-    // the first cut-locus failure, then Gram-Schmidt re-orthonormalise to
+    // the first cut-locus failure, then Gram–Schmidt re-orthonormalise to
     // absorb discretisation drift and any residual isometry error.
     let mut transported: Vec<M::Tangent> = Vec::with_capacity(frame.basis.len());
     for e in &frame.basis {

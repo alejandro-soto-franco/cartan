@@ -81,7 +81,7 @@ pub struct Sphere<const N: usize>;
 /// Tolerance for detecting near-zero and near-pi angles.
 const ANGLE_EPS: Real = 1e-7;
 
-/// Cut-locus threshold expressed on `1 + cos(angle)` rather than on the angle.
+/// Cut-locus threshold expressed on `1 + cos(angle)`.
 ///
 /// `1 - cos(ANGLE_EPS) ~ ANGLE_EPS^2 / 2`, so this is the same boundary that
 /// `log` applies as `|pi - angle| < ANGLE_EPS`, in the form `transport` can
@@ -154,7 +154,7 @@ impl<const N: usize> Manifold for Sphere<N> {
             let cos_t = v_norm.cos();
             let sin_t = v_norm.sin();
             let result = p * cos_t + v * (sin_t / v_norm);
-            // Re-normalise, and it is load-bearing rather than defensive.
+            // Re-normalise, and it is required for correctness.
             // ||p cos(t) + v sin(t)/||v|| || is 1 only when v is exactly
             // tangent; removing this is 1.5x faster and lets a v carrying a
             // 1e-9 normal component drift 7e-10 off the sphere, which
@@ -199,12 +199,11 @@ impl<const N: usize> Manifold for Sphere<N> {
             Ok(self.project_tangent(p, &v))
         } else {
             // Standard formula: theta * (q - cos(theta) * p) / sin(theta),
-            // built in one pass rather than as a difference vector that is
-            // then scaled. Measured 1.8x faster than the two-expression form
+            // built in one pass with no difference vector to scale afterwards.
+            // Measured 1.8x faster than the two-expression form
             // under criterion at N = 50 and indistinguishable from it under
             // the batch harness the cross-language comparison uses, so it is
-            // kept as the form that is never slower rather than as a claimed
-            // speedup.
+            // kept as the form that is never slower. No speedup is claimed.
             let k = theta / theta.sin();
             Ok(SVector::<Real, N>::from_fn(|i, _| {
                 (q[i] - p[i] * cos_theta) * k
@@ -422,7 +421,7 @@ impl<const N: usize> ParallelTransport for Sphere<N> {
         // The previous form evaluated log twice, once in each direction, each
         // paying an inverse trig call, a norm and a division.
         //
-        // That the result is tangent at q is exact rather than approximate:
+        // The result is exactly tangent at q:
         //   PT(v).q = v.w - (v.w)[(1 - c^2)/(1 + c) + c] = 0,
         // using v.p = 0 and q.q = 1.
         let c = p.dot(q).clamp(-1.0, 1.0);
@@ -457,7 +456,7 @@ impl<const N: usize> ParallelTransport for Sphere<N> {
         // was also measured. It removes w but needs v.q and v.p in place of
         // v.w, and at N = 50 the extra pass costs more than the vector it
         // saves: 91 ns to 149 ns. See `transport_into` for the form that does
-        // pay off, which avoids the temporaries instead of the arithmetic.
+        // pay off by avoiding the temporaries.
         let w = q - p * c;
         let beta = v.dot(&w);
         let transported = v - (w / one_plus_c + p) * beta;
@@ -545,7 +544,7 @@ impl<const N: usize> Connection for Sphere<N> {
         let ehvp = hess_ambient(v);
         let proj_ehvp = self.project_tangent(p, &ehvp);
 
-        // Step 2: Weingarten correction — shape operator of S^{N-1} in R^N.
+        // Step 2: Weingarten correction: shape operator of S^{N-1} in R^N.
         //   correction = <egrad, p> * v
         // Convention: grad_f is the Euclidean gradient (egrad), so
         // <egrad, p> = grad_f.dot(p).
@@ -581,10 +580,9 @@ impl<const N: usize> Curvature for Sphere<N> {
     ///
     /// For S^{N-1} with K = 1: Ric(u, v) = (N-2) * <u, v>.
     fn ricci_curvature(&self, _p: &Self::Point, u: &Self::Tangent, v: &Self::Tangent) -> Real {
-        // Ricci = (dim - 1) * K * <u, v> where dim = N-1, K = 1.
-        // Wait: Ric(u,v) = sum_{i} <R(e_i, u)v, e_i> over an ONB of T_pM.
-        // For constant curvature K: Ric(u,v) = (n-1)*K*<u,v> where n = dim(M).
-        // dim(S^{N-1}) = N-1, so Ric = (N-2) * 1 * <u,v>.
+        // Ric(u, v) = sum_i <R(e_i, u)v, e_i> over an orthonormal basis of T_pM.
+        // For constant curvature K: Ric(u, v) = (n-1) K <u, v> with n = dim(M) = N-1,
+        // so Ric = (N-2) <u, v> at K = 1.
         (N as Real - 2.0) * u.dot(v)
     }
 
@@ -617,7 +615,7 @@ mod tests {
 
     /// `transport` has a closed form that never calls `log`. This pins it to
     /// the two-log formula it replaced (Absil et al. 8.1.3), so a divergence
-    /// fails loudly rather than silently returning a different connection.
+    /// fails loudly.
     #[test]
     fn test_transport_matches_two_log_formula() {
         use rand::SeedableRng;
@@ -861,8 +859,7 @@ mod tests {
     }
 
     /// Antipodal points are the cut locus: transport along a minimising
-    /// geodesic is undefined there and must report that rather than return a
-    /// plausible-looking vector.
+    /// geodesic is undefined there and must report an error.
     #[test]
     fn test_transport_errors_at_cut_locus() {
         let m = Sphere::<3>;

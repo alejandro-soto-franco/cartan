@@ -6,7 +6,7 @@
 //!
 //! The Gauss integral is evaluated exactly for polygonal curves by the
 //! solid-angle formula, so a linking number computed here is an integer up to
-//! round-off rather than up to a quadrature tolerance.
+//! round-off, with no quadrature tolerance.
 
 use crate::complex3::Complex3;
 use crate::defect::DefectField;

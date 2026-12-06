@@ -1,7 +1,7 @@
 //! End-to-end pipeline wall-clock benchmark.
 //!
 //! Times the blog's fractured-sandstone capstone stage-by-stage:
-//!   1. Homogenise at 7 sampled depths (Mori-Tanaka on penny-crack RVEs)
+//!   1. Homogenise at 7 sampled depths (Mori–Tanaka on penny-crack RVEs)
 //!   2. SPD geodesic interpolation across depths
 //!   3. Slab tet mesh generation (PeriodicCubeMeshBuilder stretched to slab)
 //!   4. Anisotropic Darcy solve (top/bottom Dirichlet, lateral no-flow, dense LU)
@@ -11,7 +11,7 @@
 //! Writes a JSON-line report: one row per stage with wall-clock in nanoseconds
 //! plus the derived physical metrics (k_eff, Hausdorff distance, anisotropy
 //! ratio). Paired with `benchmarks/python/bench_pipeline_echoes.py` which
-//! times just stage 1 through ECHOES (the only stage ECHOES can do).
+//! times stage 1 only, through ECHOES (the only stage ECHOES can do).
 
 use std::fs::File;
 use std::io::{BufWriter, Write};

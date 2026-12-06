@@ -139,9 +139,9 @@ def run_geoopt(case) -> list[dict]:
         record("geoopt", case, "dist", [m.dist(p, q)], time_ns(m.dist, p, q)),
         record("geoopt", case, "transport", m.transp(p, q, v),
                time_ns(m.transp, p, q, v)),
-        # geoopt implements a projection-based vector transport, not exact
+        # geoopt implements a projection-based vector transport and not exact
         # parallel transport. Emitting the bare projection lets the comparison
-        # verify that classification instead of trusting a comment: if geoopt
+        # verify that classification: if geoopt
         # ever switches to exact transport, the check fails loudly.
         record("geoopt", case, "transport_projection", m.proju(q, v),
                time_ns(m.proju, q, v)),

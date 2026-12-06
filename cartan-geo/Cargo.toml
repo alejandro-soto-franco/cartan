@@ -1,6 +1,6 @@
 [package]
 name = "cartan-geo"
-description = "Geodesic computation and geometric tools for cartan: geodesic curves, curvature queries, Jacobi fields"
+description = "Geodesic curves, curvature queries, Jacobi fields and holonomy for cartan"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

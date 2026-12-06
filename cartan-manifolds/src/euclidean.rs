@@ -32,8 +32,8 @@ use cartan_core::{
 
 /// Euclidean space R^N with the standard dot product metric.
 ///
-/// Zero-sized type: carries no runtime data since the geometry is
-/// completely determined by the dimension N.
+/// Zero-sized type. The dimension N determines the geometry, so it has no
+/// runtime data.
 #[derive(Debug, Clone, Copy)]
 pub struct Euclidean<const N: usize>;
 
@@ -120,14 +120,14 @@ impl<const N: usize> Manifold for Euclidean<N> {
     /// Sample a random point from N(0, I_N): standard Gaussian in R^N.
     ///
     /// For non-compact manifolds like R^N there is no uniform (Lebesgue-flat)
-    /// probability measure, so we use the standard Gaussian as a reasonable default.
+    /// probability measure, so the standard Gaussian is used.
     fn random_point<R: Rng>(&self, rng: &mut R) -> Self::Point {
         SVector::from_fn(|_, _| rng.sample(StandardNormal))
     }
 
     /// Sample a random tangent vector from N(0, I_N).
     ///
-    /// Since T_pR^N = R^N, a random tangent vector is just a random ambient vector.
+    /// Since T_pR^N = R^N, a random tangent vector is a random ambient vector.
     fn random_tangent<R: Rng>(&self, _p: &Self::Point, rng: &mut R) -> Self::Tangent {
         SVector::from_fn(|_, _| rng.sample(StandardNormal))
     }
@@ -137,7 +137,7 @@ impl<const N: usize> Retraction for Euclidean<N> {
     /// Same as exp for Euclidean space: retract(p, v) = p + v.
     ///
     /// For flat R^N the retraction and the exponential map coincide exactly.
-    /// Both are just vector addition.
+    /// Both are vector addition.
     fn retract(&self, p: &Self::Point, v: &Self::Tangent) -> Self::Point {
         p + v
     }

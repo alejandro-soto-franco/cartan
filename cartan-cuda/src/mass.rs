@@ -2,7 +2,7 @@
 //!
 //! The operator data is uploaded once. A Krylov iteration applies the same
 //! operator tens of times, so uploading it per application would dominate the
-//! solve and measure the bus rather than the kernel.
+//! solve and measure the bus, not the kernel.
 
 use cuda_core::DeviceBuffer;
 use cuda_core::simt::LaunchConfig;

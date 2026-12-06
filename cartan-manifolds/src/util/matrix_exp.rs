@@ -59,7 +59,7 @@ use nalgebra::SMatrix;
 ///
 /// # Panics
 ///
-/// Panics if the Padé denominator (for N≥4) is singular — this should not happen
+/// Panics if the Padé denominator (for N≥4) is singular; this should not happen
 /// for skew-symmetric inputs since the eigenvalues of exp(Ω) lie on the unit circle.
 ///
 /// # References
@@ -97,7 +97,7 @@ pub fn matrix_exp_skew<const N: usize>(omega: &SMatrix<Real, N, N>) -> SMatrix<R
 /// ```
 /// This follows directly from the power-series definition of exp and the
 /// identities for powers of the 2×2 skew unit matrix J = `[[0,-1],[1,0]]`:
-/// J^2 = -I, J^3 = -J, J^4 = I (period 4), giving:
+/// J^2 = -I, J^3 = -J, J^4 = I (period 4), so:
 ///   exp(θJ) = cos(θ)I + sin(θ)J.
 ///
 /// # Note on calling convention
@@ -163,11 +163,11 @@ fn rodrigues<const N: usize>(omega: &SMatrix<Real, N, N>) -> SMatrix<Real, N, N>
     // Therefore: θ = sqrt(-tr(Ω²) / 2) = sqrt(tr(-Ω²) / 2).
     //
     // We clamp the argument to 0 to guard against tiny negative values due to
-    // floating-point error when Ω is very small (e.g., -1e-32 instead of 0).
+    // floating-point error when Ω is very small (e.g., -1e-32 where 0 is exact).
     let theta_sq = (-omega2.trace() / 2.0).max(0.0); // θ² = -tr(Ω²)/2, clamped ≥ 0
     let theta = theta_sq.sqrt(); // θ = ||axis_angle|| (rotation angle in radians)
 
-    // --- Case 1: θ is very small — use the Taylor expansion near Ω = 0 ---
+    // --- Case 1: θ is very small: use the Taylor expansion near Ω = 0 ---
     //
     // The threshold 1e-7 is conservative: the quadratic error in (1-cos θ)/θ²
     // at θ = 1e-7 is ~ θ²/24 ~ 4e-16, safely below f64 machine epsilon 2.2e-16.
@@ -179,13 +179,13 @@ fn rodrigues<const N: usize>(omega: &SMatrix<Real, N, N>) -> SMatrix<Real, N, N>
         return id + omega + omega2 * 0.5;
     }
 
-    // --- Case 2: General θ > 0 — use the full Rodrigues formula ---
+    // --- Case 2: General θ > 0: use the full Rodrigues formula ---
     //
     // Coefficient A = sin(θ)/θ: this is the Sinc function sinc(θ) = sin(θ)/θ.
     //   - Equals 1 at θ=0, smoothly decays to 0 as θ → π.
     //   - At θ=π this coefficient multiplies Ω (whose exp changes sign), but
     //     we do not special-case near θ=π here because the formula is still
-    //     well-posed — the rotation axis n̂ is ambiguous, but Ω encodes it.
+    //     well-posed: the rotation axis n̂ is ambiguous, but Ω encodes it.
     let a = theta.sin() / theta; // A = sin(θ)/θ  (coefficient of Ω term)
 
     // Coefficient B = (1 - cos(θ))/θ²: the "Versine" normalized by θ².
@@ -287,7 +287,7 @@ fn matrix_exp_general<const N: usize>(a: &SMatrix<Real, N, N>) -> SMatrix<Real, 
     // ── Step 3: Padé [6/6] approximant of exp(B) ────────────────────────────
     let result_b = pade6_exp(&b);
 
-    // ── Step 4: squaring — recover exp(A) = exp(B)^{2^s} ───────────────────
+    // ── Step 4: squaring: recover exp(A) = exp(B)^{2^s} ───────────────────
     //
     // We square `result_b` a total of `s` times.
     // After s squarings: result_b^{2^s} = exp(B)^{2^s} = exp(B · 2^s) = exp(A).
@@ -315,7 +315,7 @@ fn matrix_exp_general<const N: usize>(a: &SMatrix<Real, N, N>) -> SMatrix<Real, 
 /// Higham's efficient implementation splits p_6 into even and odd parts to
 /// reduce the number of matrix multiplications. Here we use the straightforward
 /// formulation (precomputing A², A³, A⁴, A⁵, A⁶) for clarity. The total cost
-/// is 5 multiplications (for powers) + 12 additions + 1 solve — still O(N³).
+/// is 5 multiplications (for powers) + 12 additions + 1 solve, still O(N³).
 ///
 /// For the small N values used in this crate (N=4,5,6), this is perfectly fast.
 ///
@@ -331,9 +331,9 @@ fn pade6_exp<const N: usize>(a: &SMatrix<Real, N, N>) -> SMatrix<Real, N, N> {
     // We reuse intermediate products to minimize multiplications:
     //   a2 = A·A         (1 multiply)
     //   a3 = a2·A        (1 multiply)
-    //   a4 = a2·a2       (1 multiply) — NOTE: A^4 = (A^2)^2, not A^3·A
+    //   a4 = a2·a2       (1 multiply). NOTE: A^4 = (A^2)^2, not A^3·A
     //   a5 = a4·A        (1 multiply)
-    //   a6 = a4·a2       (1 multiply) — A^6 = A^4 · A^2
+    //   a6 = a4·a2       (1 multiply). A^6 = A^4 · A^2
     // Total: 5 matrix multiplications for powers.
     let a2 = a * a;
     let a3 = a2 * a;
@@ -341,53 +341,7 @@ fn pade6_exp<const N: usize>(a: &SMatrix<Real, N, N>) -> SMatrix<Real, N, N> {
     let a5 = a4 * a;
     let a6 = a4 * a2;
 
-    // Padé [6/6] coefficients b_k from Higham (2005), Table 10.2 / eq. 10.33.
-    // These are the diagonal Padé coefficients for the [6/6] approximant:
-    //   b_k = (2·6 - k)! · 6! / ((2·6)! · k! · (6-k)!)
-    // Explicitly:
-    //   b_0 = 12! / (12! · 1 · 720) · 720 = 1
-    //   b_1 = 11! · 6! / (12! · 1! · 5!) = 11! · 6 / 12! = 6 / 12 = 1/2
-    //   b_2 = 10! · 6! / (12! · 2! · 4!) = 10! · 720 / (12! · 2 · 24) = 720 / (132 · 48) = 1/12 -- verify: 720/(132*48) = 720/6336 = 5/44 ≈ 0.1136? Let's just use the reference values
-    //
-    // Direct values from Higham (2005), p. 234, for [6/6]:
-    //   b_0 = 1,  b_1 = 1/2,  b_2 = 1/9,  b_3 = 1/72,  b_4 = 1/1008,  b_5 = 1/30240, b_6 = 1/1209600
-    //
-    // HOWEVER, there are multiple Padé conventions. The cleanest verified source
-    // for EXPONENTIAL Padé [p/p] with the property r_p(A) = p(A)/q(A) is:
-    // Golub & Van Loan (2013), eqn. (10.7.5) for p=6:
-    //   c_0 = 1
-    //   c_k = c_{k-1} · (p - k + 1) / (k · (2p - k + 1))   for k = 1..p
-    //
-    // Computing the recurrence for p=6:
-    //   c_0 = 1
-    //   c_1 = c_0 · 6 / (1 · 11) = 6/11  ← WAIT, this gives c_1 = 6/11 ≠ 1/2?
-    //
-    // There are actually TWO conventions: the "Taylor matching" Padé and the
-    // "1-normalized" Padé. For the matrix exponential the standard choice is:
-    //
-    //   r_p(A) = [sum_{k=0}^p alpha_k A^k] / [sum_{k=0}^p (-1)^k alpha_k A^k]
-    //
-    // where alpha_k = (2p-k)! p! / ((2p)! k! (p-k)!) (Higham 2008, eq. 10.34).
-    //
-    // For p=6, using the recurrence alpha_k = alpha_{k-1} · (p-k+1) / (k(2p-k+1)):
-    //   alpha_0 = 1
-    //   alpha_1 = 1 · (6) / (1 · 11) = 6/11   ← Hmm, doesn't match 1/2.
-    //
-    // The discrepancy arises because different books divide by (2p)! differently.
-    // The VALUES that matter are the RATIOS: the Padé approximant is the same
-    // regardless of overall scaling.
-    //
-    // FINAL REFERENCE: We use the values from EXPM in Cleve Moler's implementation
-    // and from Higham (2005) p. 237, eq. (2.2) for m=6, which gives:
-    //   c = [1, 1/2, 5/44, 1/66, 1/792, 1/15840, 1/665280]
-    //
-    // Verification (Higham 2005, Table 2.2):  b = [1, 1/2, 5/44, 1/66, 1/792, 1/15840, 1/665280]
-    //
-    // Cross-check c_1: the Padé rational approximant r_m(h) for exp(h) at m=6
-    // has c_1 = m/(2m) · 1/1 = ... actually let's just hard-code them from Table 2.2.
-    //
-    // From Higham (2005), Table 2.2 (p. 237), the "theta_m" column and coefficients
-    // b_k for m=6:
+    // Padé [6/6] coefficients b_k from Higham (2005), Table 2.2 (p. 237):
     //   b_0 = 1
     //   b_1 = 1/2
     //   b_2 = 5/44        ≈ 0.113636...
@@ -395,8 +349,7 @@ fn pade6_exp<const N: usize>(a: &SMatrix<Real, N, N>) -> SMatrix<Real, N, N> {
     //   b_4 = 1/792       ≈ 0.001262...
     //   b_5 = 1/15840     ≈ 6.313e-5
     //   b_6 = 1/665280    ≈ 1.503e-6
-    //
-    // Source: Higham, N.J. (2005), Table 2.2. These match scipy.linalg.expm.
+    // These match scipy.linalg.expm.
     let b0: Real = 1.0;
     let b1: Real = 1.0 / 2.0;
     let b2: Real = 5.0 / 44.0; // ≈ 0.11364
@@ -421,10 +374,10 @@ fn pade6_exp<const N: usize>(a: &SMatrix<Real, N, N>) -> SMatrix<Real, N, N> {
         + a6 * b6;
 
     // Solve q · X = p for X = q^{-1} p ≈ exp(A).
-    // We use nalgebra's `try_inverse()` rather than `lu().solve()` to get a clear
+    // We use nalgebra's `try_inverse()` to get a clear
     // error if q is singular (which should not occur for skew-symmetric inputs).
     q.try_inverse()
-        .expect("Padé [6/6] denominator q_6(B) is singular — this should not occur for skew-symmetric inputs with ||B||_1 ≤ 3.4")
+        .expect("Padé [6/6] denominator q_6(B) is singular; this should not occur for skew-symmetric inputs with ||B||_1 ≤ 3.4")
         * p
 }
 
@@ -459,7 +412,7 @@ fn matrix_norm1<const N: usize>(a: &SMatrix<Real, N, N>) -> Real {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Left Jacobian of SO(N) — used by SE(N) exp/log
+// Left Jacobian of SO(N): used by SE(N) exp/log
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Compute the left Jacobian J(Ω) of SO(N) for a skew-symmetric matrix Ω ∈ so(N).
@@ -531,8 +484,8 @@ pub fn left_jacobian<const N: usize>(omega: &SMatrix<Real, N, N>) -> SMatrix<Rea
 /// - `(θ - sin θ) / θ³ → 1/6 - θ²/120 + ...`
 ///
 /// So `J → I + Ω/2 + Ω²/6` which is the Taylor series truncated at O(θ³).
-/// The error from dropped terms is O(θ²) in the coefficients, giving O(θ⁴)
-/// total error, well below ε_mach for θ < 1e-7.
+/// The error from dropped terms is O(θ²) in the coefficients, so the O(θ⁴)
+/// total error is well below ε_mach for θ < 1e-7.
 ///
 /// ## Reference
 ///
@@ -657,12 +610,10 @@ pub fn left_jacobian_inverse<const N: usize>(
 /// ## Taylor fallback (θ < 1e-7)
 ///
 /// Near θ = 0:
-/// - The Ω² coefficient → 1/12 (from Taylor expansion of the rational function).
-///   Specifically: `(θ sin θ)/(2(1 - cos θ)) = (θ²)/(2 · θ²/2 · (1 - θ²/12 + ...)) = 1 - θ²/12 + ...`
-///   Wait, let's be more careful:
+/// - The Ω² coefficient tends to 1/12, from the Taylor expansion of the rational function:
 ///   - `sin θ ≈ θ - θ³/6`, `1 - cos θ ≈ θ²/2 - θ⁴/24`
-///   - `θ sin θ / (2(1 - cos θ)) ≈ (θ² - θ⁴/6) / (θ² - θ⁴/12) ≈ 1 - θ²/6 + θ²/12 = 1 - θ²/12`
-///   - So the coefficient is `(1 - (1 - θ²/12)) / θ² = 1/12`
+///   - `θ sin θ / (2(1 - cos θ)) ≈ (θ² - θ⁴/6) / (θ² - θ⁴/12) ≈ 1 - θ²/12`
+///   - so the coefficient is `(1 - (1 - θ²/12)) / θ² = 1/12`
 ///
 /// So `J^{-1} ≈ I - Ω/2 + Ω²/12` (the classic formula for small rotations).
 ///

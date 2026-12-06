@@ -79,7 +79,7 @@ pub struct Mesh<M: Manifold, const K: usize = 3, const B: usize = 2> {
 pub type FlatMesh = Mesh<Euclidean<2>, 3, 2>;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Generic impl — topology only (no metric)
+// Generic impl: topology only (no metric)
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<M: Manifold, const K: usize, const B: usize> Mesh<M, K, B> {
@@ -473,7 +473,7 @@ impl<M: Manifold, const K: usize, const B: usize> Mesh<M, K, B> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Triangle mesh constructor (K=3, B=2) — works for any manifold M
+// Triangle mesh constructor (K=3, B=2): works for any manifold M
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<M: Manifold> Mesh<M, 3, 2> {
@@ -669,7 +669,7 @@ impl<M: Manifold> Mesh<M, 3, 2> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// FlatMesh-specific impl — backward-compatible flat builders and metric helpers
+// FlatMesh-specific impl: backward-compatible flat builders and metric helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl Mesh<Euclidean<2>, 3, 2> {

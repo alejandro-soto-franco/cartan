@@ -6,9 +6,9 @@
 //! of `M` is the orthonormal frame bundle `O(M)`, a principal `O(n)`-bundle.
 //!
 //! This file represents a single frame in extrinsic coordinates (a list of
-//! `Manifold::Tangent`) and provides Gram-Schmidt orthonormalisation against
+//! `Manifold::Tangent`) and provides Gram–Schmidt orthonormalisation against
 //! the Riemannian metric. The bundle structure itself is not materialised;
-//! callers carry around a point `p` plus its frame `r`.
+//! callers pass a point `p` together with its frame `r`.
 
 use cartan_core::{Manifold, Real};
 use rand::Rng;
@@ -44,21 +44,21 @@ impl<M: Manifold> OrthonormalFrame<M> {
     ///
     /// The caller asserts that the supplied basis is already orthonormal in
     /// `T_p M`. Use `from_candidates` instead if the basis is only a spanning
-    /// set and needs Gram-Schmidt.
+    /// set and needs Gram–Schmidt.
     pub fn from_orthonormal(basis: Vec<M::Tangent>) -> Self {
         Self { basis }
     }
 
     /// Build an orthonormal frame from a candidate spanning set via modified
-    /// Gram-Schmidt against the Riemannian metric `<·,·>_p`.
+    /// Gram–Schmidt against the Riemannian metric `<·,·>_p`.
     ///
     /// The candidate list must have length at least `dim(M)`. The first
-    /// `dim(M)` vectors that survive orthonormalisation are retained; any
+    /// `dim(M)` vectors that pass orthonormalisation are retained; any
     /// excess candidates are discarded (they are linearly dependent on the
     /// preceding ones up to numerical tolerance).
     ///
     /// Returns an error if fewer than `dim(M)` linearly independent tangent
-    /// vectors can be extracted — i.e. the candidate set does not span `T_p M`.
+    /// vectors can be extracted, i.e. the candidate set does not span `T_p M`.
     pub fn from_candidates(
         manifold: &M,
         p: &M::Point,
@@ -78,8 +78,8 @@ impl<M: Manifold> OrthonormalFrame<M> {
                 break;
             }
             // Project v onto T_p M, then subtract components along existing
-            // basis vectors (modified Gram-Schmidt, numerically stabler than
-            // classical Gram-Schmidt when the spanning set is ill-conditioned).
+            // basis vectors (modified Gram–Schmidt, numerically stabler than
+            // classical Gram–Schmidt when the spanning set is ill-conditioned).
             let mut u = manifold.project_tangent(p, &v);
             for e in &basis {
                 let c = manifold.inner(p, &u, e);
@@ -88,8 +88,8 @@ impl<M: Manifold> OrthonormalFrame<M> {
             let norm = manifold.norm(p, &u);
             if norm < tol {
                 // This candidate is linearly dependent on the existing basis;
-                // skip it and try the next candidate rather than failing,
-                // since the caller may have supplied extras deliberately.
+                // skip it and try the next candidate: the caller may have
+                // supplied extras deliberately.
                 continue;
             }
             basis.push(u * (1.0 / norm));
@@ -124,7 +124,7 @@ impl<M: Manifold> OrthonormalFrame<M> {
 ///
 /// Draws `2 · dim(M)` i.i.d. Gaussian tangent vectors (the oversampling is
 /// insurance against near-linear dependence in the first `dim(M)` draws) and
-/// orthonormalises via Gram-Schmidt.
+/// orthonormalises via Gram–Schmidt.
 pub fn random_frame_at<M: Manifold, R: Rng>(
     manifold: &M,
     p: &M::Point,

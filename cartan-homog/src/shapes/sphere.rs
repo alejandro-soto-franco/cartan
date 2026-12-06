@@ -24,7 +24,7 @@ impl Shape<Order2> for Sphere {
     }
 }
 
-/// Extract bulk and shear moduli from a Kelvin-Mandel stiffness tensor assuming isotropy.
+/// Extract bulk and shear moduli from a Kelvin–Mandel stiffness tensor assuming isotropy.
 pub(crate) fn extract_k_mu_iso(c: &Km6) -> Result<(f64, f64), HomogError> {
     let (j, k_proj) = Order4::iso_projectors();
     let trace_j = j.trace();

@@ -49,8 +49,8 @@
 //! tetrahedron at all, and at `n = 3, k = 1` the unique one is negative on every
 //! tetrahedron of a subdivided cube, which is the ordinary way to mesh a box.
 //!
-//! Giving up diagonality restores both properties, which is what this crate
-//! does. [`local_star`] is consistent to machine precision and
+//! Giving up diagonality restores both properties, and this crate does so.
+//! [`local_star`] is consistent to machine precision and
 //! positive definite on every simplex tested, slivers, needles and caps
 //! included.
 
@@ -96,8 +96,8 @@ impl Consistency {
     /// The least-squares diagonal star, and its consistency residual.
     ///
     /// The residual is zero where a consistent diagonal star exists and positive
-    /// where the system is overdetermined, which is what the table above
-    /// predicts and what makes this a usable test rather than a guess.
+    /// where the system is overdetermined, as the table above predicts. The
+    /// residual is therefore a usable test.
     pub fn best_diagonal(&self) -> (DVector<f64>, f64) {
         // Each equation is one symmetric entry of `dofs^T D dofs`.
         let m = self.gram.nrows();

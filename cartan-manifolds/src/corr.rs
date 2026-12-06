@@ -54,7 +54,7 @@
 //!
 //! ## References
 //!
-//! - Higham, N. J. (2002). Computing the Nearest Correlation Matrix — a
+//! - Higham, N. J. (2002). Computing the Nearest Correlation Matrix - a
 //!   Problem from Finance. IMA Journal of Numerical Analysis, 22(3), 329-343.
 //! - Absil, Mahony, Sepulchre. Optimization Algorithms on Matrix Manifolds.
 //!   Princeton, 2008. (flat manifold geometry, Chapter 3.)
@@ -96,7 +96,7 @@ const PROJ_TOL: Real = 1e-12;
 /// subset of the affine subspace {C ∈ Sym(N) : C_{ii} = 1} of the
 /// Euclidean space Sym(N).
 ///
-/// The zero-sized type `Corr<N>` carries no data; the geometry is fully
+/// The zero-sized type `Corr<N>` has no data; the geometry is fully
 /// determined by the dimension parameter N.
 ///
 /// # Type parameter
@@ -176,8 +176,8 @@ impl<const N: usize> Manifold for Corr<N> {
     fn inner(&self, _p: &Self::Point, u: &Self::Tangent, v: &Self::Tangent) -> Real {
         // tr(UV) = sum_ij U_ij V_ji, which is O(N^2). Forming the product and
         // then taking its trace computes N^3 entries to read N of them.
-        // Written out rather than as a Frobenius dot so it stays exact for a
-        // non-symmetric ambient argument, where the two differ.
+        // Written out so it stays exact for a non-symmetric ambient argument,
+        // where a Frobenius dot differs.
         let mut s = 0.0;
         for i in 0..N {
             for j in 0..N {

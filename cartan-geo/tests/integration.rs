@@ -187,7 +187,7 @@ fn jacobi_euclidean_is_linear() {
 fn jacobi_sphere_norm_at_zero() {
     // On S², a Jacobi field with J(0) = 0 and J'(0) = u (unit tangent)
     // satisfies ||J(t)|| = sin(t * ||v||) where ||v|| is the geodesic speed.
-    // Here we just check that J(0) = j0 exactly.
+    // Here we check that J(0) = j0 exactly.
     let s2 = Sphere::<3>;
     let p = SVector::<Real, 3>::from([0.0, 0.0, 1.0]);
     let v = SVector::<Real, 3>::from([1.0, 0.0, 0.0]); // unit speed along S²

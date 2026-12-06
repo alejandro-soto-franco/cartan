@@ -1,7 +1,6 @@
-//! # The manifold catalogue
+//! # Manifold catalogue
 //!
-//! Dimensions are const generic, so a shape mismatch is a compile error rather
-//! than a runtime panic. `Sphere::<3>` is the 2-sphere in R^3: the parameter is
+//! Dimensions are const generic, so a shape mismatch is a compile error. `Sphere::<3>` is the 2-sphere in R^3: the parameter is
 //! the ambient dimension, and the intrinsic dimension follows from it.
 //!
 //! | manifold | type | intrinsic dim | curvature | tier |
@@ -11,25 +10,25 @@
 //! | Special orthogonal | `SpecialOrthogonal<N>` | N(N-1)/2 | K >= 0 | alloc |
 //! | Special Euclidean | `SpecialEuclidean<N>` | N(N+1)/2 | flat x sphere | alloc |
 //! | SPD, affine-invariant | `Spd<N>` | N(N+1)/2 | K <= 0 | std |
-//! | SPD, Bures-Wasserstein | `SpdBuresWasserstein<N>` | N(N+1)/2 | K >= 0 | std |
+//! | SPD, Bures–Wasserstein | `SpdBuresWasserstein<N>` | N(N+1)/2 | K >= 0 | std |
 //! | Grassmann Gr(N, K) | `Grassmann<N, K>` | K(N-K) | 0 <= K <= 2 | alloc |
 //! | Correlation | `Corr<N>` | N(N-1)/2 | flat | std |
 //! | Q-tensor Sym_0(R^3) | `QTensor3` | 5 | flat | std |
 //!
-//! The tier column matters if you are building for a target without std. The
+//! Use the tier column when building for a target without std. The
 //! std-only entries need an eigen decomposition, whose Jacobi iteration is not
-//! available in `core`. See the crate-level docs for the feature ladder.
+//! available in `core`. See the crate-level docs for the feature tiers.
 //!
 //! ## Choosing between the two SPD metrics
 //!
 //! Both put a geometry on symmetric positive-definite matrices, and they
 //! disagree about what a straight line is. The affine-invariant metric is
 //! negatively curved and sends the boundary of the cone to infinite distance,
-//! so a geodesic can never reach a singular matrix. Bures-Wasserstein is
+//! so a geodesic can never reach a singular matrix. Bures–Wasserstein is
 //! positively curved and the boundary sits at finite distance.
 //!
 //! Pick affine-invariant when degeneracy should be unreachable, such as
-//! covariance interpolation that must stay invertible. Pick Bures-Wasserstein
+//! covariance interpolation that must stay invertible. Pick Bures–Wasserstein
 //! when the quantity is an optimal-transport distance between Gaussians.
 //!
 //! ```
@@ -59,9 +58,9 @@
 //!
 //! ## Rotations
 //!
-//! `SpecialOrthogonal<N>` carries the bi-invariant metric, so `exp` is the
+//! `SpecialOrthogonal<N>` has the bi-invariant metric, so `exp` is the
 //! matrix exponential of a skew-symmetric matrix. For N = 2 and N = 3 it uses
-//! Rodrigues' formula, which is exact rather than a truncated series.
+//! Rodrigues' formula, an exact expression.
 //!
 //! ```
 //! use cartan::prelude::*;

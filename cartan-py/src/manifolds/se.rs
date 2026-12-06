@@ -8,7 +8,7 @@
 //! vectors follow the same tuple structure. Supported sizes: 2 and 3.
 //!
 //! Unlike the vector and matrix manifolds, SE(N) uses tuple-based I/O,
-//! so this module is hand-written rather than macro-generated.
+//! so this module is hand-written.
 
 use pyo3::exceptions::{PyNotImplementedError, PyValueError};
 use pyo3::prelude::*;

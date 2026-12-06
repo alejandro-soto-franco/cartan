@@ -3,17 +3,17 @@
 //! Two files per frame: an unstructured grid of the tetrahedra with the fields
 //! at its points, and a polydata of the disclination lines.
 //!
-//! ASCII rather than base64 binary. The meshes that get looked at are small,
-//! the files stay readable, and a reader can check a value by eye. `cartan-io`
-//! has a binary writer for production-sized output, built on the simplicial
-//! complex type rather than this crate's.
+//! The output is ASCII. The meshes that get looked at are small, the files
+//! stay readable, and a reader can check a value by eye. `cartan-io` has a
+//! binary writer for production-sized output, built on its own simplicial
+//! complex type.
 //!
 //! ## Fields
 //!
 //! - `director`: the frame's principal axis, `R e_z`. Defined at any harmonic
 //!   degree, and at degree 2 it is the nematic director.
 //! - `frame_x`, `frame_y`: the other two axes, so a glyph can show the full
-//!   frame rather than one axis.
+//!   frame and not one axis.
 //! - `order`: the norm of the invariant tensor, a scalar order measure that
 //!   works at any degree.
 //! - `amplitude_i`: the amplitudes themselves.

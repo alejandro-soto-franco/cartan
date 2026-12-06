@@ -161,9 +161,8 @@ fn gr_exp_dyn(q: &DMatrix<Real>, v: &DMatrix<Real>) -> DMatrix<Real> {
 /// `dist` inherits this, since it defers to this routine for small angles.
 ///
 /// The fix is the sine-based branch of Bjorck and Golub, taking small angles
-/// from the singular values of (I - QQ^T)P instead of from Q^T P. That is a
-/// change to the algorithm rather than to its arithmetic and is left for its
-/// own change.
+/// from the singular values of (I - QQ^T)P. That changes
+/// the algorithm, not its arithmetic, and is left for its own change.
 ///   6.  Log = Q_Z diag(θ) U_M^T
 ///
 /// Returns CutLocus error if any principal angle ≥ π/2 − ε (cos ≤ ε).
@@ -211,7 +210,7 @@ fn gr_log_dyn(q: &DMatrix<Real>, p: &DMatrix<Real>) -> Result<DMatrix<Real>, Car
             q_z.set_column(i, &col);
         }
         // If s ≈ 0: θ_i ≈ 0, tangent component ≈ 0. Leave column as-is
-        // (it will be multiplied by θ_i ≈ 0 below, giving ~0).
+        // (multiplied by θ_i ≈ 0 below, it contributes ~0).
     }
 
     // θ_i = arccos(d_i).
@@ -629,9 +628,9 @@ mod tests {
     use approx::assert_abs_diff_eq;
     use rand::SeedableRng;
 
-    /// `dist` reads principal angles off the singular values instead of
-    /// routing through `log`. Where `log` is defined the two must agree; where
-    /// it is not, `dist` must still return the distance rather than an error.
+    /// `dist` reads principal angles from the singular values without
+    /// calling `log`. Where `log` is defined the two must agree; where
+    /// it is not, `dist` must still return the distance without an error.
     #[test]
     fn test_dist_matches_norm_of_log_and_is_total() {
         use rand::SeedableRng;
@@ -695,7 +694,7 @@ mod tests {
             );
 
             // A subspace nudged by a tiny tangent: the distance should track
-            // the step size rather than bottom out at the arccos floor.
+            // the step size below the arccos floor.
             //
             // The step is re-projected before its length is taken, since
             // `random_tangent` need not be exactly horizontal and the geodesic
@@ -709,8 +708,7 @@ mod tests {
             // optimisation is responsible for. Note that neither quantity
             // recovers `expected` in every configuration: `exp` followed by
             // `log` does not always round-trip on this manifold, which
-            // predates this change and is why the comparison is against
-            // ||log|| rather than against the step length.
+            // predates this change and is why the comparison is against ||log||.
             let via_log = m.log(&a, &b).map(|w| m.norm(&a, &w)).unwrap();
             assert!(
                 (d - via_log).abs() < 1e-15,

@@ -23,7 +23,7 @@ pub enum StochasticError {
         noise_dim: usize,
     },
 
-    /// Gram-Schmidt orthonormalisation failed because the candidate basis was
+    /// Gram–Schmidt orthonormalisation failed because the candidate basis was
     /// numerically rank-deficient (encountered a vector of near-zero norm
     /// after subtracting prior projections).
     #[error("gram-schmidt failure at index {index}: residual norm {norm} below {threshold}")]

@@ -94,7 +94,7 @@ def sphere_transport(p, q, v):
 #
 # The plain kernels above allocate a fresh numpy array per call, which for a
 # 3-vector costs several times the arithmetic. These write into a buffer the
-# caller owns and use scalar loops rather than array expressions, removing
+# caller owns and use scalar loops in place of array expressions, which removes
 # every intermediate allocation as well.
 #
 # `fastmath=True` permits reassociation. It buys nothing on the allocating
@@ -102,8 +102,8 @@ def sphere_transport(p, q, v):
 # allocation is gone. Results still agree with cartan to 5.6e-17.
 #
 # The interface differs: the caller preallocates and the result is written
-# rather than returned. That is a fair thing to do in a hot loop, and it is
-# reported separately from the value-returning column for that reason.
+# and not returned. The column is reported separately from the
+# value-returning column for that reason.
 
 
 @njit(cache=True, fastmath=True)
@@ -245,8 +245,8 @@ def spd_dist(p, q):
 # ── Batched drivers, so the timing loop never leaves nopython mode ──────────
 
 
-# One driver per return shape. Accumulating a single element rather than a
-# sum of the result keeps the loop from adding a pass over the data, which
+# One driver per return shape. Accumulating a single element in place of a
+# sum of the result avoids an extra pass over the data, which
 # would inflate the cheapest sphere cases.
 
 

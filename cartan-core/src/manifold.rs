@@ -18,7 +18,7 @@
 //! This matches the convention used by Pymanopt, Geomstats, and Manopt.
 //!
 //! **exp is total, log returns Result:** On a complete Riemannian manifold
-//! (all v0.1 manifolds are complete by Hopf-Rinow), the exponential map
+//! (all v0.1 manifolds are complete by Hopf–Rinow), the exponential map
 //! is defined on all of T_pM. The logarithmic map fails at the cut locus.
 //!
 //! **Retraction:** Cheap retractions live on the `Retraction` trait, not the base
@@ -41,7 +41,7 @@ use crate::{CartanError, Real};
 ///
 /// This is the foundational trait in cartan. It defines the geometric
 /// structure needed for optimization, geodesic computation, and statistics
-/// on manifolds. Every concrete manifold (Sphere, SO(n), SPD(n), etc.)
+/// on manifolds. Every manifold (Sphere, SO(n), SPD(n), etc.)
 /// implements this trait.
 ///
 /// # Type parameters
@@ -91,7 +91,7 @@ pub trait Manifold {
     /// the ball B(0, r) in T_pM. Log/exp roundtrips are valid for
     /// tangent vectors with norm < injectivity_radius.
     ///
-    /// Returns f64::INFINITY for Cartan-Hadamard manifolds (SPD, Hyperbolic)
+    /// Returns f64::INFINITY for Cartan–Hadamard manifolds (SPD, Hyperbolic)
     /// where exp is a global diffeomorphism.
     ///
     /// - Sphere S^{N-1}: pi
@@ -128,7 +128,7 @@ pub trait Manifold {
     /// Exponential map: Exp_p(v).
     ///
     /// Follows the unique geodesic gamma with gamma(0) = p, gamma'(0) = v
-    /// for unit time. Total on complete manifolds by the Hopf-Rinow theorem.
+    /// for unit time. Total on complete manifolds by the Hopf–Rinow theorem.
     /// All v0.1 manifolds are complete, so this always succeeds.
     ///
     /// Ref: do Carmo, "Riemannian Geometry", Chapter 3, Proposition 2.4.
@@ -178,7 +178,7 @@ pub trait Manifold {
     /// Orthogonal projection from ambient space onto tangent space T_p M.
     ///
     /// Since Tangent uses ambient coordinates, any ambient vector can be
-    /// passed as a Tangent value and projected. This also serves as the
+    /// passed as a Tangent value and projected. This is also the
     /// Euclidean-to-Riemannian gradient conversion:
     ///   riem_grad = project_tangent(p, eucl_grad)
     ///

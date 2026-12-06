@@ -1,38 +1,35 @@
 # cartan
 
-Top-level facade for the [cartan](https://github.com/alejandro-soto-franco/cartan)
-workspace: Riemannian geometry, manifold optimisation, and geodesic
-computation in Rust.
+Facade crate for the [cartan](https://github.com/alejandro-soto-franco/cartan)
+workspace: Riemannian geometry, manifold optimisation and geodesic computation
+in Rust.
 
 [![crates.io](https://img.shields.io/crates/v/cartan.svg)](https://crates.io/crates/cartan)
 [![docs.rs](https://docs.rs/cartan/badge.svg)](https://docs.rs/cartan)
 
-## What this crate does
+## Overview
 
-`cartan` is a re-export façade. Downstream users add `cartan = "0.11"` and
-get the most commonly used items from the subcrates under one namespace,
-with no need to track sibling crate versions individually.
+`cartan` re-exports the commonly used items of the subcrates under one
+namespace. Add `cartan = "0.11"` to track a single version for all of them.
 
-For finer-grained dependency control (e.g. embedded targets that want
-`cartan-core` without `cartan-manifolds`, or projects that want the FFT
-stack without the optimisation layer), depend on the subcrates directly.
+To control dependencies more finely, for example `cartan-core` without
+`cartan-manifolds` on an embedded target, depend on the subcrates directly.
 
 ## Workspace layout
 
-| Subcrate | What it does |
+| subcrate | contents |
 |---|---|
 | [`cartan-core`](../cartan-core) | Abstract trait system: `Manifold`, `Retraction`, `ParallelTransport`, `Connection`, `Curvature` |
 | [`cartan-manifolds`](../cartan-manifolds) | Manifold implementations: `Sphere<N>`, `Grassmann<N,K>`, `Spd<N>`, `SO(N)`, `SE(N)`, `Stiefel<N,K>` |
 | [`cartan-optim`](../cartan-optim) | Optimisation: RGD, RCG, RTR, Fréchet mean |
 | [`cartan-geo`](../cartan-geo) | Geodesics, curvature queries, Jacobi field integration |
 | [`cartan-dec`](../cartan-dec) | Discrete exterior calculus on simplicial meshes, k-atic line bundles, Stokes solver |
-| [`cartan-remesh`](../cartan-remesh) | 2D + 3D adaptive remeshing (split / collapse / flip / red-refinement) |
+| [`cartan-remesh`](../cartan-remesh) | 2D and 3D adaptive remeshing (split, collapse, flip, red refinement) |
 | [`cartan-stochastic`](../cartan-stochastic) | Frame bundle, horizontal lift, Stratonovich development, Wishart SDE on SPD |
-| [`cartan-homog`](../cartan-homog) | Mean-field + full-field homogenisation; spectral solver via `cartan-gpu` |
-| [`cartan-homog-valid`](../cartan-homog-valid) | numerical cross-validation harness |
-| [`cartan-gpu`](../cartan-gpu) | Portable GPU primitives: VkFFT (Vulkan) + cuFFT (CUDA) unified behind one trait, zero-copy interop |
-| [`cartan-gpu-sys`](../cartan-gpu-sys) | Raw FFI to vendored VkFFT (internal plumbing for `cartan-gpu`) |
-| [`cartan-py`](../cartan-py) | PyO3 / numpy bindings to the full library |
+| [`cartan-homog`](../cartan-homog) | Mean-field and full-field homogenisation; spectral solver via `cartan-gpu` |
+| [`cartan-homog-valid`](../cartan-homog-valid) | Numerical cross-validation harness |
+| [`cartan-gpu`](../cartan-gpu) | wgpu compute primitives; retired at 0.9.0, see its README |
+| [`cartan-py`](../cartan-py) | PyO3 and numpy bindings |
 
 ## Quick start
 
@@ -50,10 +47,9 @@ let v_back = s2.log(&p, &q).unwrap();
 let d = s2.dist(&p, &q).unwrap();
 ```
 
-See the [top-level README](../README.md) for the full feature catalogue,
-no_std support, and the published rendered documentation site at
-[cartan.sotofranco.dev](https://cartan.sotofranco.dev).
+The [top-level README](../README.md) lists the features and no_std support.
+Documentation is at [cartan.sotofranco.dev](https://cartan.sotofranco.dev).
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

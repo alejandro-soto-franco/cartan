@@ -28,12 +28,12 @@
 //! ## Note on eigendecomposition
 //!
 //! nalgebra's `symmetric_eigen()` requires `Const<N>: ToTypenum`, which is
-//! only satisfied for specific concrete sizes. For generic `const N: usize`
+//! only satisfied for specific sizes. For generic `const N: usize`
 //! we work via `DMatrix` and convert back to `SMatrix`.
 //!
 //! ## References
 //!
-//! - Higham, N. J. (2002). "Computing the Nearest Correlation Matrix — a Problem
+//! - Higham, N. J. (2002). "Computing the Nearest Correlation Matrix - a Problem
 //!   from Finance." *IMA Journal of Numerical Analysis*, 22(3), 329–343.
 //! - Pennec, X., Fillard, P., Ayache, N. (2006). "A Riemannian Framework for
 //!   Tensor Computing." IJCV 66(1), 41–66. (SPD exp/log/sqrt formulas.)
@@ -210,7 +210,7 @@ pub(crate) fn sym_log<const N: usize>(m: &SMatrix<Real, N, N>) -> SMatrix<Real, 
 
 /// Matrix exponential of a symmetric matrix: exp(S).
 ///
-/// Valid for any symmetric input (not just PD). The result is always PD
+/// Valid for any symmetric input, PD included. The result is always PD
 /// since exp maps eigenvalues v -> e^v > 0.
 ///
 /// Uses eigendecomposition: S = V D V^T, exp(S) = V exp(D) V^T.

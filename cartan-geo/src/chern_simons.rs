@@ -1,9 +1,9 @@
 // ~/cartan/cartan-geo/src/chern_simons.rs
 
-//! Chern-Simons 3-form on a principal `G`-bundle.
+//! Chern–Simons 3-form on a principal `G`-bundle.
 //!
 //! Given a `g`-valued connection 1-form `A` on a 3-parameter chart, the
-//! Chern-Simons 3-form is
+//! Chern–Simons 3-form is
 //!
 //! ```text
 //! CS(A) = Tr( A wedge dA + (2/3) A wedge A wedge A ).
@@ -30,7 +30,7 @@
 //!   but the trace conventions assume it.
 //! - [`cs_density_u1`] / [`cs_density_su2`]: pointwise evaluators returning
 //!   the coefficient of `du wedge dv wedge dw` in `CS(A)`.
-//! - [`integrate_cs_u1`] / [`integrate_cs_su2`]: tensor-product Gauss-Legendre
+//! - [`integrate_cs_u1`] / [`integrate_cs_su2`]: tensor-product Gauss–Legendre
 //!   integrators over a 3D box. Bound by the supplied node count per axis.
 //!
 //! ## Canonical example: `U(1)` Hopf bundle on `S^3`
@@ -56,7 +56,7 @@
 //!
 //! recovers `- c_1^2 = - 1` for the Hopf bundle (`c_1 = + or - 1`). The test
 //! at the bottom of this file verifies the integrator reproduces this value
-//! to numerical tolerance via tensor-product Gauss-Legendre quadrature.
+//! to numerical tolerance via tensor-product Gauss–Legendre quadrature.
 //!
 //! ## What it does not do
 //!
@@ -72,7 +72,7 @@
 //!
 //! ## Relation to the cartan stack
 //!
-//! Chern-Simons lives at layer L0 alongside [`crate::curvature`] and
+//! Chern–Simons lives at layer L0 alongside [`crate::curvature`] and
 //! [`crate::holonomy`]: it is a secondary characteristic class built from
 //! curvature, and consumes the same connection data the rest of `cartan-geo`
 //! uses. There is no prior public Rust implementation of `CS(A)` at the
@@ -87,7 +87,7 @@
 //!   polynomial." Communications in Mathematical Physics 121 (1989), 351-399.
 //!   DOI: 10.1007/BF01217730. The CS action as a topological gauge theory.
 //! - Nakahara, M. "Geometry, Topology and Physics." Second edition, IOP, 2003.
-//!   Chapter 11.5 (Chern-Simons forms). Standard reference for the
+//!   Chapter 11.5 (Chern–Simons forms). Standard reference for the
 //!   conventions used here.
 
 use alloc::boxed::Box;
@@ -184,7 +184,7 @@ pub fn cs_density_su2(conn: &Su2Connection, u: f64, v: f64, w: f64) -> Real {
 }
 
 /// Integrate `CS(A)` over a 3D box `[u0, u1] x [v0, v1] x [w0, w1]` for the
-/// abelian `U(1)` case via tensor-product Gauss-Legendre quadrature.
+/// abelian `U(1)` case via tensor-product Gauss–Legendre quadrature.
 ///
 /// `n_per_axis` selects the quadrature rule. Supported values: 4, 5, 8, 16.
 pub fn integrate_cs_u1(conn: &U1Connection, bounds: [(f64, f64); 3], n_per_axis: usize) -> Real {
@@ -239,7 +239,7 @@ fn gauss_legendre(n: usize) -> (&'static [f64], &'static [f64]) {
     }
 }
 
-// Gauss-Legendre nodes and weights on [-1, 1]. Standard tabulated values.
+// Gauss–Legendre nodes and weights on [-1, 1]. Standard tabulated values.
 
 const GL4_NODES: [f64; 4] = [
     -0.861_136_311_594_052_5,

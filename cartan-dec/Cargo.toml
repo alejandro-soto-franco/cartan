@@ -1,6 +1,6 @@
 [package]
 name = "cartan-dec"
-description = "Discrete exterior calculus on Riemannian manifolds: simplicial complexes, Hodge operators, and covariant differential operators built on cartan-core"
+description = "Discrete exterior calculus on Riemannian manifolds: simplicial meshes, Hodge operators and covariant differential operators"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

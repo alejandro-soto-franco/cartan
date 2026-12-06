@@ -10,12 +10,12 @@
 //! where `B_t ∈ R^{N×N}` is a standard matrix Brownian motion (entries i.i.d.
 //! `N(0, 1)`) and `n` is the shape parameter (for the classical Wishart this
 //! equals `N`). Under the affine-invariant metric the drift term is the
-//! Christoffel correction that makes `X_t` a genuine Brownian motion on
-//! `SPD(N)` with the Laplace-Beltrami generator; under the Bures-Wasserstein
+//! Christoffel correction that makes `X_t` a Brownian motion on
+//! `SPD(N)` with the Laplace–Beltrami generator; under the Bures–Wasserstein
 //! metric the same SDE is a Riemannian Brownian motion up to a tangent-space
 //! re-parameterisation.
 //!
-//! This helper is purely *stochastic* — it does not assume which Riemannian
+//! This helper is purely *stochastic*: it does not assume which Riemannian
 //! structure the SPD cone is equipped with. For metric-consistent BM on
 //! `Spd<N>` (affine-invariant) or `SpdBuresWasserstein<N>`, combine the
 //! generic [`crate::stochastic_development`] with the chosen manifold.

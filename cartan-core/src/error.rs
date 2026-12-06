@@ -25,7 +25,7 @@ pub enum CartanError {
     ///
     /// On the sphere, this means the two points are nearly antipodal.
     /// On SO(n), this means the rotation angle is near pi.
-    /// On Cartan-Hadamard manifolds (SPD, Hyperbolic), this should
+    /// On Cartan–Hadamard manifolds (SPD, Hyperbolic), this should
     /// never occur since the cut locus is empty.
     CutLocus {
         #[cfg(feature = "alloc")]

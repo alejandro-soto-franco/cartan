@@ -9,14 +9,13 @@
 //!
 //! and the force `f = div sigma` therefore needs `m - 1`.
 //!
-//! `m` is the harmonic degree of the invariant tensor, which is what the code
-//! reads from `InvariantBasis::degree`, not the symmetry order. They agree for
+//! `m` is the harmonic degree of the invariant tensor, read by the code from
+//! `InvariantBasis::degree`. It differs from the symmetry order. They agree for
 //! the dihedral family, where a `p`-atic has `m = p`, and part elsewhere:
 //! `Dicyclic<1>` has `m = 3`, `Cyclic<8>` has `m = 5` against an image order
 //! of 4, and the polyhedral groups have no symmetry order while having
 //! `m = 3, 4, 6`. Stating the counting in `m` covers every symmetry the crate
-//! supports. The passive theory
-//! uses the same counting: Krommydas, Carenza and Giomi write the reactive
+//! supports. The passive theory uses the same counting: Krommydas, Carenza and Giomi write the reactive
 //! stress for general `p` with the same `grad^(x)(p-2)` prefactor. The linear
 //! coupling familiar from nematics does not generalise: Giomi, Toner and
 //! Sarkar state that `p = 1, 2` are the only orders at which the strain rate
@@ -25,8 +24,8 @@
 //! **This active form is a construction, not a citation.** The literature
 //! keeps `sigma^active[T]` unspecified for `p > 2`, saying only that it
 //! comprises the symmetry-allowed contractions of `T`. What is cited is the
-//! index counting; what is chosen is applying it to `Q_p` rather than to some
-//! other allowed contraction.
+//! index counting; the choice made here is to apply it to `Q_p`, where any
+//! other allowed contraction was possible.
 //!
 //! ## Any degree
 //!
@@ -150,11 +149,10 @@ pub fn active_force_general(
     }
     // `field` now holds sigma / zeta, rank 2, at the vertices.
 
-    // The final divergence is taken exactly on each cell rather than by
-    // recovery: the rank-2 field is piecewise linear, so its divergence is
-    // constant on the cell and needs no averaging. Recovering here instead
-    // would smooth the result and, at degree 2, would disagree with the direct
-    // assembly by O(h) rather than reproducing it.
+    // The final divergence is taken exactly on each cell: the rank-2 field
+    // is piecewise linear, so its divergence is constant on the cell and
+    // needs no averaging. Recovery here would smooth the result and, at
+    // degree 2, would differ from the direct assembly by O(h).
     let mut f = DVector::zeros(c.n_edges());
     const LE: [[usize; 2]; 6] = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
     for tet in c.tets() {
@@ -204,7 +202,7 @@ mod tests {
 
     /// A constant order parameter has zero divergence, so the force must
     /// vanish exactly. This is the test that catches a wrong derivative order:
-    /// any term without a derivative survives a uniform field.
+    /// any term without a derivative is nonzero on a uniform field.
     #[test]
     fn a_uniform_field_drives_no_force() {
         let (c, g) = rig(2);
@@ -256,8 +254,8 @@ mod tests {
     }
 
     /// A spatially varying field drives a force, and it is the divergence of
-    /// the stress rather than an artefact of the assembly: scaling the
-    /// activity scales the force exactly.
+    /// the stress, not an artefact of the assembly: scaling the activity
+    /// scales the force exactly.
     #[test]
     fn a_varying_field_drives_a_force_linear_in_activity() {
         let (c, g) = rig(2);
@@ -284,7 +282,7 @@ mod tests {
     }
 
     /// Higher symmetry orders need more derivatives than piecewise-linear
-    /// elements supply, and say so rather than returning a wrong number.
+    /// elements supply, and report an error.
     #[test]
     fn higher_orders_report_insufficient_regularity() {
         let (c, g) = rig(1);

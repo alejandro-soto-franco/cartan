@@ -1,4 +1,4 @@
-//! Symmetric Positive Definite manifold SPD(N) with the **Bures-Wasserstein** metric.
+//! Symmetric Positive Definite manifold SPD(N) with the **Bures–Wasserstein** metric.
 //!
 //! This is a second Riemannian structure on the SPD cone, distinct from the
 //! affine-invariant metric in [`crate::spd`]. It is the quotient geometry of
@@ -7,7 +7,7 @@
 //! centred Gaussian measures. It is the natural geometry for covariance
 //! interpolation under optimal transport (McCann, Brenier) and for
 //! vol-surface state spaces where the metric should penalise outright
-//! movement of the distribution rather than relative re-parameterisation.
+//! movement of the distribution and ignore relative re-parameterisation.
 //!
 //! ## Metric
 //!
@@ -40,9 +40,9 @@
 //! ```
 //!
 //! `T` is the McCann-Brenier optimal transport map from the centred Gaussian
-//! `N(0, P)` to `N(0, Q)` evaluated on the underlying R^N — a linear map
+//! `N(0, P)` to `N(0, Q)` evaluated on the underlying R^N: a linear map
 //! represented by a symmetric matrix. `Log_P` is well-defined globally:
-//! Bures-Wasserstein SPD is geodesically complete and the exponential map
+//! Bures–Wasserstein SPD is geodesically complete and the exponential map
 //! is a global diffeomorphism (no cut locus).
 //!
 //! ## Distance
@@ -55,15 +55,15 @@
 //!
 //! ## Curvature
 //!
-//! Bures-Wasserstein SPD has **non-negative** sectional curvature bounded
+//! Bures–Wasserstein SPD has **non-negative** sectional curvature bounded
 //! above by a dimensional constant (Takatsu, 2011). Contrast with the
 //! affine-invariant metric which has non-positive curvature. Ricci and
 //! sectional curvature impls are intentionally deferred pending a
-//! Bismut-Elworthy-Li consumer that actually reads them.
+//! Bismut–Elworthy–Li consumer that reads them.
 //!
 //! ## References
 //!
-//! - Bhatia, R., Jain, T., Lim, Y. "On the Bures-Wasserstein distance between
+//! - Bhatia, R., Jain, T., Lim, Y. "On the Bures–Wasserstein distance between
 //!   positive definite matrices." *Expositiones Mathematicae* 37(2), 2019.
 //! - Malagò, L., Montrucchio, L., Pistone, G. "Wasserstein Riemannian geometry
 //!   of Gaussian densities." *Information Geometry* 1, 2018.
@@ -77,10 +77,10 @@ use rand_distr::{Distribution, StandardNormal};
 
 use crate::util::sym::{sym_sqrt, sym_sqrt_inv, sym_symmetrize};
 
-/// SPD(N) equipped with the Bures-Wasserstein (optimal-transport) metric.
+/// SPD(N) equipped with the Bures–Wasserstein (optimal-transport) metric.
 ///
 /// Use this in preference to [`crate::Spd`] when the modelling intent is
-/// "distance between Gaussian measures" rather than "affine-invariant
+/// "distance between Gaussian measures" and not "affine-invariant
 /// geometry on covariance matrices." Typical applications: vol-surface
 /// regime interpolation, covariance transport under McCann optimal
 /// transport, model averaging with a Wasserstein barycentre.
@@ -98,7 +98,7 @@ pub struct SpdBuresWasserstein<const N: usize>;
 /// elementwise. Returns the solution in the ambient basis.
 ///
 /// Panics if any eigenvalue of `P` is non-positive (should not happen when
-/// `P` is genuinely SPD; caller is responsible for upstream validation).
+/// `P` is SPD; caller is responsible for upstream validation).
 fn solve_lyapunov_sym<const N: usize>(
     p: &SMatrix<Real, N, N>,
     u: &SMatrix<Real, N, N>,
@@ -150,7 +150,7 @@ impl<const N: usize> Manifold for SpdBuresWasserstein<N> {
     }
 
     fn injectivity_radius(&self, _p: &Self::Point) -> Real {
-        // Bures-Wasserstein SPD is a geodesically complete Alexandrov space
+        // Bures–Wasserstein SPD is a geodesically complete Alexandrov space
         // of non-negative curvature; exp is a global diffeomorphism on the
         // SPD cone. No cut locus.
         Real::INFINITY
@@ -162,7 +162,7 @@ impl<const N: usize> Manifold for SpdBuresWasserstein<N> {
         0.5 * (l_u * v).trace()
     }
 
-    /// Bures-Wasserstein distance, in closed form.
+    /// Bures–Wasserstein distance, in closed form.
     ///
     /// ```text
     /// d(P, Q)^2 = tr(P) + tr(Q) - 2 tr((P^{1/2} Q P^{1/2})^{1/2})
@@ -320,7 +320,7 @@ impl<const N: usize> Retraction for SpdBuresWasserstein<N> {
 
 /// Differentiated-retraction vector transport.
 ///
-/// Parallel transport in the Bures-Wasserstein geometry does not admit a
+/// Parallel transport in the Bures–Wasserstein geometry does not admit a
 /// clean closed form for general `N` (unlike the affine-invariant metric).
 /// We expose the weaker `VectorTransport` instead, computed as the Fréchet
 /// derivative of the retraction:
@@ -329,7 +329,7 @@ impl<const N: usize> Retraction for SpdBuresWasserstein<N> {
 /// T_{P, V}(U) = (d/ds) Exp_P(V + s · U) |_{s=0}.
 /// ```
 ///
-/// For the Bures-Wasserstein exponential `Exp_P(V) = (I + L_P[V])^T · P · (I + L_P[V])`,
+/// For the Bures–Wasserstein exponential `Exp_P(V) = (I + L_P[V])^T · P · (I + L_P[V])`,
 /// the directional derivative in the direction `U` works out to
 ///
 /// ```text
@@ -340,11 +340,11 @@ impl<const N: usize> Retraction for SpdBuresWasserstein<N> {
 /// expression. It satisfies the vector-transport axioms (linearity in `U`,
 /// identity at `V = 0`) and is first-order accurate as an approximation to
 /// exact parallel transport. Note that it is **not** an isometry in
-/// general — downstream algorithms that need isometric transport (e.g. exact
+/// general: downstream algorithms that need isometric transport (e.g. exact
 /// conjugate-gradient beta) should resort to Schild's ladder or pole ladder.
 ///
 /// The critical consumer in this stack is `cartan_stochastic::stratonovich_step`,
-/// which only needs vector transport + Gram-Schmidt re-orthonormalisation
+/// which only needs vector transport + Gram–Schmidt re-orthonormalisation
 /// and so tolerates the non-isometry: the re-orthonormalisation absorbs the
 /// discretisation and isometry drift at each step.
 impl<const N: usize> VectorTransport for SpdBuresWasserstein<N> {
@@ -362,7 +362,7 @@ impl<const N: usize> VectorTransport for SpdBuresWasserstein<N> {
     }
 }
 
-/// Bures-Wasserstein squared distance.
+/// Bures–Wasserstein squared distance.
 ///
 /// `d_{BW}(P, Q)^2 = tr(P) + tr(Q) - 2 · tr((P^{1/2} · Q · P^{1/2})^{1/2})`.
 ///

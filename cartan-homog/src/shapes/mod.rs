@@ -1,4 +1,4 @@
-//! Shape trait and concrete inclusion kinds.
+//! Shape trait and the inclusion kinds.
 //!
 //! Each `Shape<O>` provides the Hill polarization tensor `P(C_ref, shape)` and the
 //! default dilute concentration `A_dil = (I + P : (C_phase - C_ref))^{-1}`.

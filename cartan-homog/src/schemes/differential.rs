@@ -1,9 +1,9 @@
 //! Differential scheme: ODE-based incremental dilution. Two variants:
 //!
-//! - `Differential` (Roscoe-Brinkman form): integrates `dC*/df` on stiffness.
+//! - `Differential` (Roscoe–Brinkman form): integrates `dC*/df` on stiffness.
 //!   Default; numerically stable when the inclusion is stiffer than the matrix.
 //!
-//! - `DifferentialCompliance` (Norris-Davies dual form): integrates `dS*/df`
+//! - `DifferentialCompliance` (Norris–Davies dual form): integrates `dS*/df`
 //!   on compliance `S = C^{-1}`. Numerically stable when the inclusion is
 //!   softer than the matrix (dry-pore / crack limit). The dual scheme
 //!   converges to a DIFFERENT effective tensor than the primal form at
@@ -102,7 +102,7 @@ fn rate<O: TensorOrder>(
     Ok(O::scale(&contrib, 1.0 / (1.0 - f).max(1e-8)))
 }
 
-/// Dual (Norris-Davies) differential scheme on compliances. Integrates
+/// Dual (Norris–Davies) differential scheme on compliances. Integrates
 /// `dS*/df = 1/(1-f) · (S_1 - S*) : B_{1,S*}` with B the dual concentration
 /// tensor expressed through the primal Hill P: `B = (I + Q:(S_1-S*))^{-1}`
 /// where `Q = C* - C*:P:C*` is the dual Hill tensor. The final `C*` is

@@ -7,7 +7,7 @@
 //! by 4 sub-tets sharing its barycentre. This is *non-conforming* along faces
 //! shared with an un-flagged neighbour, but for the full-field cell problem
 //! we recompute K per tet from the barycentre anyway, so the solution loses
-//! only the conforming-FE optimality rate on hanging faces — the resulting
+//! only the conforming-FE optimality rate on hanging faces; the resulting
 //! K_eff is still unbiased and the refinement tracks the user-supplied
 //! indicator.
 

@@ -327,10 +327,9 @@ impl InvariantBasis {
 
     /// The action of `r` restricted to the harmonic subspace.
     ///
-    /// Obtained by exponentiating the precomputed generators rather than by
-    /// expanding monomials, so the cost is a `(2m+1)` square exponential
-    /// rather than a `(m+1)(m+2)/2` square polynomial substitution. At degree
-    /// 6 that is 13 against 28.
+    /// Obtained by exponentiating the precomputed generators. The cost is a
+    /// `(2m+1)` square exponential, against a `(m+1)(m+2)/2` square polynomial
+    /// substitution when expanding monomials. At degree 6 that is 13 against 28.
     #[must_use]
     pub fn rep_harmonic(&self, r: &Rotor3) -> DMatrix<f64> {
         let (theta, axis) = axis_angle(r);
@@ -452,8 +451,8 @@ impl InvariantBasis {
     ///
     /// The compile-time amplitude count cannot be derived from a const generic
     /// in general, so it is declared by a closed form and verified here. A
-    /// symmetry whose formula is wrong fails at first use rather than
-    /// silently indexing past its meaningful amplitudes.
+    /// symmetry whose formula is wrong fails at first use and never
+    /// indexes silently past its meaningful amplitudes.
     pub fn for_group<H: SymmetryGroup>() -> Result<Self, PaticError> {
         let computed_rank = separating_degree::<H>(H::INVARIANT_RANK.max(8))?;
         let b = Self::new::<H>(computed_rank);

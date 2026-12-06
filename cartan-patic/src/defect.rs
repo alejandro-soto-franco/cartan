@@ -39,7 +39,7 @@ fn dist_sq(a: &Rotor3, b: &Rotor3) -> f64 {
 /// When `-1` is the trivial charge the search runs over the group extended by
 /// `-1`, because `R` and `-R` are then the same state and a search that
 /// ignores the sign will report a large residual where there is none. That
-/// omission breaks conservation rather than accuracy: the detector loses the
+/// omission breaks conservation, and with it the detector: it loses the
 /// line exactly where the field's chart wraps, and tetrahedra there end up
 /// with an odd number of pierced faces.
 #[must_use]

@@ -23,8 +23,8 @@ impl<O: TensorOrder> Scheme<O> for AsymmetricSc {
                 if rve.is_matrix_phase(&ph.name) {
                     continue;
                 }
-                // A_r = (I + P(C^ASC) : (C_r - C^ASC))^{-1}  — concentration tensor
-                // contribution = (C_r - C_0) : A_r           — contrast is matrix-relative
+                // A_r = (I + P(C^ASC) : (C_r - C^ASC))^{-1}  (concentration tensor)
+                // contribution = (C_r - C_0) : A_r          (contrast is matrix-relative)
                 let dc_hom = O::sub(&ph.property, &c_hom);
                 let dc_matrix = O::sub(&ph.property, &c0);
                 let p = ph.shape.hill(&c_hom, &opts.integration)?;

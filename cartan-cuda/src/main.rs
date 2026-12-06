@@ -20,7 +20,7 @@ struct Batch {
 }
 
 /// Build a batch whose tangents sit well inside the injectivity radius, so
-/// `exp` and `log` invert each other and the comparison carries information.
+/// `exp` and `log` invert each other and the comparison is informative.
 fn make_batch(dim: usize, n: usize, seed: u64) -> Batch {
     use cartan_core::Manifold;
     use rand::SeedableRng;
@@ -150,8 +150,8 @@ fn main() {
 
     // The CPU exp renormalises its result and the GPU kernel does not, so the
     // two differ by whatever that correction is worth. On an exactly tangent
-    // input that is a few ulp, which is why the bound is 1e-13 rather than
-    // machine epsilon.
+    // input that is a few ulp. The bound is therefore 1e-13, above machine
+    // epsilon.
     const TOL: f64 = 1e-13;
 
     let mut worst_exp = 0.0f64;

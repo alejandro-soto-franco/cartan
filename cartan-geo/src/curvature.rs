@@ -23,7 +23,7 @@ pub struct CurvatureQuery<'a, M: Curvature> {
 }
 
 impl<'a, M: Curvature> CurvatureQuery<'a, M> {
-    /// Create a new curvature query at point `p`.
+    /// Creates a curvature query at point `p`.
     pub fn new(manifold: &'a M, point: M::Point) -> Self {
         Self { manifold, point }
     }

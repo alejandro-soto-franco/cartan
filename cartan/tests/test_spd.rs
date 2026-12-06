@@ -2,11 +2,11 @@
 
 //! Integration tests for the Spd<N> manifold (symmetric positive definite matrices).
 //!
-//! SPD(N) carries the affine-invariant metric:
+//! SPD(N) has the affine-invariant metric:
 //!   <U, V>_P = tr(P^{-1} U P^{-1} V)
 //!
 //! Key geometric properties verified here:
-//! - Cartan-Hadamard: K ≤ 0 everywhere; geodesics never hit a cut locus.
+//! - Cartan–Hadamard: K ≤ 0 everywhere; geodesics never hit a cut locus.
 //! - Injectivity radius: ∞ (global diffeomorphism for exp).
 //! - Parallel transport norm preservation (exact).
 //! - Geodesic interpolation: geodesic(P, Q, 0) = P, geodesic(P, Q, 1) = Q.
@@ -170,7 +170,7 @@ fn spd3_geodesic_from_identity_to_diagonal() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SPD-specific: affine-invariant metric — congruence invariance
+// SPD-specific: affine-invariant metric: congruence invariance
 //
 // <A U A^T, A V A^T>_{A P A^T} = <U, V>_P for any invertible A.
 // ─────────────────────────────────────────────────────────────────────────────

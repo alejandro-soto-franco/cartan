@@ -25,7 +25,7 @@ const SEED: u64 = 42;
 /// Benchmarks exp, log, dist and transport on `Sphere<N>` for several N.
 ///
 /// The sphere has closed-form everything, so this measures the cost of the
-/// abstraction rather than of an iterative solve.
+/// abstraction.
 fn sphere_ops(c: &mut Criterion) {
     let mut group = c.benchmark_group("sphere");
 
@@ -115,7 +115,7 @@ fn spd_ops(c: &mut Criterion) {
 }
 
 /// A round trip through the tangent space, which is the composite operation
-/// most downstream code actually performs.
+/// most downstream code performs.
 fn round_trip(c: &mut Criterion) {
     let mut group = c.benchmark_group("round_trip");
 
@@ -181,8 +181,8 @@ fn into_variants(c: &mut Criterion) {
     group.finish();
 }
 
-/// Manifolds that carry quantitative-finance workloads, at sizes those
-/// workloads actually use.
+/// Manifolds used for quantitative-finance workloads, at sizes those
+/// workloads use.
 ///
 /// `Corr` is the correlation matrix of a multi-asset model. `Grassmann` is a
 /// factor subspace, so `Grassmann<20, 5>` is five factors over twenty assets.

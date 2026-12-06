@@ -1,6 +1,6 @@
 // ~/cartan/cartan-manifolds/src/se.rs
 
-//! Special Euclidean group SE(N) — rigid motions in N dimensions.
+//! Special Euclidean group SE(N): rigid motions in N dimensions.
 //!
 //! SE(N) = SO(N) ⋉ R^N is the semidirect product of the rotation group SO(N)
 //! and the translation group R^N. Elements of SE(N) represent rigid-body
@@ -322,7 +322,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
     /// Ambient space dimension: N² (rotation matrix) + N (translation vector) = N² + N.
     ///
     /// The rotation is stored as an N×N matrix (N² entries) and the translation as an
-    /// N-vector (N entries), giving N² + N total ambient coordinates.
+    /// N-vector (N entries): N² + N total ambient coordinates.
     fn ambient_dim(&self) -> usize {
         N * N + N
     }
@@ -367,7 +367,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
         // Since U_rot = R Ω_u, we have U_rot^T V_rot = Ω_u^T R^T R Ω_v = Ω_u^T Ω_v
         // (R^T R = I for R ∈ SO(N)). So tr(U_rot^T V_rot) = tr(Ω_u^T Ω_v).
         // tr(A^T B) is the Frobenius inner product exactly, so this is the
-        // same value in O(N^2) rather than O(N^3).
+        // same value in O(N^2).
         let rotation_inner = u.rotation.dot(&v.rotation) * 0.5;
 
         // Translation inner product: weight · v_body_u^T v_body_v
@@ -375,7 +375,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
         // v_body_u^T v_body_v = u_trans^T R R^T v_trans = u_trans^T v_trans
         // (again, R R^T = I), so the body-frame dot product equals the spatial dot product.
         //
-        // This means the translation inner product is actually independent of R as well,
+        // This means the translation inner product is independent of R as well,
         // which is a nice property of the product metric on SE(N).
         let translation_inner = u.translation.dot(&v.translation);
 
@@ -474,7 +474,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
             {
                 CartanError::NumericalFailure {
                     operation: "log(SE(N))".to_string(),
-                    message: "left Jacobian J(Ω) is singular — rotation may have angle at 2kπ \
+                    message: "left Jacobian J(Ω) is singular; rotation may have angle at 2kπ \
                           where k ≥ 1, causing the Jacobian to degenerate."
                         .to_string(),
                 }
@@ -518,7 +518,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
         let omega = skew(&a);
         SETangent {
             rotation: p.rotation * omega,
-            // Translation is unconstrained — no projection needed.
+            // Translation is unconstrained: no projection needed.
             translation: v.translation,
         }
     }
@@ -543,7 +543,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
 
         SEPoint {
             rotation: q,
-            // Translation is unconstrained — no projection needed.
+            // Translation is unconstrained: no projection needed.
             translation: p.translation,
         }
     }
@@ -635,7 +635,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
     /// method (Mezzadri 2006), identical to `SpecialOrthogonal<N>::random_point`.
     /// The translation is sampled from N(0, I_N) (standard Gaussian in each coordinate).
     ///
-    /// For the translation, we use standard normal because SE(N) is non-compact — there
+    /// For the translation, we use standard normal because SE(N) is non-compact; there
     /// is no "uniform" distribution on R^N. Standard Gaussian is the natural default.
     fn random_point<R: Rng>(&self, rng: &mut R) -> Self::Point {
         // Sample Haar-uniform rotation via Householder QR.
@@ -672,7 +672,7 @@ impl<const N: usize> Manifold for SpecialEuclidean<N> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Retraction — Cayley × Euclidean product retraction
+// Retraction: Cayley × Euclidean product retraction
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> Retraction for SpecialEuclidean<N> {
@@ -713,7 +713,7 @@ impl<const N: usize> Retraction for SpecialEuclidean<N> {
         // (I - Ω/2) is always invertible for skew Ω (eigenvalues have positive real part).
         let lhs_inv = lhs
             .try_inverse()
-            .expect("SE(N) Cayley retraction: (I - Ω/2) is singular — should not occur for skew Ω");
+            .expect("SE(N) Cayley retraction: (I - Ω/2) is singular; should not occur for skew Ω");
         let cayley = lhs_inv * rhs;
 
         SEPoint {
@@ -751,7 +751,7 @@ impl<const N: usize> Retraction for SpecialEuclidean<N> {
             {
                 CartanError::NumericalFailure {
                     operation: "inverse_retract(SE(N))".to_string(),
-                    message: "matrix (M + I) is singular — R₁^T R₂ has eigenvalue -1 \
+                    message: "matrix (M + I) is singular; R₁^T R₂ has eigenvalue -1 \
                               (Cayley cut locus). Consider using log instead."
                         .to_string(),
                 }
@@ -776,7 +776,7 @@ impl<const N: usize> Retraction for SpecialEuclidean<N> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Parallel transport — approximate product transport
+// Parallel transport: approximate product transport
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> ParallelTransport for SpecialEuclidean<N> {
@@ -794,7 +794,7 @@ impl<const N: usize> ParallelTransport for SpecialEuclidean<N> {
     ///
     /// This is the exact parallel transport for a product metric SO(N) × R^N (since
     /// each factor's transport is exact). For the semidirect product metric on SE(N),
-    /// this is an approximation — the coupling between rotation and translation
+    /// this is an approximation: the coupling between rotation and translation
     /// introduces O(||Ω||²) corrections that we neglect.
     ///
     /// For first-order optimization algorithms (CG, LBFGS), this approximation is
@@ -810,7 +810,7 @@ impl<const N: usize> ParallelTransport for SpecialEuclidean<N> {
         // Rotation transport: Q R^T u_rot (left-translation, exact for SO(N) bi-invariant metric).
         let transported_rot = q.rotation * (p.rotation.transpose() * u.rotation);
 
-        // Translation transport: identity (R^N is flat — parallel transport is trivial).
+        // Translation transport: identity (R^N is flat, so parallel transport is trivial).
         Ok(SETangent {
             rotation: transported_rot,
             translation: u.translation,
@@ -819,7 +819,7 @@ impl<const N: usize> ParallelTransport for SpecialEuclidean<N> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Connection — Riemannian Hessian via tangent projection
+// Connection: Riemannian Hessian via tangent projection
 // ─────────────────────────────────────────────────────────────────────────────
 
 impl<const N: usize> Connection for SpecialEuclidean<N> {

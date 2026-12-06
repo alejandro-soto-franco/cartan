@@ -98,7 +98,7 @@ impl DiscreteConnection<3> for EdgeTransport3D {
 
 /// Discrete connection storing a rotor (Cl+(D) element) per edge.
 ///
-/// The rotor carries the same SO(D) frame transport as `DiscreteConnection`'s
+/// The rotor has the same SO(D) frame transport as `DiscreteConnection`'s
 /// matrix in fewer floats, with reverse transport as a conjugation.
 pub trait RotorConnection<const D: usize> {
     /// Number of edges.

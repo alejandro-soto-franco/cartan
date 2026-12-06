@@ -16,31 +16,31 @@ calibrated against `Spd<N>` Ricci or scalar curvature, or against any
 
 ### Added
 
-- **`cartan-complex`.** Abstract simplicial complexes up to dimension two, for
+- `cartan-complex`. Abstract simplicial complexes up to dimension two, for
   neighbour graphs with no manifold structure: incidence operators `B1` and
   `B2`, triangle enumeration as sorted 3-cliques, and the Hodge decomposition of
   an edge flow into gradient, curl and harmonic parts. The gradient is a
   grounded sparse Cholesky solve and the curl a conjugate gradient projection
   that reports its true residual and whether it converged. First published on
   its own as 0.10.0; it joins the workspace release here.
-- **`cartan_dec::space_form_lichnerowicz_correction(kappa)`** builds the
+- `cartan_dec::space_form_lichnerowicz_correction(kappa)` builds the
   space-form correction below as a 3x3 endomorphism on the `[Qxx, Qxy, Qyy]`
   components, with a unit test of its eigenvalues.
 
 ### Fixed
 
-- **`Spd<N>` Ricci and scalar curvature.** SPD(N) with the affine-invariant
+- `Spd<N>` Ricci and scalar curvature. SPD(N) with the affine-invariant
   metric is not Einstein: its scaling direction is flat. `ricci_curvature` now
   returns 1/4 tr(A) tr(B) - N/4 tr(AB) with A, B the whitened tangents, which is
   the trace of `riemann_curvature`. `scalar_curvature` is -N(N-1)(N+2)/8
   (-15/4 for SPD(3)); it previously returned -N(N+1)^2/8.
-- **`Grassmann<N,K>` curvature scale.** With the metric tr(X^T Y) and the
+- `Grassmann<N,K>` curvature scale. With the metric tr(X^T Y) and the
   principal-angle distance, Gr(N,1) is projective space of curvature 1. The
-  Riemann tensor carried an extra factor 1/4, so sectional, Ricci and scalar
+  Riemann tensor had an extra factor 1/4, so sectional, Ricci and scalar
   curvature were four times too small. Ricci is now (N-2) tr(X^T Y) and the
   scalar curvature K(N-K)(N-2). A test pins Gr(3,1) to the unit projective
   plane.
-- **Lichnerowicz curvature term in the `cartan-dec` docs.** The
+- Lichnerowicz curvature term in the `cartan-dec` docs. The
   `apply_lichnerowicz_laplacian` documentation gave the space-form correction
   on symmetric 2-tensors as `2K * Id`. On a surface of constant sectional
   curvature K the Weitzenböck term is `2nK h - 2K tr(h) g` with n = 2, which
@@ -48,7 +48,7 @@ calibrated against `Spd<N>` Ricci or scalar curvature, or against any
 
 ### Changed
 
-- **`weitzenbock_sphere_gap` example.** It now reads the sectional curvature
+- `weitzenbock_sphere_gap` example. It now reads the sectional curvature
   from `Sphere<3>` and uses a traceless test field. Its header states that the
   operator gap equals the callback by construction, so the example checks the
   plumbing and the unit test checks the geometry. It previously fed in 2K and
@@ -62,7 +62,7 @@ Python bindings only; the Rust crates stay at 0.10.0.
 
 ### Added
 
-- **`cartan-py` supports free-threaded CPython 3.14t.** PyO3 is bumped to
+- `cartan-py` supports free-threaded CPython 3.14t. PyO3 is bumped to
   0.28 and the module declares `gil_used = false`. Every array argument
   outside `cartan-dec` now reads through a plain `Bound<PyArrayDyn<f64>>`
   copied straight into the manifold's nalgebra types, instead of rust-numpy's
@@ -76,7 +76,7 @@ Python bindings only; the Rust crates stay at 0.10.0.
 
 ### Changed (breaking)
 
-- **`cartan-py` requires Python 3.10 or later.** PyO3 0.28's lowest `abi3`
+- `cartan-py` requires Python 3.10 or later. PyO3 0.28's lowest `abi3`
   floor is 3.10. The release builds `cp310-abi3` wheels for GIL-enabled
   interpreters and a version-specific `cp314t` wheel for the free-threaded one.
 
@@ -87,7 +87,7 @@ retirement of cartan-gpu from the workspace.
 
 ### Added
 
-- **`cartan-mimetic`: mimetic Hodge stars at every form degree.** A diagonal
+- `cartan-mimetic`: mimetic Hodge stars at every form degree. A diagonal
   star has `C(n+1, k+1)` unknowns against `C(n,k)(C(n,k)+1)/2` consistency
   equations. At `n = 2, k = 1` the system is square and gives the cotangent
   weights of DEC, negative on an obtuse triangle; at `n = 3, k = 2` it is
@@ -97,8 +97,8 @@ retirement of cartan-gpu from the workspace.
   included. `assemble_star` sums the local stars over a mesh with orientation
   signs, and `diagonal_star` reports whether the diagonal star exists on a cell.
 
-- **`cartan-patic`: active liquid crystals of arbitrary rotational symmetry on
-  Riemannian 3-manifolds.** The state is a rotor with amplitudes, a section of
+- `cartan-patic`: active liquid crystals of arbitrary rotational symmetry on
+  Riemannian 3-manifolds. The state is a rotor with amplitudes, a section of
   the bundle associated to the spin structure, so defect charges live in the
   binary lift of the point group. The crate contains the cyclic, dicyclic and
   polyhedral groups, invariant order parameters by Reynolds averaging, the spin
@@ -108,33 +108,33 @@ retirement of cartan-gpu from the workspace.
   holonomy, disclination cross-section profiles, the quasipotential and Conley
   decomposition, semi-Lagrangian transport, knot invariants and VTK output.
 
-- **`cartan-matfree`: a matrix-free Galerkin Hodge mass.** `HostMass` keeps the
+- `cartan-matfree`: a matrix-free Galerkin Hodge mass. `HostMass` keeps the
   element matrices, computed once per metric, and applies them in a
   Jacobi-preconditioned conjugate gradient solve. The iteration count stays
   independent of the mesh: 31 at both 10,836 and 17,486 interior degrees of
   freedom.
 
-- **3D stability tests for the Maxwell evolver.** The Gauss residual is at
+- 3D stability tests for the Maxwell evolver. The Gauss residual is at
   round-off, the energy band is the same at 500 and at 20,000 steps, and the CFL
   margin is 2.6 against 4.5 in 2D.
 
-- **`cartan-cuda`: an fp64 Hodge mass kernel**, `hodge_mass_apply`, for the
+- `cartan-cuda`: an fp64 Hodge mass kernel, `hodge_mass_apply`, for the
   operator `cartan-matfree` builds. The cuda-oxide dependencies are pinned to
   one revision.
 
 ### Changed
 
-- **The Maxwell Ampere update is matrix-free.** It densified the interior
+- The Maxwell Ampere update is matrix-free. It densified the interior
   grade-1 mass and factorised it on every step, cubic in the interior degree of
   freedom count. It now applies the mass through `cartan-matfree` and solves by
   preconditioned conjugate gradients warm-started from `E^n`, and a step
   assembles no sparse matrix.
 
-- **`cartan-gpu` leaves the workspace.** WGSL has no `f64`, and its dependency
+- `cartan-gpu` leaves the workspace. WGSL has no `f64`, and its dependency
   tree broke the 0.9.0 release. The published crate stays at 0.9.0; the
   double-precision device path is `cartan-cuda`.
 
-- **`cartan.__version__`** in the Python bindings reads the crate version.
+- `cartan.__version__` in the Python bindings reads the crate version.
 
 ## [0.9.0]
 
@@ -142,12 +142,12 @@ Performance across the manifold layer and the crates built on it, and one
 accuracy defect the work surfaced. No public API changes. Ratios below are
 against 0.8.1, measured back to back on the same machine, and each is the
 smaller of two independent runs. The workstation was busy during both, so
-benchmarks whose code paths did not change drifted by up to 10%: read the
-figures below as lower bounds rather than as precise ratios.
+benchmarks whose code paths did not change drifted by up to 10%. Read the
+figures below as lower bounds.
 
 ### Fixed
 
-- **`matrix_exp_skew` scaled its Pade approximant to the wrong threshold.**
+- `matrix_exp_skew` scaled its Pade approximant to the wrong threshold.
   `matrix_exp_general` chose the number of squarings so that `||B||_1 <= 3.4`,
   which is `theta_11` in Higham (2005) Table 2.3, the figure for an `[11/11]`
   approximant. The approximant here is `[6/6]`, whose threshold is
@@ -160,8 +160,8 @@ figures below as lower bounds rather than as precise ratios.
 
 ### Changed
 
-- **`SO(N)::log` for N >= 4 reads the logarithm off one symmetric
-  eigendecomposition.** A rotation is normal, so its symmetric and skew parts
+- `SO(N)::log` for N >= 4 reads the logarithm off one symmetric
+  eigendecomposition. A rotation is normal, so its symmetric and skew parts
   `S = (R + R^T)/2 = cos(Omega)` and `A = (R - R^T)/2 = sin(Omega)` commute, and
   `Omega = V diag(theta_k / sin theta_k) V^T A` with `theta_k = arccos lambda_k(S)`.
   This is the N-dimensional form of the inverse Rodrigues formula the N = 3
@@ -191,14 +191,14 @@ figures below as lower bounds rather than as precise ratios.
   locus rather than returned; the old path returned a value there, wrong by
   9.1e-4 at `N = 4`, without saying so.
 
-- **`Spd::check_point` decides positive definiteness by Cholesky.** A Cholesky
+- `Spd::check_point` decides positive definiteness by Cholesky. A Cholesky
   factorisation succeeds on exactly the positive definite matrices, so it
   settles the question without an eigendecomposition or a heap allocation. The
   spectrum is computed only when the factorisation fails, where the error needs
   `lambda_min` to report how far outside the cone the point sits. **14.7x** at
   N = 3, **19.2x** at N = 10.
 
-- **`Spd::inner` whitens through the Cholesky factor.** With `P = L L^T`,
+- `Spd::inner` whitens through the Cholesky factor. With `P = L L^T`,
   `tr(P^-1 U P^-1 V)` is the Frobenius inner product of `L^-1 U L^-T` and
   `L^-1 V L^-T`. Four triangular solves and an O(N^2) sum replace an
   eigendecomposition and three N x N products: the literal reading formed
@@ -207,34 +207,34 @@ figures below as lower bounds rather than as precise ratios.
   iteration reads the metric through `norm`, so this is the most called of the
   three.
 
-- **`Spd::geodesic` raises the spectrum to the power `t` directly.** Writing
+- `Spd::geodesic` raises the spectrum to the power `t` directly. Writing
   `M^t` as `exp(t log M)` decomposed `M` twice for one answer. With the paired
   square root of `P` from one more decomposition, the call goes from four
   eigendecompositions to two: **1.8x** at N = 3 and **1.75x** at N = 10.
 
-- **`Spd::riemann_curvature` and `Spd::transport` decompose `P` once, not
-  twice.** Both called `sym_sqrt` and `sym_sqrt_inv` on the same matrix;
+- `Spd::riemann_curvature` and `Spd::transport` decompose `P` once, not
+  twice. Both called `sym_sqrt` and `sym_sqrt_inv` on the same matrix;
   `sym_sqrt_pair` was already there and yields both from one decomposition.
   Curvature **1.75x** at N = 3 and **1.57x** at N = 10; transport **1.41x** and
   **1.42x**. Jacobi field integration calls the curvature tensor four times and
   transports twice per step, so it is the main beneficiary.
 
-- **`integrate_jacobi` evaluates the base geodesic once per step.** The
+- `integrate_jacobi` evaluates the base geodesic once per step. The
   endpoint of one step is the base point of the next, and both were computed.
   On `Sphere<10>` over 32 steps, where nothing else in this release applies,
   that alone is **1.26x**; on `Spd<6>` over 16 steps, with the curvature and
   transport work above, **1.63x**.
 
-- **`minimize_rcg` reads the slope once per iteration.** The descent-direction
+- `minimize_rcg` reads the slope once per iteration. The descent-direction
   test and the Armijo slope are the same inner product, computed twice.
 
-- **`nearest_corr_matrix` runs Higham's alternating projection on the stack.**
+- `nearest_corr_matrix` runs Higham's alternating projection on the stack.
   Each iteration went through `DMatrix`, allocating four times, and formed
   `diag(clamped)` to multiply by it, which is a second O(N^3) product for the
   same answer. The effect on `Corr::project_point` sits inside the noise floor
   on this machine; the change stands because it is strictly less work.
 
-- **Symmetric eigendecomposition moved to `util::eig`.** It sat inside
+- Symmetric eigendecomposition moved to `util::eig`. It sat inside
   `util::sym`, which is `std`-only, and the orthogonal logarithm needed it.
   Without `std` the stack-based Jacobi solver now runs at every size rather
   than only at N <= 3.
@@ -257,7 +257,7 @@ figures below as lower bounds rather than as precise ratios.
   documentation. The `cartan-manifolds` example called a `check` method that
   does not exist.
 - `cartan-geo` gains a README covering all six of its modules. The previous one
-  documented three and did not mention Chern-Simons integration or 3D
+  documented three and did not mention Chern–Simons integration or 3D
   disclination tracking at all.
 
 ---
@@ -270,23 +270,23 @@ eleven published crates carry no code change in this release; they move to
 
 ### Changed
 
-- **`cartan-gpu` is a workspace member at the family version.** It carried its
+- `cartan-gpu` is a workspace member at the family version. It had its
   own `[workspace]` and sat in the root `exclude` list, so the 0.8.0 bump
   skipped it and the registry showed 0.5.1 against 0.8.0 everywhere else. It
   now inherits the workspace version and shared package fields, and
   `cargo test --workspace` covers it.
-- **`cartan-gpu` takes `gpufft` from the registry.** It was a path dependency on
+- `cartan-gpu` takes `gpufft` from the registry. It was a path dependency on
   `../../gpufft/gpufft`, outside this repository, so the `fft`, `vulkan`,
   `cuda` and `shared` features could not be built by anyone who cloned cartan.
   Now `gpufft = "0.1.3"`.
-- **`Device::instance` gains an accessor.** The field was held and never read.
+- `Device::instance` gains an accessor. The field was held and never read.
   The external-memory interop path the crate documents needs instance-level
   access, since importing a `VkDeviceMemory` into another API goes through the
   instance rather than the device.
 
 ### Added
 
-- **`cartan-cuda`**: batched double-precision manifold operations on CUDA,
+- `cartan-cuda`: batched double-precision manifold operations on CUDA,
   through [cuda-oxide](https://github.com/NVIDIA/cuda-rust/tree/main/cuda-oxide). Kernels are
   ordinary Rust compiled to PTX. Batched sphere `exp` and `log` agree with the
   CPU implementation to 3.22e-15, and the affine-invariant SPD(3) distance to
@@ -303,24 +303,24 @@ eleven published crates carry no code change in this release; they move to
   stable 1.89; and it builds through `cargo oxide` rather than `cargo build`.
   It has its own workspace and sits in the root `exclude` list, so the stable
   build and CI never see it.
-- **A precision section in `cartan-gpu`'s README.** WGSL offers `f32`, `i32`,
+- A precision section in `cartan-gpu`'s README. WGSL offers `f32`, `i32`,
   `u32` and, by extension, `f16`. That suits embeddings and visualisation and
   is wrong for results the library elsewhere agrees on at 1e-14.
 
 ### Fixed
 
-- **`cartan-gpu` failed the rustdoc gate.** Its `buffer` module documented
+- `cartan-gpu` failed the rustdoc gate. Its `buffer` module documented
   `GpuBuffer<T>` without backticks, which rustdoc parses as an unclosed HTML
   tag. The crate was outside the workspace, so `cargo doc --workspace` never
   saw it.
-- **The release workflow rejected any tag.** Its preflight compares the
+- The release workflow rejected any tag. Its preflight compares the
   hardcoded release order against the workspace's publishable members, and
   `cartan-gpu` became the twelfth member without being added to the list. The
   guard was correct; the list was not.
 
 ### Removed
 
-- **`cartan-gpu-sys` is retired.** It was raw FFI bindings to a vendored VkFFT;
+- `cartan-gpu-sys` is retired. It was raw FFI bindings to a vendored VkFFT;
   that job now belongs to `gpufft`. Its source no longer existed in the tree
   and its only reverse dependency was `cartan-gpu` 0.5.1. Yanked on crates.io.
 
@@ -342,25 +342,25 @@ and `cartan-homog`'s `serde` feature is removed. See below.
 
 ### Changed
 
-- **The facade re-exports all ten sub-crates**, one capability feature each:
+- The facade re-exports all ten sub-crates, one capability feature each:
   `dec`, `remesh`, `stochastic`, `homog`, `full-field`, `io`, `maxwell`, plus
   the `alloc` and `std` tiers and `full`. Previously it re-exported five, so
   `remesh`, `stochastic`, `homog`, `io` and `maxwell` were unreachable through
   `use cartan::`. Default is still `std` plus `dec`. Gated re-exports carry
   `doc(cfg)` badges, so docs.rs shows the whole surface and names the flag each
   item needs.
-- **`full` now means the whole family**, not "std plus dec". Existing users of
+- `full` now means the whole family, not "std plus dec". Existing users of
   that feature get a larger build, not a broken one.
-- **`sprs` is replaced by `nalgebra-sparse` throughout.** `cartan-io` and
+- `sprs` is replaced by `nalgebra-sparse` throughout. `cartan-io` and
   `cartan-maxwell` already used it; `cartan-dec` and `cartan-homog` have joined
-  them, so the workspace no longer carries two sparse types. Six public
+  them, so the workspace no longer has two sparse types. Six public
   signatures change from `sprs::CsMat` to `nalgebra_sparse::CscMatrix`:
   `exterior::ExteriorDerivative::{d0, d1}`, `line_bundle::BochnerLaplacian::matrix`,
   and `fullfield::solver::{Ilu0::factor, solve_dense_lu, Amg::build}`. CSC, not
   CSR: every assembly here builds CSC and the matvec loops walk columns to
   match. The operators are unchanged and the 84-case numerical cross-check
   passes without modification.
-- **`Spd::dist` no longer forms the logarithm.** It inherited the default
+- `Spd::dist` no longer forms the logarithm. It inherited the default
   `||Log_P(Q)||_P`, costing four eigendecompositions: three in `log` for
   `P^{1/2}`, `P^{-1/2}` and `log(M)`, a fourth in `inner` via `sym_inv`. Only
   the spectrum of `P^{-1} Q` reaches the answer. Eigenvalues now come off
@@ -370,14 +370,14 @@ and `cartan-homog`'s `serde` feature is removed. See below.
   Distance is now cheaper than `log`. Sphere distance is deliberately untouched:
   `2*asin(||p-q||/2)` avoids the cancellation `acos(p.q)` suffers near
   coincident points.
-- **Four inner products no longer form a matrix product to read its trace.**
+- Four inner products no longer form a matrix product to read its trace.
   `Corr`, `QTensor3`, `SpecialOrthogonal` and `SpecialEuclidean` each built an
   N x N product and summed its diagonal. For `SO` and `SE` the quantity is
   `tr(A^T B)`, which is the Frobenius inner product exactly, so it becomes a
   dot. For `Corr` and `QTensor3` it is `tr(UV)`, which is not, so it is
   accumulated as `sum_ij U_ij V_ji` and stays correct for a non-symmetric
   argument.
-- **Three distances stopped falling back to `||log||`.**
+- Three distances stopped falling back to `||log||`.
   `SpdBuresWasserstein::dist` now calls the closed form the crate already
   shipped as `bw_distance_sq`. `Corr::dist` uses the flat-manifold form
   directly. `Grassmann::dist` reads principal angles from the singular values
@@ -389,7 +389,7 @@ and `cartan-homog`'s `serde` feature is removed. See below.
   | `Corr::dist` N=20 | 1134 ns | 276 ns | 4.1x |
   | `SpdBuresWasserstein::dist` N=10 | 17059 ns | 6431 ns | 2.7x |
   | `Grassmann::dist` Gr(20,5) | 2796 ns | 1242 ns | 2.3x |
-- **SPD `exp` and `log` factor P by Cholesky.** The affine-invariant formulae
+- SPD `exp` and `log` factor P by Cholesky. The affine-invariant formulae
   hold for any `A` with `P = A A^T`, not only the symmetric root: writing
   `A = P^{1/2} R` with `R` orthogonal, `R` passes through `log` and `exp`
   unchanged because `log(R^T X R) = R^T log(X) R` and cancels on the other
@@ -398,18 +398,18 @@ and `cartan-homog`'s `serde` feature is removed. See below.
   triangular solves and leaves one decomposition per call instead of two. A
   non-factorable `P` falls back to the symmetric root, which floors its
   eigenvalues.
-- **SPD `exp` and `log` share one eigendecomposition.** Both called
+- SPD `exp` and `log` share one eigendecomposition. Both called
   `sym_sqrt(p)` and `sym_sqrt_inv(p)`, which decompose the same matrix and
   differ only in the scalar map applied to its eigenvalues, so the
   decomposition was paid for twice. `sym_apply` also built `diag(f(d))` densely
   and multiplied by it, a second O(N^3) product where scaling V's columns is
   O(N^2).
-- **A stack-based Jacobi eigensolver for 3x3.** The previous path allocated a
+- A stack-based Jacobi eigensolver for 3x3. The previous path allocated a
   `DMatrix` per call and ran a general tridiagonalise-then-QR solver. Jacobi
   needs no allocation and wins at N = 3; it loses from N = 4 upward, where the
   general solver's setup amortises, so the threshold is measured and the larger
   sizes keep the old path. N = 3 dominates SPD use: covariance matrices,
-  diffusion tensors, Order2 Kelvin-Mandel.
+  diffusion tensors, Order2 Kelvin–Mandel.
 
   | SPD op | before | after | |
   |---|---|---|---|
@@ -427,7 +427,7 @@ and `cartan-homog`'s `serde` feature is removed. See below.
 
   `sym_eigenvalues` also gets a Jacobi loop that skips the eigenvector
   accumulation, since the affine-invariant distance discards it.
-- **In-place `exp_into`, `log_into` and `transport_into`.** The
+- In-place `exp_into`, `log_into` and `transport_into`. The
   value-returning forms must materialise and return a tangent vector, which at
   ambient dimension 50 is 400 bytes moved per call. These write into a
   caller-owned buffer instead. Both traits gain them with default
@@ -450,7 +450,7 @@ and `cartan-homog`'s `serde` feature is removed. See below.
   `(q - cp)/(1+c) + p = (p+q)/(1+c)`, so the direction vector is never formed.
   The same collapse loses in the value-returning form, where `(p+q) * k`
   materialises a vector: 91 ns to 149 ns at N = 50.
-- **`Sphere::transport` no longer calls `log`.** The two-log formula
+- `Sphere::transport` no longer calls `log`. The two-log formula
   (Absil et al. 8.1.3) evaluated `log` in each direction, each paying an
   inverse trig call, a norm and a division. Written on the dot product alone it
   is `PT(v) = v - (v.w)(w/(1+c) + p)` with `c = p.q` and `w = q - cp`; both trig
@@ -459,7 +459,7 @@ and `cartan-homog`'s `serde` feature is removed. See below.
   Manifolds.jl, 0.4x-0.9x becomes 0.9x-4.9x. The result is still re-projected:
   tangency is exact in exact arithmetic, but `w/(1+c)` amplifies rounding near
   the cut locus, where the residual reaches 4e-10 without it.
-- **`SelfConsistent` damps linearly at the `alloc` tier**, rather than along SPD
+- `SelfConsistent` damps linearly at the `alloc` tier, rather than along SPD
   geodesics, because the geodesic step needs an eigen decomposition that
   requires std. Same fixed point, slower convergence. Under std it is unchanged.
 - README rebuilt as an on-ramp, with the per-crate inventory left to each
@@ -467,54 +467,54 @@ and `cartan-homog`'s `serde` feature is removed. See below.
 
 ### Added
 
-- **`cartan::guide`**: doctested chapters over the three regimes, points, fields
+- `cartan::guide`: doctested chapters over the three regimes, points, fields
   and paths. `getting_started`, `manifolds`, `optimisation`, `fields`,
   `bundles`, `stochastic`, `homogenisation`, `interop`. Run by
   `cargo test --doc`, so a chapter that drifts from the API fails CI.
-- **Cross-language benchmarks** (`benchmarks/CROSSLANG.md`) against
+- Cross-language benchmarks (`benchmarks/CROSSLANG.md`) against
   Manifolds.jl, geomstats and geoopt. All four read one fixture file, so
   agreement is measured on identical inputs. 51 of 51 comparisons match to
   better than 1e-12, worst 9.4e-14, over exp, log, dist and transport on the
   sphere and SPD cone. Timing rows are gated on the values having matched.
   Against Manifolds.jl the median is 1.9x. Against the Python libraries, two to
   three orders of magnitude, which largely measures interpreter overhead.
-- **Criterion suite**: `cargo bench -p cartan-manifolds`, over exp, log, dist
+- Criterion suite: `cargo bench -p cartan-manifolds`, over exp, log, dist
   and transport for `Sphere` and `Spd`.
-- **Bare-metal CI**: builds the facade, `cartan-core` bare, and every alloc-tier
+- Bare-metal CI: builds the facade, `cartan-core` bare, and every alloc-tier
   crate for `thumbv7em-none-eabihf`. A feature-matrix job builds each capability
   feature alone and runs the guide doctests.
-- **`cartan-homog/examples/rve_to_effective.rs`**: sweeps volume fraction across
+- `cartan-homog/examples/rve_to_effective.rs`: sweeps volume fraction across
   six schemes and asserts each stays inside the Reuss-Voigt bracket.
 
 ### Fixed
 
-- **The `cartan` facade never declared `#![no_std]`.** The embedded
+- The `cartan` facade never declared `#![no_std]`. The embedded
   configuration its own documentation recommended compiled on a host, where std
   stays linkable, and failed on any target without one.
-- **`cartan-homog`'s `alloc` tier did not build**: 17 errors on
+- `cartan-homog`'s `alloc` tier did not build: 17 errors on
   `thumbv7em-none-eabihf`, 15 std-only float methods and 2 imports of a
   std-gated `Spd`. Transcendentals now route through `libm` behind a `#[cfg]`
   shim, matching `cartan-core`. The SPD geodesic step is gated behind std and
-  falls back to the linear damping arm the function already carried.
+  falls back to the linear damping arm the function already had.
 - Both shipped because no CI job had ever targeted a platform without std.
   `--no-default-features` on x86_64 proves only that the source avoids std.
-- **Benchmark timing methodology**, twice. Per-call timing charged
+- Benchmark timing methodology, twice. Per-call timing charged
   `Instant::now` overhead to every sample, reporting a 15 ns `exp` as 40 ns.
   Batching fixed that and exposed the next: with loop-invariant inputs the
   optimiser hoisted the call out of the batch, reporting 0 ns. Inputs are now
   black-boxed and the harness is cross-checked against criterion.
-- **`cartan-py`** consumed the old `cartan-dec` signatures. It is its own
+- `cartan-py` consumed the old `cartan-dec` signatures. It is its own
   workspace, so `cargo build --workspace` never checked it. Its declared MSRV
   was also stale at 1.85.
 
 ### Removed
 
-- **Six unused dependencies**: `rayon` and `serde` from `cartan-dec` and
+- Six unused dependencies: `rayon` and `serde` from `cartan-dec` and
   `cartan-homog`, `thiserror` from `cartan-maxwell`, `rayon` and `indexmap` from
   the workspace. `rayon` was referenced nowhere in the workspace, and
   `cartan-dec` is in the default path, so every user compiled a thread pool for
   nothing.
-- **`cartan-homog`'s `serde` feature.** It was in the default set and gated a
+- `cartan-homog`'s `serde` feature. It was in the default set and gated a
   dependency the crate never used. Nothing in the workspace named it.
 
 ### Known limitations
@@ -534,7 +534,7 @@ and `cartan-homog`'s `serde` feature is removed. See below.
 - `cartan-io` and `cartan-maxwell` shipped with no README; both now have one.
 - No crate shipped the licence text. `license = "MIT"` was set, but the file
   lived only at the workspace root, outside every package directory. Each crate
-  now carries a copy.
+  now has a copy.
 - Every published crate declares `readme`, `keywords`, `categories`,
   `documentation` and `homepage`; four previously declared a subset.
 
@@ -556,22 +556,22 @@ primitive changed. See below.
 
 ### Changed
 
-- **FEEC layer now comes from upstream `formoniq`.** `cartan-exterior`,
+- FEEC layer now comes from upstream `formoniq`. `cartan-exterior`,
   `cartan-simplicial` and `cartan-feec` are removed from the workspace and
   replaced by the `formoniq`, `simplicial`, `exterior` and `derham` crates,
   pinned at `=0.2.0`. Those three crates were a port of formoniq made before it
   was published; formoniq now ships the same stack on crates.io, so cartan no
-  longer carries a copy of it.
-- **Geometry is carried as squared edge lengths** (`MeshLengthsSq`), matching
+  longer has a copy of it.
+- Geometry is stored as squared edge lengths (`MeshLengthsSq`), matching
   upstream. This is the Regge primitive: the per-cell metric is linear in it, so
   a prescribed metric evolution enters polynomially rather than through square
   roots, and indefinite signatures stay representable. `FlrwDriver` consequently
   scales its stored data by `a(t)^2` where it previously scaled lengths by
   `a(t)`; the length-level behaviour is unchanged and is covered by a test.
-- **`cartan-io`** drops its `sprs` and exterior-algebra dependencies, which it
+- `cartan-io` drops its `sprs` and exterior-algebra dependencies, which it
   did not use. Field reconstruction now goes through `WhitneyInterpolant` and
   `Sampler`, which returns ambient-frame values, the frame VTK consumers expect.
-- **`cartan-io`'s MDD writer** is rewritten from the format specification and
+- `cartan-io`'s MDD writer is rewritten from the format specification and
   now rejects ragged frames and time/frame count mismatches, neither of which
   the MDD container can represent.
 - `cartan-dec`, `cartan-homog` and the rest of the stack are untouched, and
@@ -579,27 +579,27 @@ primitive changed. See below.
 
 ### Added: v1.3 (full-field enhancements)
 
-- **DifferentialCompliance scheme** (`cartan-homog::schemes`): Norris-Davies
+- DifferentialCompliance scheme (`cartan-homog::schemes`): Norris–Davies
   dual variant of the differential scheme, integrating `dS*/df` on compliance.
   Physically preferred for soft inclusions (dry-pore, crack limit). The primal
   `Differential` and dual `DifferentialCompliance` are both exposed; the 0.008%
   gap vs ECHOES's DIFF is a primal-vs-dual formulation choice (Milton 2002
   Ch. 10.12), not a bug.
-- **Lebedev quadrature for anisotropic-reference Hill tensor** (`cartan-homog::shapes::lebedev`):
+- Lebedev quadrature for anisotropic-reference Hill tensor (`cartan-homog::shapes::lebedev`):
   degree-14 grid on S² (exact up to degree-3 spherical harmonics). `Sphere::hill`
   now falls through to Lebedev for an anisotropic reference; previously
   returned an error. Closes Task 28 from the v1 spec.
-- **μCT voxel import for FullField** (`cartan-homog::fullfield::voxelize`):
+- μCT voxel import for FullField (`cartan-homog::fullfield::voxelize`):
   `load_voxel_raw_u8(path, N)` reads N³ u8 phase-id binary files (Digital
   Porous Media Portal / Imperial College Berea / NIST CBT convention);
   `FullField::homogenize_voxel(voxel, props)` runs the cell problem directly
   on voxel-tagged tets.
-- **Two-level aggregation AMG preconditioner** (`cartan-homog::fullfield::solver`):
+- Two-level aggregation AMG preconditioner (`cartan-homog::fullfield::solver`):
   strong-connection graph → greedy aggregation → piecewise-constant prolongation
   → Galerkin coarse operator → cached LU factor. V-cycle with damped Jacobi
   pre/post-smoother. `solve_with_fallback` now escalates
   `Jacobi-PCG → ILU(0)-PCG → AMG-PCG → dense LU`.
-- **Conforming red (1-to-8) tet refinement** (`cartan-remesh::primitives_3d`):
+- Conforming red (1-to-8) tet refinement (`cartan-remesh::primitives_3d`):
   `red_refine_tets_uniform` bisects all 6 edges per tet, produces 8 sub-tets
   via the Bey decomposition. Edge midpoints are shared across adjacent tets
   (HashMap cache), so the refined mesh is conforming. Complements the v1.2
@@ -622,12 +622,12 @@ primitive changed. See below.
 
 ### Added: v1 (homogenisation foundation)
 
-- **cartan-homog** (new crate): mean-field and full-field homogenisation of
+- cartan-homog (new crate): mean-field and full-field homogenisation of
   random media on SPD manifolds, generic over tensor order (Order2 = 3×3
-  conductivity, Order4 = 6×6 Kelvin-Mandel stiffness).
+  conductivity, Order4 = 6×6 Kelvin–Mandel stiffness).
   - `TensorOrder` trait with `spd_geodesic_step` delegating to `cartan-manifolds::Spd<N>`.
   - Shape catalogue: `Sphere`, `Spheroid`, `PennyCrack`, `Ellipsoid` (Carlson RD),
-    `SphereNLayers` (Herve-Zaoui). `UserInclusion = Arc<dyn Shape<O>>`.
+    `SphereNLayers` (Herve–Zaoui). `UserInclusion = Arc<dyn Shape<O>>`.
   - 10 schemes matching ECHOES's feature set: `VoigtBound`, `ReussBound`,
     `Dilute`, `DiluteStress`, `MoriTanaka`, `SelfConsistent` (SPD-geodesic
     fixed-point), `AsymmetricSc`, `Maxwell`, `PonteCastanedaWillis`, `Differential`.
@@ -637,7 +637,7 @@ primitive changed. See below.
     `voxelize`/`mesh`/`cell_problem`/`solver` module tree, `reliability_indicator_order2`.
     Full DEC cell-problem assembly is v1.1.
 
-- **cartan-homog-valid** (new crate, unpublished): ECHOES-backed numerical
+- cartan-homog-valid (new crate, unpublished): ECHOES-backed numerical
   validation harness.
   - Fixture loader with `CARTAN_HOMOG_FIXTURES_DIR` env var for external sets
     (default = in-repo `fixtures/basic/`).
@@ -650,7 +650,7 @@ primitive changed. See below.
     iso-matrix spheres subset), 42-case extended set held out of the tree under
     `$CARTAN_HOMOG_FIXTURES_DIR/v1/`.
   - Integration test: all 8 basic cases agree with ECHOES to `d_AI < 2.5e-15`.
-  - Capstone fractured-sandstone pipeline test: 7 depths, Mori-Tanaka with
+  - Capstone fractured-sandstone pipeline test: 7 depths, Mori–Tanaka with
     depth-varying penny-crack density, crack-induced anisotropy verified,
     JSON report emitted.
 
@@ -665,14 +665,14 @@ primitive changed. See below.
 
 ### Added
 
-- **cartan-stochastic** (new crate): stochastic analysis on Riemannian manifolds.
+- cartan-stochastic (new crate): stochastic analysis on Riemannian manifolds.
   Foundation for the downstream `hsu` / `bismut` / `elworthy` stack and any
-  Bismut-Elworthy-Li Greeks work built on cartan.
+  Bismut–Elworthy–Li Greeks work built on cartan.
   - `OrthonormalFrame<M>` and `random_frame_at`: orthonormal frames over any
-    `Manifold` with modified Gram-Schmidt re-orthonormalisation against the
+    `Manifold` with modified Gram–Schmidt re-orthonormalisation against the
     Riemannian metric.
   - `horizontal_velocity`: `R^n → T_pM` lift via a frame.
-  - `stratonovich_step` and `stochastic_development`: the Eells-Elworthy-Malliavin
+  - `stratonovich_step` and `stochastic_development`: the Eells–Elworthy–Malliavin
     construction of Brownian motion on a manifold via the orthonormal frame bundle.
     Available for any manifold implementing `Manifold + Retraction + VectorTransport`
     through the blanket `StratonovichDevelopment` marker trait.
@@ -680,8 +680,8 @@ primitive changed. See below.
   - Validated against the S² heat kernel: `E[z_T] ≈ e^{-T}` recovered to Monte
     Carlo precision at 400 paths.
 
-- **cartan-manifolds**: `SpdBuresWasserstein<N>`: the SPD cone with the
-  Bures-Wasserstein (optimal-transport) metric, an alternative to the existing
+- cartan-manifolds: `SpdBuresWasserstein<N>`: the SPD cone with the
+  Bures–Wasserstein (optimal-transport) metric, an alternative to the existing
   affine-invariant `Spd<N>`. Coincides with the L²-Wasserstein metric on centred
   Gaussian measures.
   - Manifold impl with closed-form `inner`, `exp`, `log` via a Lyapunov solver
@@ -693,32 +693,32 @@ primitive changed. See below.
   - Standalone `bw_distance_sq()` helper for the closed-form 2-Wasserstein
     squared distance between centred Gaussians.
 
-- **cartan-geo**: `integrate_jacobi_along_path`: RK4 Jacobi-field integration
+- cartan-geo: `integrate_jacobi_along_path`: RK4 Jacobi-field integration
   along arbitrary `C²` base curves, not just geodesics. Velocity is reconstructed
   per step via `log`. Enables Jacobi-along-SDE-path computation directly on
   trajectories produced by `stochastic_development`.
 
-- **cartan-py**: Python bindings for the L1 stochastic primitives.
+- cartan-py: Python bindings for the L1 stochastic primitives.
   - `cartan.stochastic_bm_on_sphere(intrinsic_dim, p0, n_steps, dt, seed)` for
     sphere dimensions 1..=9.
   - `cartan.stochastic_bm_on_spd(n, p0, n_steps, dt, seed)` for SPD dimensions
     2..=5 (affine-invariant metric).
   - `cartan.wishart_step(x, shape_param, dt, seed)` for SPD dimensions 2..=5.
 
-- **benchmarks**: `cartan-bench` gains stochastic-primitive benchmarks
+- benchmarks: `cartan-bench` gains stochastic-primitive benchmarks
   (`horizontal_velocity`, `stratonovich_step`, `stochastic_development_32`,
   `wishart_step`) across sphere dims 2..50 and SPD dims 2..5. JSON-line
   output rendered on `cartan.sotofranco.dev/performance/stochastic`.
 
-- **docs**: `cartan-docs` gains a full `/stochastic/*` section plus
+- docs: `cartan-docs` gains a full `/stochastic/*` section plus
   `/manifolds/spd-bures-wasserstein` and `/performance/stochastic` pages.
 
 ### Fixed
 
-- **no_std build**: `cartan-core::bundle` and the `VecSection` impl now gate
+- no_std build: `cartan-core::bundle` and the `VecSection` impl now gate
   behind `feature = "alloc"`, which they always required but previously
   failed to declare. The bare-`no_std` CI job compiles cleanly.
-- **clippy**: cleaned up pre-existing `needless_range_loop` warnings in
+- clippy: cleaned up pre-existing `needless_range_loop` warnings in
   `cartan-core::fiber` and `cartan-dec::levi_civita` so the
   `cargo clippy --workspace -- -D warnings` CI gate passes.
 
@@ -734,7 +734,7 @@ primitive changed. See below.
 
 ### Added
 
-- **cartan-core**: fibre bundle traits for covariant field transport on simplicial meshes.
+- cartan-core: fibre bundle traits for covariant field transport on simplicial meshes.
   - `Fiber` trait: abstract fibre type with SO(d) representation map `transport_by`.
   - `FiberOps` trait: component-wise arithmetic for generic covariant Laplacian.
   - `Section` / `VecSection`: fibre element per mesh vertex.
@@ -744,8 +744,8 @@ primitive changed. See below.
   - `U1Spin2` fibre: nematic on 2-manifolds (spin-2 phase rotation).
   - `TangentFiber<D>` fibre: R^D vector with fundamental SO(D) representation.
   - `NematicFiber3D` fibre: traceless symmetric 3x3, 5 components (Q -> R Q R^T).
-- **cartan-dec**: `levi_civita_2d()` builds `EdgeTransport2D` from triangle mesh geometry via `ConnectionAngles`. Verified against `BochnerLaplacian<2>` on icosphere.
-- **cartan-dec**: `cartesian_3d_connection()` builds `EdgeTransport3D` + `CovLaplacian` for periodic Cartesian grids with SO(3) identity transport.
+- cartan-dec: `levi_civita_2d()` builds `EdgeTransport2D` from triangle mesh geometry via `ConnectionAngles`. Verified against `BochnerLaplacian<2>` on icosphere.
+- cartan-dec: `cartesian_3d_connection()` builds `EdgeTransport3D` + `CovLaplacian` for periodic Cartesian grids with SO(3) identity transport.
 
 ---
 
@@ -753,11 +753,11 @@ primitive changed. See below.
 
 ### Added
 
-- **cartan-dec**: `line_bundle` module with `Section<K>` (complex section of L_k), `ConnectionAngles` (discrete Levi-Civita on primal and dual edges), `BochnerLaplacian<K>` (sparse Hermitian Laplacian on L_k), and `defect_charges` (exact discrete Poincare-Hopf topological charge).
-- **cartan-dec**: extrinsic operators module: `KillingOperator`, `ExtrinsicDiv`, `ExtrinsicGrad`, and viscosity Laplacian for surface Stokes problems.
-- **cartan-dec**: augmented Lagrangian Stokes solver on triangle meshes with Killing vector projection.
-- **cartan-dec**: circumcentric Hodge star for `well_centered` meshes.
-- **cartan-dec**: torus mesh generator with a `well_centered` option.
+- cartan-dec: `line_bundle` module with `Section<K>` (complex section of L_k), `ConnectionAngles` (discrete Levi-Civita on primal and dual edges), `BochnerLaplacian<K>` (sparse Hermitian Laplacian on L_k), and `defect_charges` (exact discrete Poincare–Hopf topological charge).
+- cartan-dec: extrinsic operators module: `KillingOperator`, `ExtrinsicDiv`, `ExtrinsicGrad`, and viscosity Laplacian for surface Stokes problems.
+- cartan-dec: augmented Lagrangian Stokes solver on triangle meshes with Killing vector projection.
+- cartan-dec: circumcentric Hodge star for `well_centered` meshes.
+- cartan-dec: torus mesh generator with a `well_centered` option.
 
 ---
 
@@ -765,24 +765,24 @@ primitive changed. See below.
 
 ### Added
 
-- **cartan-remesh** (new crate): adaptive remeshing primitives for triangle meshes on Riemannian manifolds. Five primitive operations (`split_edge`, `collapse_edge`, `flip_edge`, `shift_vertex`), all generic over `M: Manifold`. `collapse_edge` includes a foldover guard via signed-area orientation check. Length-cross-ratio (LCR) conformal regularisation with reference snapshot, spring energy, and gradient placeholder. `adaptive_remesh` driver with curvature-CFL split criterion and foldover-guarded collapse pass. `needs_remesh` predicate. `RemeshLog` records all mutations for downstream field interpolation. `RemeshConfig` with curvature scale, edge length bounds, area bounds, and smoothing parameters.
-- **cartan-dec**: sparse `ExteriorDerivative` via `sprs::CsMat<f64>` (replaces dense `nalgebra::DMatrix`). K-generic const-generic operators: `ExteriorDerivative`, `HodgeStar`, and `Operators` are now parameterised over `<M: Manifold, const K: usize, const B: usize>`. New `from_mesh_generic` constructors on `HodgeStar` and `Operators` for any manifold (not just flat `Euclidean<2>`).
-- **cartan-dec**: K-generic geometric primitives on `Mesh<M, K, B>`: `simplex_volume`, `boundary_volume`, `simplex_circumcenter`, `boundary_circumcenter` via Gram determinant and tangent-space equidistance system. `from_simplices_generic` constructor for arbitrary K. Dense linear algebra helpers (`dense_determinant`, `dense_solve`, `permutation_sign`).
-- **cartan-dec**: K-generic `apply_scalar_advection_generic` and `apply_divergence_generic` using tangent-vector velocity fields and adjacency-map traversal (O(V * avg_degree)).
-- **cartan-dec**: `rebuild_topology` on `Mesh<M, K, B>` for full boundary/sign/adjacency reconstruction after topology-changing mutations (split, collapse, flip).
-- **cartan-dec**: K=4 tetrahedral mesh support via `from_simplices_generic` (adjacency, volume, `simplex_circumcenter` verified; exactness requires full chain complex).
+- cartan-remesh (new crate): adaptive remeshing primitives for triangle meshes on Riemannian manifolds. Five primitive operations (`split_edge`, `collapse_edge`, `flip_edge`, `shift_vertex`), all generic over `M: Manifold`. `collapse_edge` includes a foldover guard via signed-area orientation check. Length-cross-ratio (LCR) conformal regularisation with reference snapshot, spring energy, and gradient placeholder. `adaptive_remesh` driver with curvature-CFL split criterion and foldover-guarded collapse pass. `needs_remesh` predicate. `RemeshLog` records all mutations for downstream field interpolation. `RemeshConfig` with curvature scale, edge length bounds, area bounds, and smoothing parameters.
+- cartan-dec: sparse `ExteriorDerivative` via `sprs::CsMat<f64>` (replaces dense `nalgebra::DMatrix`). K-generic const-generic operators: `ExteriorDerivative`, `HodgeStar`, and `Operators` are now parameterised over `<M: Manifold, const K: usize, const B: usize>`. New `from_mesh_generic` constructors on `HodgeStar` and `Operators` for any manifold (not just flat `Euclidean<2>`).
+- cartan-dec: K-generic geometric primitives on `Mesh<M, K, B>`: `simplex_volume`, `boundary_volume`, `simplex_circumcenter`, `boundary_circumcenter` via Gram determinant and tangent-space equidistance system. `from_simplices_generic` constructor for arbitrary K. Dense linear algebra helpers (`dense_determinant`, `dense_solve`, `permutation_sign`).
+- cartan-dec: K-generic `apply_scalar_advection_generic` and `apply_divergence_generic` using tangent-vector velocity fields and adjacency-map traversal (O(V * avg_degree)).
+- cartan-dec: `rebuild_topology` on `Mesh<M, K, B>` for full boundary/sign/adjacency reconstruction after topology-changing mutations (split, collapse, flip).
+- cartan-dec: K=4 tetrahedral mesh support via `from_simplices_generic` (adjacency, volume, `simplex_circumcenter` verified; exactness requires full chain complex).
 
 ### Changed
 
-- **cartan-dec**: `HodgeStar` storage changed from three separate `pub star0/star1/star2: DVector<f64>` fields to `pub star: Vec<DVector<f64>>` indexed by degree. Backward-compatible accessors `star0()`, `star1()`, `star2()` and `star_k(k)` / `star_k_inv(k)` provided.
-- **cartan-dec**: `Operators` struct now has const generics `<M, K, B>` (default `<Euclidean<2>, 3, 2>` for backward compatibility). `mass` field is `Vec<DVector<f64>>` (replaces `mass0`/`mass1`; backward aliases retained).
-- **cartan-dec**: `apply_scalar_advection` and `apply_divergence` are now thin wrappers around their generic counterparts. The old DVector-layout APIs are preserved.
-- **cartan-dec**: `ExteriorDerivative::from_mesh_sparse_generic` is now `pub` (was private).
+- cartan-dec: `HodgeStar` storage changed from three separate `pub star0/star1/star2: DVector<f64>` fields to `pub star: Vec<DVector<f64>>` indexed by degree. Backward-compatible accessors `star0()`, `star1()`, `star2()` and `star_k(k)` / `star_k_inv(k)` provided.
+- cartan-dec: `Operators` struct now has const generics `<M, K, B>` (default `<Euclidean<2>, 3, 2>` for backward compatibility). `mass` field is `Vec<DVector<f64>>` (replaces `mass0`/`mass1`; backward aliases retained).
+- cartan-dec: `apply_scalar_advection` and `apply_divergence` are now thin wrappers around their generic counterparts. The old DVector-layout APIs are preserved.
+- cartan-dec: `ExteriorDerivative::from_mesh_sparse_generic` is now `pub` (was private).
 
 ### Fixed
 
-- **cartan-dec**: CSC sparse matrix-vector product in `apply_laplace_beltrami` was iterating `outer_iterator()` as rows instead of columns (CSC format). Fixed to correct column-major traversal.
-- **cartan-dec**: CSR transpose-view matvec in divergence was swapping row/column indices. Fixed to standard CSR row iteration.
+- cartan-dec: CSC sparse matrix-vector product in `apply_laplace_beltrami` was iterating `outer_iterator()` as rows instead of columns (CSC format). Fixed to correct column-major traversal.
+- cartan-dec: CSR transpose-view matvec in divergence was swapping row/column indices. Fixed to standard CSR row iteration.
 
 ---
 
@@ -790,7 +790,7 @@ primitive changed. See below.
 
 ### Added
 
-- **Python bindings** (`pip install cartan`): full PyO3 bindings exposing every manifold, optimiser, geodesic tool, and DEC operator to Python 3.9+ with zero-copy numpy interop. A single abi3 wheel covers all supported Python versions.
+- Python bindings (`pip install cartan`): full PyO3 bindings exposing every manifold, optimiser, geodesic tool, and DEC operator to Python 3.9+ with zero-copy numpy interop. A single abi3 wheel covers all supported Python versions.
   - Manifolds: `Euclidean(n)`, `Sphere(n)`, `SO(n)`, `SE(n)`, `SPD(n)`, `Grassmann(n,k)`, `Corr(n)`, `QTensor3`, `FrameField3D`
   - Optimisation: `RGD`, `RCG`, `RTR`, `FrechetMean`
   - Geodesics: `Geodesic`, `CurvatureQuery`, Jacobi field integration
@@ -815,7 +815,7 @@ primitive changed. See below.
 
 ### Added
 
-- **cartan-py** crate: PyO3 scaffold, maturin build system, numpy conversion helpers, dimension dispatch macros, Python exception hierarchy mapping `CartanError`/`DecError`.
+- cartan-py crate: PyO3 scaffold, maturin build system, numpy conversion helpers, dimension dispatch macros, Python exception hierarchy mapping `CartanError`/`DecError`.
 
 ### Changed
 
@@ -845,7 +845,7 @@ v0.1.6 was partially uploaded to PyPI and superseded by v0.1.7. Use v0.1.7.
 
 ### Added
 
-- **no_std + alloc support** for `cartan-manifolds`, `cartan-geo`, and `cartan-optim`. All four sub-crates (cartan-core, cartan-manifolds, cartan-geo, cartan-optim) now compile with `default-features = false, features = ["alloc"]` on any target with a global allocator. Float arithmetic uses `libm` when `std` is absent.
+- no_std + alloc support for `cartan-manifolds`, `cartan-geo`, and `cartan-optim`. All four sub-crates (cartan-core, cartan-manifolds, cartan-geo, cartan-optim) now compile with `default-features = false, features = ["alloc"]` on any target with a global allocator. Float arithmetic uses `libm` when `std` is absent.
 - Available without `std`: `Euclidean<N>`, `Sphere<N>`, `SpecialOrthogonal<N>`, `SpecialEuclidean<N>`, `Grassmann<N,K>`, all cartan-optim algorithms, `Geodesic`, `CurvatureQuery`, `integrate_jacobi`.
 - `nalgebra/libm` feature enabled unconditionally in cartan-manifolds and cartan-geo so that `f64: RealField` is satisfied in no_std mode without a separate simba dependency.
 - `ComplexField` and `RealField` trait imports in source files gated behind `#[cfg(not(feature = "std"))]` so they do not produce unused-import warnings in std builds.
@@ -897,10 +897,10 @@ v0.1.6 was partially uploaded to PyPI and superseded by v0.1.7. Use v0.1.7.
 
 ### Added
 
-- `SymmetricPositiveDefinite<N>` (`Spd<N>`): all 7 traits. Affine-invariant metric, K <= 0 (Cartan-Hadamard), full Riemannian HVP via Christoffel symbols.
+- `SymmetricPositiveDefinite<N>` (`Spd<N>`): all 7 traits. Affine-invariant metric, K <= 0 (Cartan–Hadamard), full Riemannian HVP via Christoffel symbols.
 - `Grassmann<N,K>`: all 7 traits. Gr(N,K) with principal angles, horizontal representation, Boumal 2022 Weingarten correction.
 - `Corr<N>`: all 7 traits. Correlation matrices with flat Frobenius metric, Higham alternating-projections for `project_point`.
-- `cartan-dec`: discrete exterior calculus layer -- `Mesh<M,K,B>`, `FlatMesh`, `ExteriorDerivative` (d0, d1), `HodgeStar` (star0, star1, star2), `Operators` (Laplace-Beltrami, Bochner, Lichnerowicz), advection, divergence.
+- `cartan-dec`: discrete exterior calculus layer -- `Mesh<M,K,B>`, `FlatMesh`, `ExteriorDerivative` (d0, d1), `HodgeStar` (star0, star1, star2), `Operators` (Laplace–Beltrami, Bochner, Lichnerowicz), advection, divergence.
 - `cartan-optim`: Riemannian trust region (RTR/Steihaug-Toint) added.
 - `cartan-manifolds`, `cartan-optim`: initial no_std/alloc feature flags.
 

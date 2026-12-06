@@ -2,7 +2,7 @@
 //!
 //! Equatorial BM on the sphere under the Stratonovich frame-bundle integrator
 //! should preserve the constraint ||p|| = 1 to float tolerance. We also check
-//! (very loosely) that the endpoint distribution is not biased toward either
+//! (loosely) that the endpoint distribution is unbiased towards either
 //! pole: the mean of z-coordinate over N paths, starting from the equator,
 //! should be near 0 for small T where the diffusion has not yet equilibrated
 //! to the uniform spherical distribution.

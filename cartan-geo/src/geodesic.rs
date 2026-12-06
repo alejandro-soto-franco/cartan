@@ -97,7 +97,7 @@ impl<'a, M: Manifold> Geodesic<'a, M> {
     ///
     /// Returns an array of `Option<M::Point>` of length N, filled for indices
     /// 0..count, plus the actual count of filled entries.
-    /// Use this instead of `sample` when the `alloc` feature is unavailable.
+    /// Use this in place of `sample` when the `alloc` feature is unavailable.
     ///
     /// Panics if n == 0.
     #[cfg(not(feature = "alloc"))]

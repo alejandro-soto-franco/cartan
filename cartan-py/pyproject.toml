@@ -13,7 +13,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Mathematics",
 ]
 dynamic = ["version"]
-description = "Python bindings for the cartan Riemannian geometry library"
+description = "Python bindings for cartan"
 license = { text = "MIT" }
 
 [project.optional-dependencies]

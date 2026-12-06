@@ -81,7 +81,7 @@ pub trait ParallelTransport: Manifold {
     ///
     /// The default implementation delegates to
     /// [`transport`](Self::transport) and assigns, so implementors get it for
-    /// free and only override where avoiding the temporary actually pays.
+    /// free and only override where avoiding the temporary pays.
     fn transport_into(
         &self,
         p: &Self::Point,
@@ -137,9 +137,9 @@ pub trait VectorTransport: Manifold {
 /// This avoids code duplication for manifolds with exact PT.
 ///
 /// The blanket impl uses exp() (from the Manifold supertrait) to compute q,
-/// then delegates to the exact transport. Manifolds that need to use their
-/// retraction instead of exp for the destination point can override VectorTransport
-/// directly rather than relying on this blanket impl.
+/// then delegates to the exact transport. Manifolds that use their
+/// retraction for the destination point can override VectorTransport
+/// directly in place of this blanket impl.
 impl<M: ParallelTransport> VectorTransport for M {
     fn vector_transport(
         &self,

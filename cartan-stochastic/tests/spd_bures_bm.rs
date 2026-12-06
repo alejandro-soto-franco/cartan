@@ -1,7 +1,7 @@
-//! Integration test: stochastic development on Bures-Wasserstein SPD.
+//! Integration test: stochastic development on Bures–Wasserstein SPD.
 //!
 //! Exercises the L0↔L1 boundary: a manifold from `cartan-manifolds`
-//! (Bures-Wasserstein SPD, uses a non-exact vector transport) plugged into
+//! (Bures–Wasserstein SPD, uses a non-exact vector transport) plugged into
 //! `stochastic_development` from `cartan-stochastic`. Every path point must
 //! remain SPD (symmetric, all eigenvalues positive).
 
@@ -24,7 +24,7 @@ fn bw_spd_bm_stays_on_cone() {
 
     // Short horizon, small steps: BW retraction is a polynomial and the
     // vector transport is first-order, so we stay conservative on dt to
-    // avoid the Gram-Schmidt re-orthonormalisation straining at large steps.
+    // avoid the Gram–Schmidt re-orthonormalisation straining at large steps.
     let n_steps = 80;
     let dt = 0.002;
     let result = stochastic_development(&m, &p0, frame, n_steps, dt, &mut rng, 1e-8)

@@ -24,12 +24,12 @@
 //! The saddle matrix depends on the mesh, the viscosity and the constrained
 //! edges, none of which change while a simulation runs. [`FactoredStokes`]
 //! decomposes it once and every later solve is a pair of triangular solves,
-//! `O(N^2)` rather than `O(N^3)`. A frame loop that re-factorised each step
-//! was spending all its time rebuilding the same matrix.
+//! `O(N^2)` against `O(N^3)` per solve. A frame loop that re-factorised each
+//! step would spend all its time rebuilding the same matrix.
 //!
 //! The solve is dense. Tetrahedral meshes past a few thousand edges need a
-//! Krylov method on the indefinite system; the dense path is what makes the
-//! physics tests exact rather than solver-limited.
+//! Krylov method on the indefinite system; the dense path keeps the physics
+//! tests exact, with no solver tolerance in them.
 
 use nalgebra::{DMatrix, DVector};
 use nalgebra_sparse::CsrMatrix;
@@ -105,7 +105,7 @@ impl Stokes {
     }
 
     /// Solve with no-slip on the given edges: their velocity is constrained
-    /// to zero exactly, by eliminating the unknowns rather than by penalty.
+    /// to zero exactly, by eliminating the unknowns.
     #[must_use]
     pub fn solve_no_slip(
         &self,

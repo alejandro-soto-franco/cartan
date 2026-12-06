@@ -15,7 +15,7 @@
 //! transformation, not an obstruction. An obstruction needs a two-cycle
 //! carrying an odd total `w`.
 //!
-//! The module takes an incidence rather than a mesh type, so it is testable
+//! The module takes an incidence, not a mesh type, so it is testable
 //! with no mesh generator and any complex maps onto it through one adapter.
 
 use cartan_core::rotor::Rotor3;

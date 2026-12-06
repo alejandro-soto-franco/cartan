@@ -1,5 +1,5 @@
 //! TensorOrder trait: generic abstraction for 2nd-order (conductivity) and
-//! 4th-order (elasticity) tensors in Kelvin-Mandel storage.
+//! 4th-order (elasticity) tensors in Kelvin–Mandel storage.
 
 use crate::error::HomogError;
 use nalgebra::{Matrix3, SMatrix};
@@ -112,7 +112,7 @@ impl TensorOrder for Order2 {
 pub struct Order4;
 
 impl Order4 {
-    /// Kelvin-Mandel hydrostatic and deviatoric projectors for isotropic algebra.
+    /// Kelvin–Mandel hydrostatic and deviatoric projectors for isotropic algebra.
     pub fn iso_projectors() -> (Km6, Km6) {
         let mut j = Km6::zeros();
         for i in 0..3 {
@@ -125,7 +125,7 @@ impl Order4 {
     }
 
     /// Build an isotropic stiffness tensor from bulk `k` and shear `mu`.
-    /// C = 3k J + 2mu K in Kelvin-Mandel basis.
+    /// C = 3k J + 2mu K in Kelvin–Mandel basis.
     pub fn iso_stiff(k: f64, mu: f64) -> Km6 {
         let (j, kp) = Self::iso_projectors();
         3.0 * k * j + 2.0 * mu * kp

@@ -6,8 +6,8 @@ Usage:
         --out $CARTAN_HOMOG_FIXTURES_DIR/v1 [--mirror-basic]
 
 Each case produces two files at <out>/mean_field_O<order>/<case_id>.{npz,json}:
-  <case_id>.npz   — expected tensor (c_eff) as 3x3 (O2) or 6x6 (O4)
-  <case_id>.json  — metadata: case_id, tensor_order, scheme, tolerance_tier, ...
+  <case_id>.npz  : expected tensor (c_eff) as 3x3 (O2) or 6x6 (O4)
+  <case_id>.json : metadata: case_id, tensor_order, scheme, tolerance_tier, ...
 
 Requires:
   - numpy<2 (ECHOES wheel built against NumPy 1.x)

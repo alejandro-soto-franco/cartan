@@ -3,7 +3,7 @@
 //! Skew-symmetrization utilities for matrix manifolds.
 //!
 //! A matrix Ω is **skew-symmetric** (also called antisymmetric) if Ω^T = -Ω.
-//! The space of N×N skew-symmetric matrices is the Lie algebra so(N) — the
+//! The space of N×N skew-symmetric matrices is the Lie algebra so(N), the
 //! tangent space to SO(N) at the identity. Understanding and projecting onto
 //! this subspace is fundamental for SO(N) and SE(N) manifold operations.
 //!
@@ -24,7 +24,7 @@
 //! ## Key properties
 //!
 //! - `skew(skew(A)) = skew(A)` (idempotent projection)
-//! - `(skew(A))^T = -skew(A)` (result is genuinely skew-symmetric)
+//! - `(skew(A))^T = -skew(A)` (result is skew-symmetric)
 //! - All diagonal entries of a skew-symmetric matrix are zero
 //! - For N=3: so(3) is 3-dimensional, identified with R^3 via the hat map:
 //!   `[0, -z, y; z, 0, -x; -y, x, 0]` ↔ `(x, y, z)` ∈ R^3
@@ -45,7 +45,7 @@ use nalgebra::SMatrix;
 ///
 /// # Arguments
 ///
-/// * `a` — any N×N matrix; need not be square-matrix with any special structure.
+/// * `a`: any N×N matrix; need not be square-matrix with any special structure.
 ///
 /// # Returns
 ///
@@ -78,13 +78,13 @@ pub fn skew<const N: usize>(a: &SMatrix<Real, N, N>) -> SMatrix<Real, N, N> {
 /// # Why Frobenius norm?
 ///
 /// The Frobenius norm `||A + A^T||_F = sqrt(sum_{ij} (a_{ij} + a_{ji})^2)`
-/// is zero iff every entry satisfies the skew-symmetry condition, making it
-/// a natural measure of violation. It is also fast to compute (no eigenvalues).
+/// is zero iff every entry satisfies the skew-symmetry condition, so it
+/// measures the violation. It is also fast to compute (no eigenvalues).
 ///
 /// # Arguments
 ///
-/// * `a`   — the matrix to test.
-/// * `tol` — tolerance threshold; typical values are `1e-10` (strict) or
+/// * `a`  : the matrix to test.
+/// * `tol`: tolerance threshold; typical values are `1e-10` (strict) or
 ///   `1e-6` (loose / after numerical operations).
 ///
 /// # Returns

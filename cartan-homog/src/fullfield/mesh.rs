@@ -1,6 +1,6 @@
 //! Structured tet mesh of the unit cube. Each voxel is split into 6 tets along
 //! a shared diagonal (Kuhn triangulation), producing a conforming mesh with
-//! matched face discretisations on opposite cube faces — the structural
+//! matched face discretisations on opposite cube faces, the structural
 //! precondition for periodic BCs.
 
 use crate::error::HomogError;
@@ -46,7 +46,7 @@ impl PeriodicCubeMeshBuilder {
     }
 
     /// Build a 3D tet mesh of the unit cube with resolution N per side.
-    /// Returns `(mesh, tet_barycenters)` — the second output is the
+    /// Returns `(mesh, tet_barycenters)`: the second output is the
     /// per-tet barycentre used downstream for phase tagging and voxel queries.
     pub fn build(&self) -> Result<(Mesh<Euclidean<3>, 4, 3>, Vec<Vector3<f64>>), HomogError> {
         let n = self.opts.resolution;

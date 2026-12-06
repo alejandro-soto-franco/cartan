@@ -49,7 +49,7 @@ pub mod transport;
 ///
 /// Currently f64. Designed so that replacing this alias with a generic
 /// type parameter `T: Scalar` is a mechanical refactor when f32 support
-/// is needed. All structs and functions use `Real` instead of `f64` directly.
+/// is needed. All structs and functions use `Real` and never name `f64`.
 pub type Real = f64;
 
 // Re-exports for convenience.

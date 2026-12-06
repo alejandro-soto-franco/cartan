@@ -3,8 +3,8 @@
 //! The point of this crate is precision. WGSL, which `cartan-gpu` targets, has
 //! no `f64`, so anything routed through it is single precision while the rest
 //! of cartan is double. CUDA has `f64` natively, so these kernels are held to
-//! the same tolerance the CPU code is: agreement is checked at 1e-13, not at
-//! the 1e-6 an f32 path would force.
+//! the same tolerance as the CPU code: agreement is checked at 1e-13, where an
+//! f32 path would force 1e-6.
 //!
 //! Kernels are written in ordinary Rust and compiled to PTX by
 //! `rustc-codegen-cuda`. The entry point is [`Device`]:
@@ -44,8 +44,8 @@
 //! Splitting it does. The first kernel runs one thread per point and performs
 //! the O(dim) reduction, writing a single scalar. The second runs one thread
 //! per output element and consumes that scalar. The reduction happens once per
-//! point rather than once per element, which is the whole reason not to fold
-//! them together.
+//! point and not once per element. That is the reason to keep the kernels
+//! separate.
 
 use cuda_device::{DisjointSlice, kernel, thread};
 use cuda_host::cuda_module;
@@ -123,7 +123,7 @@ pub mod kernels {
     /// Geodesic length of each tangent vector: one thread per point.
     ///
     /// This is the O(dim) reduction, kept out of the per-element kernel so it
-    /// runs once per point instead of once per component.
+    /// runs once per point.
     #[kernel]
     pub fn sphere_tangent_norm(v: &[f64], dim: u32, mut out: DisjointSlice<f64>) {
         let idx = thread::index_1d();
@@ -144,8 +144,8 @@ pub mod kernels {
     /// `Exp_p(v) = cos(t) p + sin(t)/t v`, one thread per output component.
     ///
     /// `t` comes in precomputed. Below the small-angle cutoff the series
-    /// `sin(t)/t -> 1` is used, matching what the CPU path does rather than
-    /// dividing by something near zero.
+    /// `sin(t)/t -> 1` is used, matching the CPU path and
+    /// avoiding a division by something near zero.
     #[kernel]
     pub fn sphere_exp_apply(
         p: &[f64],
@@ -172,7 +172,7 @@ pub mod kernels {
 
     /// Inner product of each pair: one thread per point.
     ///
-    /// Clamped into [-1, 1] here rather than at the point of use, so the
+    /// Clamped into [-1, 1] here and not at the point of use, so the
     /// per-element kernel never hands `acos` an out-of-range argument.
     #[kernel]
     pub fn sphere_cos_angle(p: &[f64], q: &[f64], dim: u32, mut out: DisjointSlice<f64>) {
@@ -193,7 +193,7 @@ pub mod kernels {
 
     /// `Log_p(q) = t (q - cos(t) p) / sin(t)`, one thread per output component.
     ///
-    /// `t = acos(c)` is recomputed per element rather than stored: it is a
+    /// `t = acos(c)` is recomputed per element and not stored: it is a
     /// couple of scalar operations against a second global array and a second
     /// launch.
     #[kernel]

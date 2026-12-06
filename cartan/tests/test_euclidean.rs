@@ -133,8 +133,8 @@ fn euclidean_r3_zero_curvature() {
 
 /// exp(p, v) = p + v exactly.
 ///
-/// Explicit test that the exp map is exactly vector addition, not just
-/// approximately, since this is the defining property of Euclidean space.
+/// Tests that the exp map is exactly vector addition, the defining property
+/// of Euclidean space.
 #[test]
 fn euclidean_exp_is_addition() {
     use cartan_core::Manifold;

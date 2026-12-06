@@ -16,7 +16,7 @@ pub enum Field {
     ///
     /// When `nematic` is true the field is a headless director (draw it
     /// double-ended). The DataArray Name is written as `{name}__nematic` so
-    /// the suffix survives a round-trip through pyvista and the renderer can
+    /// the suffix persists through a round-trip through pyvista and the renderer can
     /// detect it without relying on non-standard XML attributes.
     Vector {
         name: String,
@@ -54,7 +54,7 @@ where
         offs.push(((t + 1) * 3) as i64);
     }
 
-    // Length validation: return errors instead of panicking on mismatch.
+    // Length validation: return an error on mismatch.
     for field in fields {
         match field {
             Field::Scalar { name, values } => {
@@ -197,7 +197,7 @@ mod tests {
         write_vtp(&tmp, &mesh, &[vec_field, nem_field]).unwrap();
         let body = std::fs::read_to_string(&tmp).unwrap();
         assert!(body.contains(r#"NumberOfComponents="3""#));
-        // Nematic director uses the __nematic name suffix (survives VTK round-trip).
+        // Nematic director uses the __nematic name suffix (persists through a VTK round-trip).
         assert!(body.contains(r#"Name="director__nematic""#));
         // Non-nematic vector keeps its plain name.
         assert!(body.contains(r#"Name="velocity""#));

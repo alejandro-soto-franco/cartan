@@ -8,8 +8,8 @@
 //! values, then area-averaging `u_f` to the incident vertices.
 //!
 //! The triangle system is rank-2 (a surface 1-form carries no out-of-plane
-//! component), so we solve the normal equations with a tiny normal-direction
-//! regularizer that pins the out-of-plane component to zero.
+//! component), so the normal equations use a small normal-direction
+//! regulariser that pins the out-of-plane component to zero.
 
 use cartan_core::Manifold;
 use cartan_dec::mesh::Mesh;

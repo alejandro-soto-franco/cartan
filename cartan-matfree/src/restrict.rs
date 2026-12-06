@@ -11,7 +11,7 @@ pub(crate) const CONSTRAINED: u32 = u32::MAX;
 /// Restricting an operator to these is the Galerkin projection `E^T M E`, where
 /// `E` extends an interior cochain by zero onto the constrained simplices.
 /// Applying it element by element needs no projection matrix: a constrained
-/// face is skipped in both the row and the column loop, which is the same thing.
+/// face is skipped in both the row and the column loop, which is equivalent.
 #[derive(Debug, Clone)]
 pub struct Interior {
     grade: ExteriorGrade,
@@ -61,7 +61,7 @@ impl Interior {
         self.grade
     }
 
-    /// How many degrees of freedom survive.
+    /// How many degrees of freedom remain unconstrained.
     pub fn ndofs(&self) -> usize {
         self.interior.len()
     }

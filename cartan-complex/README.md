@@ -1,12 +1,12 @@
 # cartan-complex
 
-Abstract simplicial complexes up to dimension two, with their incidence
-operators and the Hodge decomposition of edge flows.
+Abstract simplicial complexes up to dimension two, their incidence operators
+and the Hodge decomposition of edge flows.
 
-A neighbour graph built on data points has no manifold structure: an edge can
-border any number of triangles, and the triangles do not tile a surface.
-`cartan-dec` works on manifold meshes. This crate works on the complex itself,
-with no geometry assumed.
+A neighbour graph built on data points has no manifold structure. An edge can
+border any number of triangles and the triangles do not tile a surface.
+`cartan-dec` works on manifold meshes. This crate works on the complex itself
+and assumes no geometry.
 
 ## Decomposition
 
@@ -17,8 +17,8 @@ f = grad + curl + harm,   grad = B1^T phi,   curl = B2 y,   B1 harm = 0,   B2^T 
 ```
 
 where `B1` maps edges to vertices and `B2` maps triangles to edges. The gradient
-part comes from a sparse Cholesky solve of `B1 B1^T phi = B1 f`, grounded on one
-vertex per connected component. The curl part is the projection of `f - grad`
+part comes from a sparse Cholesky solve of `B1 B1^T phi = B1 f` with one vertex
+per connected component grounded. The curl part is the projection of `f - grad`
 onto the image of `B2`, by conjugate gradient on `B2^T B2`. The harmonic part is
 what remains. All three inner products are the identity.
 

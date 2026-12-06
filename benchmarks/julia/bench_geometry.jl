@@ -95,7 +95,7 @@ function run_case(case)
     # Parallel transport is only compared on the sphere: the SPD transport
     # convention differs between libraries (along the geodesic versus to a
     # point with a chosen frame), so a mismatch there would measure the
-    # convention rather than the implementation.
+    # convention and say nothing about the implementation.
     if kind == "sphere"
         pt_val = parallel_transport_to(M, p, v, q)
         t_pt = timing_ns(@benchmark parallel_transport_to($M, $p, $v, $q))

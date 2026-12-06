@@ -4,11 +4,11 @@
 //!
 //! Tests are organized into two categories:
 //!
-//! 1. **Harness tests** — run the generic matrix manifold harness functions
+//! 1. **Harness tests**: run the generic matrix manifold harness functions
 //!    (test_matrix_manifold_base, test_matrix_transport, etc.) for SO(2), SO(3), SO(4).
 //!    These verify all universal Riemannian identities hold.
 //!
-//! 2. **SO-specific tests** — verify SO(N)-specific mathematical properties:
+//! 2. **SO-specific tests**: verify SO(N)-specific mathematical properties:
 //!    - Constant sectional curvature K = 1/4 (for basic planes)
 //!    - Exact scalar curvature formula: N(N-1)(N-2)/8
 //!    - Known 90° rotation through exp/log
@@ -34,7 +34,7 @@ use rand::SeedableRng;
 use rand::rngs::StdRng;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SO(3) harness tests — the primary test target
+// SO(3) harness tests: the primary test target
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Run the full base manifold identity test suite for SO(3).
@@ -74,7 +74,7 @@ fn so3_transport() {
 /// vector is in the tangent space T_Q SO(3).
 ///
 /// The bi-invariant metric makes parallel transport exactly isometric
-/// (not just approximately), but we use 1e-8 to account for floating-point
+/// exactly, but we use 1e-8 to account for floating-point
 /// rounding in the matrix multiplications R^T * V and Q * (...).
 #[test]
 fn so3_parallel_transport() {
@@ -129,7 +129,7 @@ fn so3_geodesic() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SO(2) and SO(4) harness tests — verify genericity of implementation
+// SO(2) and SO(4) harness tests: verify genericity of implementation
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Base identity tests for SO(2) (the circle group).

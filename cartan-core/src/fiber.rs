@@ -25,7 +25,7 @@ use crate::rotor::Rotor;
 
 /// A fiber type for a fiber bundle over a simplicial mesh.
 ///
-/// Each concrete fiber defines:
+/// Each fiber type defines:
 /// - `Element`: the data stored per vertex (e.g., `[f64; 2]` for a complex scalar)
 /// - `FIBER_DIM`: the real dimension of the fiber
 /// - `transport_by`: how an SO(d) frame rotation acts on an element
@@ -65,7 +65,7 @@ pub trait Fiber: Clone + Send + Sync + 'static {
 /// Component-wise operations on fiber elements.
 ///
 /// Needed by `CovLaplacian` to accumulate weighted differences without
-/// knowing the concrete array size at compile time.
+/// knowing the array size at compile time.
 pub trait FiberOps: Fiber {
     /// Accumulate: `target[i] += scale * (a[i] - b[i])` for all components.
     fn accumulate_diff(

@@ -1,6 +1,6 @@
 [package]
 name = "cartan-mimetic"
-description = "Mimetic Hodge stars for compatible discretisation: consistent and positive definite at every form degree"
+description = "Mimetic Hodge stars for compatible discretisation, consistent and positive definite at every form degree"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

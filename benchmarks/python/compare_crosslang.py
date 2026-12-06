@@ -116,13 +116,12 @@ def main() -> None:
     # not an operation cartan implements, so it never enters the main tables.
     keys = sorted({(m, d, o) for (lib, m, d, o) in recs if lib == "cartan"})
 
-    # geoopt implements a projection-based vector transport rather than exact
-    # parallel transport, which is the right choice for its purpose: an
-    # optimiser needs a cheap transport, not an isometric one. That is a
-    # convention difference, not a numerical disagreement, so it is reported
-    # separately.
+    # geoopt implements a projection-based vector transport and not exact
+    # parallel transport. An optimiser needs a cheap transport and no
+    # isometry, so this is a convention difference and is reported
+    # separately from numerical disagreements.
     #
-    # The classification is verified rather than asserted. If geoopt's
+    # The classification is verified. If geoopt's
     # transport ever stops equalling its own projection, this stops treating
     # the mismatch as expected and reports it as a real disagreement.
     convention: list[tuple] = []

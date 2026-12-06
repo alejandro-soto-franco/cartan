@@ -1,4 +1,4 @@
-//! Bures-Wasserstein SPD: metric axioms, exp/log roundtrip, closed-form distance.
+//! Bures–Wasserstein SPD: metric axioms, exp/log roundtrip, closed-form distance.
 
 use cartan_core::{Manifold, Real, Retraction};
 use cartan_manifolds::{SpdBuresWasserstein, bw_distance_sq};

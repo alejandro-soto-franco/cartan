@@ -6,7 +6,7 @@
 //!
 //! Every simplex is stored with ascending vertex indices, so the face obtained
 //! by deleting the `i`-th vertex enters with sign `(-1)^i` and `d d = 0` holds
-//! by the alternating sum rather than by construction of the mesh.
+//! by the alternating sum for any mesh.
 
 use std::collections::HashMap;
 

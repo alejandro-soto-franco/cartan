@@ -6,7 +6,7 @@ version = "0.7.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT"
-description = "Python bindings for the cartan Riemannian geometry library"
+description = "Python bindings for cartan"
 repository = "https://github.com/alejandro-soto-franco/cartan"
 publish = false
 

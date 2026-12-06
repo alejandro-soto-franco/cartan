@@ -16,8 +16,8 @@ use crate::kernels;
 
 /// An open CUDA context with the cartan kernels loaded.
 ///
-/// Construction is the expensive part, so hold one for as long as there is
-/// work for it rather than building one per batch.
+/// Construction is the expensive part, so keep one for as long as there is
+/// work for it, and build no more than one per batch.
 pub struct Device {
     ctx: Arc<CudaContext>,
     stream: Arc<CudaStream>,
@@ -113,7 +113,7 @@ impl Device {
     ///
     /// Shapes match [`Device::sphere_exp`]. Pairs separated by close to `pi`
     /// sit at the cut locus, where the logarithm stops being unique; the kernel
-    /// returns the value the formula gives rather than reporting that.
+    /// returns the value the formula gives and reports no error.
     pub fn sphere_log(&self, p: &[f64], q: &[f64], dim: usize) -> Result<Vec<f64>, CudaError> {
         let n = batch_len(p, dim, "point batch")?;
         expect_len(q, p.len(), "target batch")?;
@@ -164,8 +164,8 @@ impl Device {
     ///
     /// Definiteness is the caller's to establish. The Cholesky takes a square
     /// root of the leading entry and the eigenvalues are floored at 1e-14
-    /// before the logarithm, so an indefinite input degrades rather than
-    /// reporting.
+    /// before the logarithm, so an indefinite input degrades
+    /// silently.
     pub fn spd3_dist(&self, p: &[f64], q: &[f64]) -> Result<Vec<f64>, CudaError> {
         let n = batch_len(p, 9, "SPD(3) batch")?;
         expect_len(q, p.len(), "second SPD(3) batch")?;

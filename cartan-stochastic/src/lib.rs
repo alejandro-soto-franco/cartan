@@ -4,14 +4,14 @@
 //!
 //! This crate provides the foundation that downstream crates (`hsu`, `bismut`,
 //! `elworthy`, `malliavin`) need to do probability, SDE integration, and
-//! pathwise-derivative computation on manifolds — independent of the
+//! pathwise-derivative computation on manifolds, independent of the
 //! underlying manifold type, as long as it implements the `cartan-core`
 //! `Manifold + ParallelTransport + Retraction` trait stack.
 //!
 //! The architectural purpose is to **prevent primitive duplication** across
 //! the Hsu / Bismut / Elworthy / Malliavin stack. Horizontal lift, orthonormal
 //! frame bundle, Stratonovich development, and stochastic-development by
-//! Euler-Maruyama are all defined once here.
+//! Euler–Maruyama are all defined once here.
 //!
 //! ## Concepts
 //!
@@ -25,11 +25,11 @@
 //! `(p, r) · ξ = (γ(1), r̃)` where `γ` is the exponential of `Σ ξ_i e_i` and
 //! `r̃` is the parallel transport of `r` along `γ`.
 //!
-//! **Stochastic development (Eells-Elworthy-Malliavin)**: solve the SDE on
+//! **Stochastic development (Eells–Elworthy–Malliavin)**: solve the SDE on
 //! `O(M)` driven by Euclidean Brownian motion `W_t`, with Stratonovich
 //! differential `∂_t (p, r) = H_i(p, r) ∘ dW^i_t` where `H_i` is the
 //! horizontal lift of the `i`-th frame vector. The projection to `M` is
-//! Brownian motion on `M` with the Laplace-Beltrami generator.
+//! Brownian motion on `M` with the Laplace–Beltrami generator.
 //!
 //! ## Minimum trait requirements
 //!

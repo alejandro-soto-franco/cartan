@@ -13,12 +13,12 @@
 //! | Module | Contents |
 //! |--------|----------|
 //! | [`mesh`] | `Mesh<M,K,B>` generic simplicial complex; `FlatMesh` = flat 2D triangular mesh |
-//! | [`exterior`] | `ExteriorDerivative` — sparse d₀ (0-forms to 1-forms) and d₁ (1-forms to 2-forms) |
-//! | [`hodge`] | `HodgeStar` — diagonal ⋆ operators indexed by degree |
-//! | [`laplace`] | `Operators` — Laplace-Beltrami, Bochner, and Lichnerowicz Laplacians |
+//! | [`exterior`] | `ExteriorDerivative`: sparse d₀ (0-forms to 1-forms) and d₁ (1-forms to 2-forms) |
+//! | [`hodge`] | `HodgeStar`: diagonal ⋆ operators indexed by degree |
+//! | [`laplace`] | `Operators`: Laplace–Beltrami, Bochner, and Lichnerowicz Laplacians |
 //! | [`advection`] | Upwind covariant advection for scalar and vector fields |
 //! | [`divergence`] | Discrete covariant divergence of vector and tensor fields |
-//! | [`error`] | `DecError` — error type for DEC operations |
+//! | [`error`] | `DecError`: error type for DEC operations |
 //!
 //! ## Quick start
 //!

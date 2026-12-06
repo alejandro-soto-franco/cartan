@@ -1,6 +1,6 @@
 [package]
 name = "cartan"
-description = "Riemannian geometry, manifold optimization, and geodesic computation in Rust"
+description = "Riemannian geometry, manifold optimisation and geodesic computation in Rust"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,8 +15,8 @@ homepage = "https://cartan.sotofranco.dev"
 [features]
 default = ["std", "dec"]
 
-# Tier ladder. The `?` keeps an optional dependency from being force-enabled by
-# a tier feature; cartan-homog only gets its tier if `homog` is also on.
+# Feature tiers. The `?` stops a tier feature from force-enabling an optional
+# dependency; cartan-homog gets its tier only when `homog` is also on.
 alloc = [
     "cartan-core/alloc",
     "cartan-manifolds/alloc",

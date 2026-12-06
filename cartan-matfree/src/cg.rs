@@ -19,7 +19,7 @@ pub trait MassBackend {
     /// Upload a host slice. Its length must equal [`MassBackend::ndofs`].
     ///
     /// Takes `&self` because a device backend allocates against its own
-    /// context and stream, which a free function would have no route to.
+    /// context and stream, and a free function cannot reach them.
     #[allow(clippy::wrong_self_convention)]
     fn from_host(&self, src: &[f64]) -> Self::Vector;
 

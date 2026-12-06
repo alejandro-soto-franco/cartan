@@ -7,7 +7,7 @@
 //! included. The `DMatrix` path calls nalgebra's tridiagonalise-then-QR
 //! solver, which allocates and so needs `std`.
 //!
-//! The module exists because three consumers now need the same
+//! The module exists because three consumers need the same
 //! decomposition: the SPD spectral functions in [`super::sym`], the nearest
 //! correlation matrix iteration, and the orthogonal matrix logarithm in
 //! [`super::matrix_log`]. Before it, the solver sat inside `sym`, which is
@@ -45,7 +45,7 @@ use nalgebra::{SMatrix, SVector};
 /// tridiagonalise-then-QR solver as soon as the matrix is large enough for
 /// that solver's setup to amortise. It wins at N = 3, which is the size most
 /// SPD work uses: covariance matrices, diffusion tensors, and the Order2
-/// Kelvin-Mandel representation in `cartan-homog`.
+/// Kelvin–Mandel representation in `cartan-homog`.
 #[cfg_attr(not(feature = "std"), allow(dead_code))]
 const JACOBI_MAX_N: usize = 3;
 
@@ -63,7 +63,7 @@ const JACOBI_MAX_SWEEPS: usize = 30;
 ///
 /// This exists because the `DMatrix` path allocates on the heap for every
 /// call and runs a general tridiagonalise-then-QR solver, which is the wrong
-/// trade for the 3x3 to 10x10 matrices the SPD manifold actually uses. Jacobi
+/// trade for the 3x3 to 10x10 matrices the SPD manifold uses. Jacobi
 /// is also backward stable and tends to give better relative accuracy on small
 /// eigenvalues than QR, which matters here since the results feed a logarithm.
 pub(crate) fn jacobi_eigen<const N: usize>(
@@ -334,7 +334,7 @@ mod tests {
             let only = jacobi_eigenvalues(&m);
 
             // Same rotations in the same order, so these should agree exactly;
-            // the tolerance is there only to survive a future reordering.
+            // the tolerance guards only against a future reordering.
             let mut a: Vec<Real> = full.iter().copied().collect();
             let mut b: Vec<Real> = only.iter().copied().collect();
             a.sort_by(|x, y| x.partial_cmp(y).unwrap());

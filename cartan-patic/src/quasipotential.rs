@@ -1,4 +1,4 @@
-//! Freidlin-Wentzell action, its minimiser, and Conley decomposition.
+//! Freidlin–Wentzell action, its minimiser, and Conley decomposition.
 //!
 //! For `dx = b(x) dt + sqrt(2 eps) dW` the action of a path is
 //! `S[phi] = (1/2) integral |phi' - b(phi)|^2 dt`, and the quasipotential
@@ -18,7 +18,7 @@ pub type Drift<'a> = &'a dyn Fn(&[f64]) -> Vec<f64>;
 
 /// The geometric action, `integral (|b| |dphi| - b . dphi)`.
 ///
-/// The Freidlin-Wentzell infimum runs over the transit time as well as the
+/// The Freidlin–Wentzell infimum runs over the transit time as well as the
 /// path, and for a gradient drift the optimal time is unbounded. A functional
 /// with the time fixed therefore overestimates: on the quartic double well it
 /// returns 0.79 where the answer is 0.5. The geometric form removes the time
@@ -43,7 +43,7 @@ pub fn geometric_action(path: &[Vec<f64>], drift: Drift) -> f64 {
     s
 }
 
-/// Discrete Freidlin-Wentzell action of a path at a fixed transit time.
+/// Discrete Freidlin–Wentzell action of a path at a fixed transit time.
 ///
 /// Kept for the check that a path following the drift costs nothing. The
 /// quasipotential itself uses [`geometric_action`], which does not fix the

@@ -1,6 +1,6 @@
 // ~/cartan/cartan-py/src/optim.rs
 
-//! Riemannian optimizer dispatch for Python.
+//! Riemannian optimiser dispatch for Python.
 //!
 //! Exposes `minimize_rgd`, `minimize_rcg`, `minimize_rtr`, and `frechet_mean`
 //! as Python functions that accept any supported manifold wrapper. Dispatch is
@@ -32,7 +32,7 @@ use crate::manifolds::sphere::PySphere;
 // Python-visible result type
 // ---------------------------------------------------------------------------
 
-/// Result returned by Riemannian optimizers.
+/// Result returned by Riemannian optimisers.
 ///
 /// All fields are read-only attributes accessible from Python.
 #[pyclass(name = "OptResult")]

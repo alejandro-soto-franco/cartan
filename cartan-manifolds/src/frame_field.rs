@@ -144,7 +144,7 @@ impl FrameField3D {
     ///
     /// where `M = R_{i-1}^T · R_i`, and right-multiplies the frame by that `g`.
     /// This is equivalent to minimizing the geodesic distance (rotation angle)
-    /// on SO(3) between consecutive frames, making the field as smooth as possible.
+    /// on SO(3) between consecutive frames and gives the smoothest field.
     ///
     /// Returns a new `FrameField3D` with gauge-fixed frames.
     pub fn gauge_fix_chain(&self) -> Self {

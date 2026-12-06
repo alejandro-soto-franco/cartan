@@ -9,11 +9,9 @@ Part of the [cartan](https://crates.io/crates/cartan) workspace.
 
 ## Overview
 
-`cartan-core` defines the foundational trait hierarchy that all cartan
-manifolds, optimisers, and geometric tools depend on. It has minimal
-dependencies (only `rand` for RNG trait bounds) and can be used standalone
-by downstream crates that implement custom manifolds against the cartan
-trait system.
+`cartan-core` defines the trait hierarchy that every cartan manifold depends on. Its only dependency is `rand`, for
+RNG trait bounds. Downstream crates can implement custom manifolds against
+the traits without any other cartan crate.
 
 The trait hierarchy is:
 
@@ -28,20 +26,20 @@ Manifold (exp, log, inner, project, validate)
   +-- GeodesicInterpolation (gamma(t) sampling)
 ```
 
-All floating-point computation uses the `Real` type alias (currently `f64`),
-so that a future generic refactor is mechanical. The crate also provides
-`CartanError` for structured error handling across the workspace.
+All floating-point computation uses the `Real` type alias (currently `f64`).
+`CartanError` is the structured error type shared across the workspace.
 
 ## Fibre bundles and rotors
 
-`cartan-core` also defines associated fibre bundles over simplicial meshes:
+`cartan-core` defines associated fibre bundles over simplicial meshes:
 the `Fiber` trait (with `U1Spin2`, `TangentFiber`, `NematicFiber3D`), discrete
-connections (`DiscreteConnection`, `EdgeTransport2D/3D`), and the covariant
-Laplacian `CovLaplacian`. Parallel transport can be carried either as SO(d)
-matrices or as geometric-algebra rotors (`Rotor2`, `Rotor3`, `RotorConnection`,
-`CovLaplacian::apply_rotor`): a rotor stores the same rotation in fewer floats,
-composes cheaply, and reverses by conjugation. The matrix and rotor paths agree
-to floating-point tolerance, so either can be used interchangeably.
+connections (`DiscreteConnection`, `EdgeTransport2D/3D`) and the covariant
+Laplacian `CovLaplacian`.
+
+Parallel transport is stored as SO(d) matrices or as geometric-algebra rotors
+(`Rotor2`, `Rotor3`, `RotorConnection`, `CovLaplacian::apply_rotor`). A rotor
+stores the same rotation in fewer floats and inverts by conjugation. The two
+paths agree to floating-point tolerance.
 
 ## Example
 
@@ -57,12 +55,12 @@ fn tangent_norm<M: Manifold>(m: &M, p: &M::Point, v: &M::Tangent) -> Real {
 
 ## no_std
 
-Disable default features and enable `alloc` for embedded targets:
+For embedded targets, disable default features and enable `alloc`:
 
 ```toml
 cartan-core = { version = "0.9", default-features = false, features = ["alloc"] }
 ```
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

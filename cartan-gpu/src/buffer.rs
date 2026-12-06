@@ -1,6 +1,6 @@
 //! `GpuBuffer<T>`, a typed storage-buffer wrapper.
 //!
-//! Holds a `wgpu::Buffer` plus element count. Host to GPU via
+//! Wraps a `wgpu::Buffer` plus element count. Host to GPU via
 //! `from_slice`; GPU to host via `to_vec`, which uses a staging buffer
 //! and blocks on the queue for a synchronous API. Callers needing async
 //! read-back can reach into `raw()` directly.

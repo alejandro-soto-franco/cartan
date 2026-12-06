@@ -12,9 +12,9 @@
 //! defect-group transition the detector uses, and only then averaged and
 //! renormalised.
 //!
-//! Interpolating the invariant tensor instead would be linear and safe, and
-//! would discard the lift, which is the one thing the rotor representation
-//! exists to keep.
+//! Interpolating the invariant tensor instead would be linear and safe, but
+//! it would discard the lift, the one thing the rotor representation exists
+//! to keep.
 
 use cartan_core::rotor::Rotor3;
 
@@ -140,9 +140,8 @@ pub fn sample_state<H: SymmetryGroup>(
 
 /// Advect the state by the flow for one step.
 ///
-/// Departure points outside the domain fall back to the vertex itself, which
-/// is the right behaviour under no-slip, where the boundary velocity vanishes
-/// and no departure point should leave.
+/// Departure points outside the domain fall back to the vertex itself. Under
+/// no-slip the boundary velocity vanishes and no departure point should leave.
 pub fn advect<H: SymmetryGroup>(
     c: &Complex3,
     g: &Geometry3,

@@ -28,7 +28,7 @@
 //! ## Failure modes
 //!
 //! Like Log_p(q), geodesic interpolation fails at the cut locus. The
-//! method returns an error rather than panicking, allowing callers to
+//! method returns an error and does not panic, so callers can
 //! detect and handle this case (e.g., by using a retraction-based fallback).
 //!
 //! ## References

@@ -4,7 +4,7 @@
 //! effective property a macroscopic model should use. The schemes here are
 //! SPD-manifold-native: effective tensors live in the positive-definite cone,
 //! and iterating along its geodesics keeps every intermediate physically
-//! admissible rather than merely converging to something admissible.
+//! admissible.
 //!
 //! ```
 //! use cartan::homog::{Rve, Phase, Order2, TensorOrder, Sphere, MoriTanaka, Scheme, SchemeOpts};
@@ -38,16 +38,16 @@
 //! `VoigtBound` and `ReussBound` are the arithmetic and harmonic averages: the
 //! widest bracket, valid for any microstructure. `MoriTanaka` assumes
 //! inclusions embedded in a distinguished matrix and is the usual default.
-//! `SelfConsistent` treats every phase symmetrically, which suits polycrystals
+//! `SelfConsistent` treats every phase symmetrically. It suits polycrystals
 //! and materials near a percolation threshold where no phase is the matrix.
 //!
-//! All the interaction-corrected schemes respect the Hashin-Shtrikman bounds,
-//! which the test suite checks rather than assumes.
+//! All the interaction-corrected schemes respect the Hashin–Shtrikman bounds,
+//! and the test suite checks this.
 //!
 //! ## On embedded targets
 //!
 //! The mean-field schemes run at the `alloc` tier, with one difference:
-//! `SelfConsistent` damps its fixed-point iteration linearly rather than along
+//! `SelfConsistent` damps its fixed-point iteration linearly and not along
 //! SPD geodesics, because the geodesic step needs an eigen decomposition that
 //! requires std. It reaches the same fixed point more slowly. The `full-field`
 //! cell-problem solver needs std outright.

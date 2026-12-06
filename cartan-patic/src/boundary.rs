@@ -200,12 +200,12 @@ pub fn rotor_taking_z_to(n: [f64; 3]) -> Rotor3 {
 ///
 /// `W * sum over boundary faces of area * |T - T_s|^2`, with `T_s` the
 /// prescribed order parameter at each boundary vertex and `T` the current one.
-/// The face integral is approximated by the vertex average, which is exact for
+/// The face integral is approximated by the vertex average. It is exact for
 /// a field that is constant on the face and second-order otherwise.
 ///
-/// Kept as a separate contribution rather than folded into `Energy`, so a
-/// caller adds it to the bulk and elastic terms explicitly and the boundary
-/// stays out of the interior functional's signature.
+/// This is a separate contribution from `Energy`: a caller adds it to the bulk
+/// and elastic terms explicitly, and the boundary stays out of the interior
+/// functional's signature.
 pub mod anchoring {
     use nalgebra::DVector;
 

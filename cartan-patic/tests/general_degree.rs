@@ -99,7 +99,7 @@ fn the_general_path_reproduces_the_direct_one_at_degree_two() {
 }
 
 /// A uniform field has no derivatives, so the force vanishes at every degree.
-/// A term without its full derivative count would survive this.
+/// A term without its full derivative count would fail this.
 #[test]
 fn a_uniform_field_drives_no_force_at_any_degree() {
     let (c, g) = rig(2);
@@ -133,8 +133,7 @@ fn a_uniform_field_drives_no_force_at_any_degree() {
     check!(BinaryIcosahedral, "icosahedral");
 }
 
-/// Degree 6 runs and drives a force, which is the case the crate previously
-/// refused.
+/// Degree 6 runs and drives a force.
 #[test]
 fn the_icosahedral_phase_is_driven() {
     let (c, g) = rig(3);
@@ -198,7 +197,7 @@ mod coupled {
         Incidence::from_triangles(c.n_vertices(), &tris)
     }
 
-    /// The whole coupled loop at degree 6, the case that previously errored.
+    /// The whole coupled loop at degree 6.
     #[test]
     fn the_coupled_loop_runs_at_degree_six() {
         let (c, g) = rig(2);

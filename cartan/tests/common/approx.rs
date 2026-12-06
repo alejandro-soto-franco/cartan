@@ -12,7 +12,7 @@ use nalgebra::SVector;
 /// Assert two scalars are approximately equal.
 ///
 /// Panics with a detailed message showing the expected value, actual value,
-/// the absolute difference, and the tolerance, so failures are easy to diagnose.
+/// the absolute difference, and the tolerance.
 pub fn assert_real_eq(actual: Real, expected: Real, tol: Real, context: &str) {
     let diff = (actual - expected).abs();
     assert!(

@@ -1,4 +1,4 @@
-//! n-layer concentric spheres with Herve-Zaoui effective-modulus recursion.
+//! n-layer concentric spheres with Herve–Zaoui effective-modulus recursion.
 
 use crate::float::powi;
 use crate::{
@@ -31,7 +31,7 @@ impl SphereNLayers {
         Ok(Self { radii, layer_k })
     }
 
-    /// Herve-Zaoui effective-k recursion from innermost core outward.
+    /// Herve–Zaoui effective-k recursion from innermost core outward.
     /// Simplified Hashin-Shtrikman-style update at each interface:
     /// k_eff_new = k_layer * (2·k_layer + k_eff + 2v(k_eff - k_layer))
     ///                     / (2·k_layer + k_eff - v(k_eff - k_layer))
@@ -74,7 +74,7 @@ impl Shape<Order4> for SphereNLayers {
         <Sphere as Shape<Order4>>::hill(&Sphere, c_ref, opts)
     }
 
-    // Order4 Herve-Zaoui recursion over (k, mu) pairs deferred to v1.1.
+    // Order4 Herve–Zaoui recursion over (k, mu) pairs deferred to v1.1.
 }
 
 #[cfg(test)]

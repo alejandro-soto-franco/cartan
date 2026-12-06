@@ -17,8 +17,8 @@ Head-to-head `cartan-homog` vs ECHOES on the Berea sandstone microstructure, usi
 |---|---|---|
 | Measured drained K @ 10 MPa effective stress | **6.6 GPa** | Hart 1995 (laboratory) |
 | FEM-computed K on μCT image @ ϕ=0.22 | **≈ 13.0 GPa** | Arns et al. 2002 |
-| Hashin-Shtrikman upper bound (spherical pores) | 26.99 GPa | Hashin-Shtrikman 1963, analytic |
-| Hashin-Shtrikman lower bound (spherical pores, K_pore≈0) | ≈ 0 | Hashin-Shtrikman 1963, analytic |
+| Hashin–Shtrikman upper bound (spherical pores) | 26.99 GPa | Hashin–Shtrikman 1963, analytic |
+| Hashin–Shtrikman lower bound (spherical pores, K_pore≈0) | ≈ 0 | Hashin–Shtrikman 1963, analytic |
 
 ## Results
 
@@ -48,7 +48,7 @@ This ~4× gap is a well-known phenomenon in rock physics and is **not a homogeni
 3. Arns et al. 2002's FEM on actual μCT image voxels gives **≈ 13 GPa** at ϕ=0.22, already far below the HS upper of ~27 GPa, because FEM resolves the actual grain-contact geometry that MT cannot.
 
 **The "right" cartan-homog benchmark for real Berea stiffness would require**:
-- Either a crack-density augmentation (Budiansky-O'Connell style) with penny-crack phases at ρ ≈ 0.3–0.5 on top of the sphere-pore MT,
+- Either a crack-density augmentation (Budiansky–O'Connell style) with penny-crack phases at ρ ≈ 0.3–0.5 on top of the sphere-pore MT,
 - Or full-field voxel input (which v1.2 `FullField` supports for centred single inclusions but not yet for μCT-scanned voxel arrays, a v1.3 item).
 
 ## Reproducing

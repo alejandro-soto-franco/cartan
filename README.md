@@ -10,10 +10,9 @@ Riemannian geometry, manifold optimisation, and geodesic computation in Rust.
 [![MSRV](https://img.shields.io/badge/MSRV-1.89-blue.svg)](Cargo.toml)
 [![no_std](https://img.shields.io/badge/no__std-bare--metal%20tested-brightgreen.svg)](#embedded-and-no_std)
 
-**cartan** puts one trait system across three regimes: geometry at **points**,
-at **fields**, and along **paths**. Manifolds are const-generic and zero-sized,
-so dimension errors are caught at compile time and the abstraction adds nothing
-at runtime.
+cartan is one trait system for geometry at points, on fields and along paths.
+Manifolds are const-generic zero-sized types. The compiler catches dimension
+errors and the abstraction adds no runtime overhead.
 
 Documentation: [cartan.sotofranco.dev](https://cartan.sotofranco.dev) ·
 [docs.rs](https://docs.rs/cartan)
@@ -44,27 +43,26 @@ assert!((d - s2.norm(&p, &v)).abs() < 1e-10);
 ```
 
 Every example in the [guide](https://docs.rs/cartan/latest/cartan/guide/) is a
-doctest. None of them can drift from the API.
+doctest compiled and run against the current API.
 
 ## Three regimes
 
-| regime | crates | what it gives you |
+| regime | crates | contents |
 |---|---|---|
-| **points** | `manifolds`, `optim`, `geo` | `exp`, `log`, transport, curvature, optimisation, Fréchet means |
-| **fields** | `dec`, `remesh`, `homog`, `io`, `matfree` | discrete exterior calculus, line bundles, homogenisation, VTK export, matrix-free FEEC solvers |
-| **paths** | `stochastic` | orthonormal frame bundle, horizontal lift, Stratonovich development |
+| points | `manifolds`, `optim`, `geo` | `exp`, `log`, transport, curvature, optimisation, Fréchet means |
+| fields | `dec`, `remesh`, `homog`, `io`, `matfree` | discrete exterior calculus, line bundles, homogenisation, VTK export, matrix-free FEEC solvers |
+| paths | `stochastic` | orthonormal frame bundle, horizontal lift, Stratonovich development |
 
 Manopt, Manifolds.jl and geomstats cover points. FEniCS and Firedrake cover
-fields, on flat domains. The bundle layer, where a field has an internal
-symmetry so comparing neighbouring values needs a connection, is what cartan
-adds.
+fields on flat domains. cartan adds the bundle layer: a field with an internal
+symmetry needs a connection to compare neighbouring values.
 
 ## Features
 
-The default is `std` plus `dec`. Everything else is opt-in. Computing a
-geodesic does not compile a sparse solver.
+The default features are `std` and `dec`. Every other feature is opt-in. Computing a
+geodesic compiles no sparse solver.
 
-| feature | brings in | requires |
+| feature | enables | requires |
 |---|---|---|
 | `alloc` | core, manifolds, optim, geo | no_std with an allocator |
 | `std` | the above, with std | std |
@@ -78,8 +76,8 @@ geodesic does not compile a sparse solver.
 | `maxwell` | `cartan-maxwell` | `io`, `matfree` |
 | `full` | everything above | std |
 
-docs.rs is built with all features. Each feature-dependent item has a badge naming
-the flag it needs. The whole surface stays visible whatever features your build enables.
+docs.rs builds with all features. Each feature-dependent item has a badge naming
+its flag. The whole API is visible whatever features your build enables.
 
 ## Crates
 
@@ -99,7 +97,7 @@ the flag it needs. The whole surface stays visible whatever features your build 
 | [`cartan-maxwell`](https://docs.rs/cartan-maxwell) | Maxwell evolution on an evolving Regge background |
 | [`cartan-cuda`](cartan-cuda) | double-precision CUDA kernels: batched manifold ops, Hodge mass; unpublished, see its README |
 | [`cartan-gpu`](https://docs.rs/cartan-gpu) | retired at 0.9.0; WGSL has no `f64`, see its README |
-| [`cartan-py`](https://pypi.org/project/cartan/) | Python bindings via PyO3, with numpy interop |
+| [`cartan-py`](https://pypi.org/project/cartan/) | Python bindings (PyO3) and numpy interop |
 
 The FEEC layer depends on the upstream [`formoniq`](https://crates.io/crates/formoniq)
 crates from crates.io.
@@ -110,19 +108,18 @@ crates from crates.io.
 cartan = { version = "0.9", default-features = false, features = ["alloc"] }
 ```
 
-That gives the point-geometry stack, and with `homog` the mean-field
-homogenisation schemes as well. CI builds both configurations for
-`thumbv7em-none-eabihf` on every run. The claim is tested against a target
-with no standard library.
+This builds the point-geometry stack. The `homog` feature adds the
+mean-field homogenisation schemes. CI builds both configurations for
+`thumbv7em-none-eabihf` on every run.
 
-`cartan-core` also builds bare, with no allocator at all. Each crate's own
-documentation states its feature tiers.
+`cartan-core` also builds without an allocator. Each crate's documentation
+states its feature tiers.
 
 ## Documentation
 
-- [Guide](https://docs.rs/cartan/latest/cartan/guide/), doctested chapters across all three regimes
-- [docs.rs](https://docs.rs/cartan), the per-crate API reference
-- [cartan.sotofranco.dev](https://cartan.sotofranco.dev), long-form articles
+- [Guide](https://docs.rs/cartan/latest/cartan/guide/): doctested chapters on all three regimes
+- [docs.rs](https://docs.rs/cartan): per-crate API reference
+- [cartan.sotofranco.dev](https://cartan.sotofranco.dev): long-form articles
 
 ## Licence
 

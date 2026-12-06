@@ -5,41 +5,33 @@
 > depends on it. The double-precision device path is `cartan-cuda`. This crate
 > is no longer a workspace member and will not track the workspace version.
 
-Portable wgpu-based GPU compute primitives for the cartan ecosystem.
+wgpu compute primitives for cartan.
 
 [![crates.io](https://img.shields.io/crates/v/cartan-gpu.svg)](https://crates.io/crates/cartan-gpu)
 [![docs.rs](https://docs.rs/cartan-gpu/badge.svg)](https://docs.rs/cartan-gpu)
 
-Part of the [cartan](https://crates.io/crates/cartan) workspace, but its own
-detached Cargo workspace so its wgpu/GPU build deps stay isolated from the rest
-of the stack.
+Part of the [cartan](https://crates.io/crates/cartan) workspace. It is a
+detached Cargo workspace, which isolates its wgpu build dependencies.
 
 ## Precision
 
-WGSL has no `f64`. It offers `f32`, `i32`, `u32` and, by extension, `f16`.
-Anything computed through this crate is therefore single precision, while the
-rest of cartan is `f64` throughout.
+WGSL has no `f64`; it offers `f32`, `i32`, `u32` and `f16`. Everything computed
+through this crate is single precision, and the rest of cartan is `f64`.
 
-That is fine for the workloads GPUs are usually pointed at here, embeddings and
-visualisation among them, and wrong for the scientific results the rest of the
-library is built to produce, where agreement is measured at 1e-14. Use the CPU
-path when the precision matters.
+Single precision suits embeddings and visualisation. It does not reach the 1e-14
+agreement of the library's scientific results, which need the CPU path.
 
-## Surface
+## API
 
-`cartan-gpu` exposes a small, opinionated GPU surface to the rest of the
-cartan stack:
+- `Device`: a `wgpu` 29 adapter, device and queue on the Vulkan backend.
+- `GpuBuffer<T>`: a typed storage buffer with upload (`from_slice`) and
+  synchronous readback (`to_vec`).
+- `Kernel`: a compute-pipeline scaffold with a single storage buffer at group 0,
+  binding 0.
 
-- **Device**: `wgpu` 29 adapter + device + queue, enforcing Vulkan backend.
-- **GpuBuffer\<T\>**: typed storage-buffer wrapper with upload (`from_slice`)
-  and synchronous readback (`to_vec`).
-- **Kernel**: minimal wgpu compute-pipeline scaffold (single storage buffer
-  at group 0 binding 0). Sufficient for proof-of-life shaders; richer bind
-  groups are wired in downstream crates.
-
-**FFT has moved to `gpufft`.** With the `fft` feature, `gpufft` is
-re-exported as `cartan_gpu::gpufft` for convenience. The `vulkan`, `cuda`,
-and `shared` features enable the corresponding gpufft backends.
+FFT lives in `gpufft`. With the `fft` feature it is re-exported as
+`cartan_gpu::gpufft`. The `vulkan`, `cuda` and `shared` features enable the
+corresponding gpufft backends.
 
 ## Quick start (wgpu compute)
 
@@ -67,9 +59,9 @@ let out = buf.to_vec(&dev).unwrap();
 
 ## FFT (via gpufft)
 
-FFT was extracted to the standalone [`gpufft`](https://crates.io/crates/gpufft)
-crate in v0.6. Enable the `fft` (or `vulkan` / `cuda` / `shared`) feature to
-pull it in and access it as `cartan_gpu::gpufft`:
+FFT moved to the standalone [`gpufft`](https://crates.io/crates/gpufft) crate in
+v0.6. Enable the `fft`, `vulkan`, `cuda` or `shared` feature to use it as
+`cartan_gpu::gpufft`:
 
 ```toml
 [dependencies]
@@ -80,7 +72,7 @@ cartan-gpu = { version = "0.9", features = ["vulkan"] }
 use cartan_gpu::gpufft::{Direction, PlanDesc, vulkan::VulkanC2cPlan};
 use num_complex::Complex32;
 
-// gpufft owns device creation for FFT work; cartan_gpu::Device is for wgpu compute.
+// gpufft creates its own device for FFT work; cartan_gpu::Device is for wgpu compute.
 let fft_dev = cartan_gpu::gpufft::vulkan::VulkanDevice::new().unwrap();
 let plan = VulkanC2cPlan::new(&fft_dev, PlanDesc { len: 1024, batch: 1 }).unwrap();
 // ... execute plan ...
@@ -103,7 +95,7 @@ Replace `device.plan_*` calls with `gpufft::{vulkan,cuda}::*Plan::new(&fft_dev, 
 
 ## Features
 
-| Feature | Pulls in | Notes |
+| feature | enables | notes |
 |---|---|---|
 | `fft` | `gpufft` (no backends) | Re-exports gpufft |
 | `vulkan` | `fft` + `gpufft/vulkan` | Vulkan FFT backend |
@@ -116,10 +108,10 @@ Replace `device.plan_*` calls with `gpufft::{vulkan,cuda}::*Plan::new(&fft_dev, 
 cargo test --no-default-features --tests
 ```
 
-The three remaining integration tests (`device_smoke`, `hello_shader`,
+The three integration tests (`device_smoke`, `hello_shader`,
 `buffer_roundtrip`) exercise the wgpu compute layer. FFT tests live in
 `gpufft/tests/`.
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

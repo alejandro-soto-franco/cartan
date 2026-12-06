@@ -10,7 +10,7 @@ the Hodge Laplacian follows from the pair. This crate builds it on one simplex.
 
 ## Problem
 
-A diagonal star is cheap, and it is what discrete exterior calculus uses. It has
+A diagonal star is cheap and is what discrete exterior calculus uses. It has
 one unknown per k-face, against one consistency equation per symmetric pair of
 constant k-forms:
 
@@ -22,14 +22,13 @@ constant k-forms:
 | 3 | 1 | 6 | 6 | unique, sign not guaranteed |
 | 3 | 2 | 4 | 6 | overdetermined, generically none |
 
-Two things follow, both of them measured in `tests/star.rs`. On a triangle the
-unique diagonal star on 1-forms turns negative exactly when the triangle is
-obtuse, so consistency, diagonality and positivity cannot hold at once. On a
-tetrahedron no diagonal star is consistent on 2-forms at all, and the unique
-1-form star is negative on every tetrahedron of a subdivided cube, which is the
-ordinary way to mesh a box.
+Two consequences are measured in `tests/star.rs`. On a triangle the unique
+diagonal star on 1-forms is negative exactly when the triangle is obtuse, so
+consistency, diagonality and positivity cannot all hold. On a tetrahedron no
+diagonal star is consistent on 2-forms, and the unique 1-form star is negative
+on every tetrahedron of a subdivided cube, the usual mesh of a box.
 
-Giving up diagonality restores both properties.
+A non-diagonal star restores consistency and positivity.
 
 ## Use
 

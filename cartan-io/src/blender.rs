@@ -13,8 +13,8 @@
 //!
 //! There is no per-frame vertex count, so `V` is fixed for the whole cache:
 //! a mesh whose vertex count changes between frames cannot be represented,
-//! and [`write_mdd`] rejects that input rather than writing a file that
-//! silently misparses.
+//! and [`write_mdd`] returns an error for that input. A file written from
+//! it would misparse silently.
 
 use std::fmt::Write as FmtWrite;
 use std::io::Write as IoWrite;

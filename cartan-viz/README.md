@@ -1,10 +1,10 @@
 # cartan-viz
 
-Flowforms-style stacked dashboard visualisation for cartan `run_dir` outputs.
+Dashboard video renderer for cartan `run_dir` outputs.
 
-Turns a `run_dir/` (produced by `cartan-maxwell`'s `maxwell_record` example) into
-a time-synced MP4/WebM dashboard video: PyVista 3D surface + E-glyphs on top,
-energy/flux rolling plot on the bottom.
+It renders a `run_dir/` (written by `cartan-maxwell`'s `maxwell_record`
+example) as a time-synced MP4 or WebM video. The top panel is a PyVista 3D
+surface with E-glyphs and the bottom panel is a rolling energy and flux plot.
 
 ## Usage
 

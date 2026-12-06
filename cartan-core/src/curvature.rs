@@ -29,7 +29,7 @@
 //! - Sphere S^{N-1}: K = 1 (constant sectional curvature)
 //! - Hyperbolic H^N: K = -1 (constant sectional curvature)
 //! - SO(N) (bi-invariant): K(X,Y) = (1/4)||\[X,Y\]||^2 / (||X||^2 ||Y||^2 - <X,Y>^2)
-//! - SPD(N) (affine-invariant): K <= 0 (non-positive, Cartan-Hadamard manifold)
+//! - SPD(N) (affine-invariant): K <= 0 (non-positive, Cartan–Hadamard manifold)
 //! - Grassmann Gr(n,k): 0 <= K <= 2 (between 0 and 2)
 //! - Euclidean R^N: K = 0 everywhere
 //!
@@ -103,7 +103,7 @@ pub trait Curvature: Connection {
 
         // Guard against degenerate planes: if u and v are (nearly) parallel,
         // the 2-plane is degenerate and sectional curvature is undefined.
-        // Return 0.0 instead of NaN/Inf to avoid poisoning downstream computations.
+        // Return 0.0 to avoid poisoning downstream computations.
         // Callers who need to distinguish this case should check the denominator
         // (area of the parallelogram) before calling sectional_curvature.
         if denominator.abs() < 1e-20 {
@@ -119,9 +119,8 @@ pub trait Curvature: Connection {
     ///   Ric(u, v) = sum_{i=1}^{n} <R(e_i, u)v, e_i>
     /// where {e_i} is an orthonormal basis for T_p M.
     ///
-    /// Implementations should compute this directly for each manifold
-    /// rather than summing over an explicit basis (which requires O(n)
-    /// curvature evaluations).
+    /// Implementations should compute this directly for each manifold.
+    /// Summing over an explicit basis would need O(n) curvature evaluations.
     ///
     /// Known values:
     /// - Sphere S^{N-1}: Ric(u,v) = (N-2) <u,v>

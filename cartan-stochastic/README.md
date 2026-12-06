@@ -7,40 +7,36 @@ Stochastic analysis primitives on Riemannian manifolds.
 
 Part of the [cartan](https://crates.io/crates/cartan) workspace.
 
-## What this crate does
+## Overview
 
-`cartan-stochastic` provides the foundation downstream stochastic stacks
-need to do probability, SDE integration, and pathwise-derivative
-computation on manifolds, independent of the manifold type, as long as
-it implements `cartan-core`'s `Manifold + ParallelTransport + Retraction`.
+`cartan-stochastic` implements probability, SDE integration and pathwise
+derivatives on any manifold implementing `cartan-core`'s
+`Manifold + ParallelTransport + Retraction`.
 
-The architectural purpose is to **prevent primitive duplication** across
-the Hsu / Bismut / Elworthy / Malliavin stack: horizontal lift, the
-orthonormal frame bundle `O(M)`, Stratonovich development, and Euler-
-Maruyama stochastic development are defined once here.
+Horizontal lift, the orthonormal frame bundle `O(M)`, Stratonovich development
+and Euler–Maruyama stochastic development are defined once here for the
+Hsu, Bismut, Elworthy and Malliavin constructions.
 
-## Core constructs
+## Contents
 
-- **Orthonormal frame bundle `O(M)`**: the total space of orthonormal
-  bases of the tangent spaces of `M`. A point is `(p, r)` where
-  `r = (e_1, …, e_n)` is an orthonormal basis of `T_p M`.
-- **Horizontal lift**: given `u ∈ T_p M`, a curve in `O(M)` whose
-  velocity projects to `u` and whose frame evolves by parallel transport.
-  Implemented as a right action of `R^n` on the frame bundle.
-- **Stochastic development (Eells-Elworthy-Malliavin)**: solve the SDE
-  on `O(M)` driven by Euclidean Brownian motion `W_t` with Stratonovich
-  differential `∂_t (p, r) = H_i(p, r) ∘ dW^i_t`. Pushed-down trajectory
-  on `M` is Brownian motion in the Riemannian sense.
-- **Wishart SPD diffusion**: closed-form SDE on the SPD manifold, used
-  by `cartan-homog`'s stochastic ensembles for Wishart-perturbed phase
-  property propagation.
+- Orthonormal frame bundle `O(M)`: the total space of orthonormal bases of the
+  tangent spaces of `M`. A point is `(p, r)` with `r = (e_1, …, e_n)` an
+  orthonormal basis of `T_p M`.
+- Horizontal lift: for `u ∈ T_p M`, a curve in `O(M)` whose velocity projects
+  to `u` and whose frame evolves by parallel transport. The lift is a right action
+  of `R^n` on the frame bundle.
+- Stochastic development (Eells–Elworthy–Malliavin): the solution of the SDE on
+  `O(M)` driven by Euclidean Brownian motion `W_t` with Stratonovich
+  differential `∂_t (p, r) = H_i(p, r) ∘ dW^i_t`. Its projection to `M` is
+  Brownian motion in the Riemannian sense.
+- Wishart SPD diffusion: a closed-form SDE on the SPD manifold. `cartan-homog`
+  uses it in its stochastic ensembles to perturb phase properties.
 
-## Downstream consumers
+## Downstream use
 
-- `cartan-homog`'s `WishartRveEnsemble` (stochastic feature): perturb
-  one phase's property along a Wishart trajectory, aggregate the
-  effective tensors with the Karcher (Frechet) mean on `Spd<N>`.
-- Reserved foundation for future Bismut-Elworthy-Li Greeks work.
+`cartan-homog`'s `WishartRveEnsemble` (stochastic feature) perturbs one phase's
+property along a Wishart trajectory and aggregates the effective tensors with
+the Karcher (Fréchet) mean on `Spd<N>`.
 
 ## Example
 
@@ -57,6 +53,6 @@ let diff = WishartSpdDiffusion::new(/* parameters */);
 // step the SDE forward in time
 ```
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

@@ -132,7 +132,7 @@ pub fn lcr_spring_energy<M: Manifold>(
 /// vector per vertex. Currently returns zero tangent vectors for all
 /// vertices. Analytical gradients of the LCR energy with respect to vertex
 /// positions require differentiating geodesic distances through the manifold
-/// exponential map, which is a future extension.
+/// exponential map; the crate does not provide them.
 ///
 /// # Panics
 ///

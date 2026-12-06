@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Hashin-Shtrikman envelope validation.
+"""Hashin–Shtrikman envelope validation.
 
-For 2-phase isotropic media, the Hashin-Shtrikman bounds are the tightest
+For 2-phase isotropic media, the Hashin–Shtrikman bounds are the tightest
 possible bounds on effective conductivity / bulk / shear moduli in terms of
 volume fractions and phase properties alone. ANY valid homogenisation scheme
 must produce results that fall within these bounds.
@@ -21,7 +21,7 @@ import argparse, json, pathlib
 
 
 def hs_conductivity_bounds(k1: float, k2: float, phi2: float) -> tuple[float, float]:
-    """Hashin-Shtrikman upper/lower bounds for 2-phase isotropic conductivity.
+    """Hashin–Shtrikman upper/lower bounds for 2-phase isotropic conductivity.
 
     Phases: 1 (matrix, fraction 1-phi2) and 2 (inclusion, fraction phi2).
     If k1 < k2: upper = HS with k2-coated, lower = HS with k1-coated.

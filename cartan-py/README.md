@@ -7,15 +7,14 @@ Python bindings for the cartan ecosystem.
 Part of the [cartan](https://crates.io/crates/cartan) workspace. Built
 with [PyO3](https://pyo3.rs/) and [maturin](https://www.maturin.rs/).
 
-## What this crate does
+## Overview
 
-`cartan-py` exposes the cartan Rust library to Python. The goal is to
-make the same manifolds, optimisers, and homogenisation schemes available
-to Python users with numpy interop, without rewriting the maths layer.
+`cartan-py` exposes the cartan Rust library to Python: the same manifolds,
+optimisers and homogenisation schemes, with numpy interop.
 
-The crate is its own Cargo build target separate from the parent
-workspace so that Python-build-only deps (PyO3, abi3 selection) don't
-leak into the pure-Rust crates.
+The crate is a separate Cargo build target outside the parent workspace. The
+Python-only dependencies (PyO3, abi3 selection) stay out of the pure-Rust
+crates.
 
 ## Build
 
@@ -29,18 +28,17 @@ maturin build --release     # produce a wheel
 
 The PyPI distribution uses `abi3-py310`, so a single wheel works for
 Python 3.10 and newer. Free-threaded CPython 3.14t has no stable ABI and gets
-a `cp314t` wheel of its own; the module declares itself free-thread safe, so
+a `cp314t` wheel of its own. The module declares itself free-thread safe, so
 importing it leaves the GIL off.
 
-## Surface (selected)
+## Selected API
 
 - Manifolds: `Sphere`, `Stiefel`, `Grassmann`, `Spd`, `SO3`, `SE3`.
 - Optimisation: `frechet_mean`, `RGD`, `RCG`, `RTR`.
 - Homogenisation: `MoriTanaka`, `SelfConsistent`, `Differential`,
   `Maxwell`, `PonteCastanedaWillis`, and the `FullField` voxel path.
-- numpy interop: all manifold points and tangent vectors marshal through
-  `numpy.ndarray`.
+- numpy interop: manifold points and tangent vectors are `numpy.ndarray`.
 
-## License
+## Licence
 
 [MIT](../LICENSE-MIT)

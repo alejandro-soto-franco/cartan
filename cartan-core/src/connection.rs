@@ -45,7 +45,7 @@ use crate::{CartanError, Manifold};
 /// Connection requires Self: Manifold to ensure that the manifold has
 /// the full geometric structure (exp, log, inner, project) before adding
 /// the connection. The Levi-Civita connection depends on the metric, so
-/// this dependency is semantically required, not just a convenience.
+/// this dependency is semantically required.
 pub trait Connection: Manifold {
     /// Riemannian Hessian-vector product: Hess f(p)\[v\].
     ///

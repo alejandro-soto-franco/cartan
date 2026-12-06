@@ -1,4 +1,4 @@
-//! Mori-Tanaka scheme: each inclusion embedded in the matrix reference medium,
+//! Mori–Tanaka scheme: each inclusion embedded in the matrix reference medium,
 //! effective property from the strain-concentration sum constraint.
 
 use crate::{

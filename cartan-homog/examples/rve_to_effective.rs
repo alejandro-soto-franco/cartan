@@ -40,7 +40,7 @@ fn build_rve(volume_fraction: f64) -> Rve<Order2> {
     rve
 }
 
-/// Isotropic effective conductivity, read off the Kelvin-Mandel diagonal.
+/// Isotropic effective conductivity, read off the Kelvin–Mandel diagonal.
 fn k_eff<S: Scheme<Order2>>(scheme: &S, rve: &Rve<Order2>) -> Option<f64> {
     scheme
         .homogenize(rve, &SchemeOpts::default())
@@ -85,8 +85,7 @@ fn main() {
         );
 
         // Voigt and Reuss bracket every admissible scheme. This is the
-        // cheapest available check that a prediction is physical, and it is
-        // asserted rather than merely printed.
+        // cheapest check that a prediction is physical. The example asserts it.
         if let (Some(lo), Some(hi)) = (reuss, voigt) {
             for (name, value) in [("Dilute", dilute), ("MT", mt), ("SC", sc), ("ASC", asc)] {
                 if let Some(v) = value {
@@ -102,7 +101,7 @@ fn main() {
     println!("\nAll schemes stayed inside the Reuss-Voigt bracket at every volume fraction.");
 
     // Maxwell's scheme is the other classical single-inclusion estimate. At
-    // dilute concentrations it should agree closely with Mori-Tanaka, since
+    // dilute concentrations it should agree closely with Mori–Tanaka, since
     // both reduce to the same first-order expansion.
     let dilute_rve = build_rve(0.02);
     if let (Some(mt), Some(maxwell)) = (

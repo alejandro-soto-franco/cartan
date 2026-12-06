@@ -1,9 +1,9 @@
 //! Error type for cartan-cuda. All fallible public APIs return
 //! `Result<_, CudaError>`.
 //!
-//! Written out by hand rather than derived. Host-side code in this crate is
-//! compiled by the CUDA backend, so every dependency it carries is one more
-//! thing that has to survive that path, and a derive earns nothing here.
+//! Written out by hand. Host-side code in this crate is compiled by the CUDA
+//! backend, so every dependency it has is one more thing that must compile on
+//! that path, and a derive adds nothing here.
 
 use core::fmt;
 

@@ -9,19 +9,19 @@ Part of the [cartan](https://crates.io/crates/cartan) workspace.
 
 ## Overview
 
-`cartan-optim` implements first- and second-order optimisation algorithms
-that operate on any manifold implementing traits from `cartan-core`. Each
-algorithm requires progressively richer geometry:
+`cartan-optim` implements first- and second-order optimisation algorithms for
+any manifold implementing the `cartan-core` traits. Each algorithm needs more
+geometry than the one before:
 
 | Algorithm | Function | Trait requirements |
 |-----------|----------|--------------------|
 | Riemannian Gradient Descent | `minimize_rgd` | `Manifold + Retraction` |
 | Riemannian Conjugate Gradient | `minimize_rcg` | `+ ParallelTransport` |
 | Riemannian Trust Region | `minimize_rtr` | `+ Connection` |
-| Frechet Mean (Karcher flow) | `frechet_mean` | `Manifold` |
+| Fréchet Mean (Karcher flow) | `frechet_mean` | `Manifold` |
 
-All solvers return an `OptResult` containing the final point, objective
-value, gradient norm, and iteration count.
+Every solver returns an `OptResult` with the final point, objective value,
+gradient norm and iteration count.
 
 ## Example
 
@@ -35,7 +35,7 @@ let s2 = Sphere::<3>;
 let config = RGDConfig::default();
 let p0 = SVector::<f64, 3>::from([0.0, 1.0, 0.0]);
 
-// Minimize f(p) = -p[0] on S^2, driving p toward [1, 0, 0].
+// Minimise f(p) = -p[0] on S^2, driving p toward [1, 0, 0].
 let result = minimize_rgd(
     &s2,
     |p| -p[0],
@@ -45,6 +45,6 @@ let result = minimize_rgd(
 );
 ```
 
-## License
+## Licence
 
 [MIT](LICENSE-MIT)

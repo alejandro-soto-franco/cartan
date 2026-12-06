@@ -1,4 +1,4 @@
-//! Homogenisation schemes. Each concrete scheme is a zero-sized type that
+//! Homogenisation schemes. Each scheme is a zero-sized type that
 //! implements `Scheme<O>` (generic over tensor order) where possible.
 
 use crate::{error::HomogError, rve::Rve, shapes::IntegrationOpts, tensor::TensorOrder};

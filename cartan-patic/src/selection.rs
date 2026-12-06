@@ -60,7 +60,7 @@ pub struct SweepRun {
 /// Run the coupled loop across a range of activities.
 ///
 /// Each point starts from the same initial state, so the sweep measures the
-/// response to activity rather than a continuation along it.
+/// response to activity and not a continuation along it.
 pub fn sweep<H: SymmetryGroup>(
     d: &SweepDomain<'_>,
     initial: &State,

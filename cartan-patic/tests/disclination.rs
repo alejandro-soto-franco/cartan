@@ -136,7 +136,7 @@ fn a_polar_phase_has_no_line_defects() {
     assert!(d.pierced().is_empty(), "S^2 has trivial pi_1");
 }
 
-/// `Dicyclic<2>` is `Q_8`. Its commutators are `-1`, which is a genuine
+/// `Dicyclic<2>` is `Q_8`. Its commutators are `-1`, a
 /// non-trivial class there, so charges cannot be numbers and fusion cannot be
 /// addition. Identifying `-1` with `1`, as the uniaxial case requires, would
 /// hide exactly this.

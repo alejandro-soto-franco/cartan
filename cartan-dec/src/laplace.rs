@@ -1,8 +1,8 @@
 // ~/cartan/cartan-dec/src/laplace.rs
 
-//! Discrete Laplace-Beltrami, Bochner, and Lichnerowicz operators.
+//! Discrete Laplace–Beltrami, Bochner, and Lichnerowicz operators.
 //!
-//! ## Laplace-Beltrami (scalar)
+//! ## Laplace–Beltrami (scalar)
 //!
 //! The scalar Laplacian on 0-forms is:
 //!
@@ -59,10 +59,10 @@ use crate::mesh::{FlatMesh, Mesh};
 /// Assembled discrete differential operators for a mesh.
 ///
 /// Generic over manifold `M` and simplex dimension K (with B = K-1).
-/// The scalar Laplace-Beltrami operator works for any K. The Bochner and
+/// The scalar Laplace–Beltrami operator works for any K. The Bochner and
 /// Lichnerowicz operators are specialized to K=3 (2-manifold).
 pub struct Operators<M: Manifold = Euclidean<2>, const K: usize = 3, const B: usize = 2> {
-    /// Scalar Laplace-Beltrami: n_vertices x n_vertices (sparse).
+    /// Scalar Laplace–Beltrami: n_vertices x n_vertices (sparse).
     pub laplace_beltrami: CscMatrix<f64>,
     /// Mass matrices: `mass[k]` = `star[k]` diagonal, k = 0..K-1.
     pub mass: Vec<DVector<f64>>,
@@ -77,7 +77,7 @@ pub struct Operators<M: Manifold = Euclidean<2>, const K: usize = 3, const B: us
     _phantom: PhantomData<M>,
 }
 
-/// Assemble the scalar Laplace-Beltrami: star0_inv * d0^T * diag(star1) * d0.
+/// Assemble the scalar Laplace–Beltrami: star0_inv * d0^T * diag(star1) * d0.
 ///
 /// All operations are sparse. The result is a sparse CSC matrix.
 fn assemble_scalar_laplacian(ext: &ExteriorDerivative, hodge: &HodgeStar) -> CscMatrix<f64> {
@@ -138,7 +138,7 @@ impl Operators<Euclidean<2>, 3, 2> {
 
 impl<M: Manifold, const K: usize, const B: usize> Operators<M, K, B> {
     /// K-generic constructor: assembles exterior derivative, Hodge star, and
-    /// scalar Laplace-Beltrami from any mesh.
+    /// scalar Laplace–Beltrami from any mesh.
     pub fn from_mesh_generic(mesh: &Mesh<M, K, B>, manifold: &M) -> Result<Self, DecError> {
         let ext = ExteriorDerivative::from_mesh_sparse_generic(mesh);
         let hodge = HodgeStar::from_mesh_generic(mesh, manifold)?;
@@ -155,7 +155,7 @@ impl<M: Manifold, const K: usize, const B: usize> Operators<M, K, B> {
         })
     }
 
-    /// Apply the scalar Laplace-Beltrami operator to a 0-form (vertex field).
+    /// Apply the scalar Laplace–Beltrami operator to a 0-form (vertex field).
     ///
     /// Uses sparse matrix-vector product. The Laplacian is stored in CSC format,
     /// so `col_iter()` iterates over columns: `y += A[:,j] * x[j]`.
@@ -178,7 +178,7 @@ impl<M: Manifold, const K: usize, const B: usize> Operators<M, K, B> {
 /// matrix on the [Qxx, Qxy, Qyy] components in an orthonormal frame.
 ///
 /// On an n-dimensional space form the term is `2nK h - 2K tr(h) g`. For n = 2 it
-/// acts as 4K on the traceless part and as 0 on the trace part, so
+/// is 4K on the traceless part and 0 on the trace part, so
 /// `Δ_L Q = ∇*∇ Q + 4K Q` for traceless Q (for example a nematic Q-tensor).
 pub fn space_form_lichnerowicz_correction(kappa: f64) -> [[f64; 3]; 3] {
     [

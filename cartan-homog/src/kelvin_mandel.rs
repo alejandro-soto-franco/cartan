@@ -1,4 +1,4 @@
-//! Kelvin-Mandel helpers: isotropy / transversely-isotropic constructors,
+//! Kelvin–Mandel helpers: isotropy / transversely-isotropic constructors,
 //! spectral queries, and SPD positivity checks. Used by shapes and schemes.
 
 use crate::float::{powi, sqrt};

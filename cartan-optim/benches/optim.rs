@@ -26,7 +26,7 @@ fn frechet(c: &mut Criterion) {
     let s = Sphere::<10>;
     let mut rng = StdRng::seed_from_u64(SEED);
     // Points in a small cap, so the mean is well defined and the flow
-    // converges rather than wandering near the cut locus.
+    // converges away from the cut locus.
     let centre = s.random_point(&mut rng);
     let sphere_points: Vec<_> = (0..64)
         .map(|_| {

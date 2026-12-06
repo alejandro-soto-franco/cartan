@@ -1,4 +1,4 @@
-//! Freidlin-Wentzell action against exact reference answers.
+//! Freidlin–Wentzell action against exact reference answers.
 
 use cartan_patic::quasipotential::{MorseDecomposition, action, minimum_action_path};
 use nalgebra::{DMatrix, DVector};

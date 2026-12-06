@@ -415,7 +415,7 @@ impl<const K: u32> BochnerLaplacian<K> {
 /// Z_f = (1/2piK) * sum_{e < f} arg(z_j / (exp(-iK*Omega_e) * z_i))
 ///       + (1/2pi) * A_f * K_gauss
 ///
-/// The discrete Poincare-Hopf theorem holds exactly:
+/// The discrete Poincare–Hopf theorem holds exactly:
 /// sum_f Z_f = chi(M) = 2 - 2*genus.
 ///
 /// `gaussian_curvature_per_face[f]` = A_f * K_f (integrated Gaussian curvature).

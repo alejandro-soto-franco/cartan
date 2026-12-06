@@ -1,5 +1,4 @@
-//! Gradient recovery, which is what lets the active stress reach any harmonic
-//! degree.
+//! Gradient recovery, used to take the active stress to any harmonic degree.
 //!
 //! Piecewise-linear data has a constant gradient on each tetrahedron and none
 //! at a vertex. Averaging those constants back to the vertices, weighted by
@@ -7,8 +6,8 @@
 //! it `r` times gives `r` derivatives of a field that started with one.
 //!
 //! This is the standard volume-weighted patch recovery. It is first-order
-//! accurate in the interior and drops an order at the boundary, and every
-//! property the crate tests on it is exact rather than asymptotic: a field
+//! accurate in the interior and drops an order at the boundary. Every
+//! property the crate tests on it is exact, not asymptotic: a field
 //! that is affine recovers its exact gradient, and a constant field recovers
 //! exactly zero at every vertex including boundary ones.
 

@@ -38,7 +38,7 @@ pub enum BoundaryConditions {
     DirichletZero,
     /// Identify opposite faces of the cube as the same DOF; anchor one vertex to
     /// χ = 0 to eliminate the constant null space. Produces the textbook
-    /// periodic-cell-problem answer that Mori-Tanaka targets.
+    /// periodic-cell-problem answer that Mori–Tanaka targets.
     Periodic,
 }
 
@@ -306,8 +306,8 @@ impl FullField<Order2> {
 /// Inspect a phase's shape trait object to pick the voxeliser's inclusion aspect.
 /// Falls back to 1.0 (sphere) for any shape type not recognised here.
 fn classify_aspect(shape: &crate::shapes::UserInclusion<Order2>) -> f64 {
-    // Trait-object introspection: downcast via Any through the concrete types we know.
-    // Since Shape<O> is not 'static + Any we use type-name sniffing on the Debug output.
+    // Shape<O> is not 'static + Any, so downcasting is unavailable. The aspect
+    // ratio is read from the type name in the Debug output.
     let dbg = alloc::format!("{shape:?}");
     if dbg.starts_with("PennyCrack") {
         // Pull "tiny_aspect: <f>" out of the Debug string. Safe default 1e-3 if not found.
@@ -455,7 +455,7 @@ mod tests {
     #[test]
     fn full_field_void_limit_solves_at_1e6_contrast() {
         // Near-void inclusion at phi=0.2 with 10^6:1 contrast. v1.1 Jacobi-CG
-        // stalled on this; the new ladder (Jacobi -> ILU -> dense LU) succeeds.
+        // stalls here; the solver sequence Jacobi -> ILU -> dense LU converges.
         use crate::schemes::{MoriTanaka, Scheme, SchemeOpts};
         let mut rve = Rve::<Order2>::new();
         rve.add_phase(Phase {
@@ -494,9 +494,9 @@ mod tests {
         );
         println!("  void-limit d_AI(FF, MF) = {d:.3e}");
         // The gap at the void limit is inherently large because FF resolves the
-        // voids exactly as holes while MT remains an approximation. We just
-        // require: FF converged, k_eff is SPD, and k_eff < k_matrix (voids
-        // reduce conductivity, as physics requires).
+        // voids exactly as holes while MT remains an approximation. The test
+        // requires FF to converge, k_eff to be SPD, and k_eff < k_matrix
+        // (voids reduce conductivity).
         assert!(e_ff.tensor[(0, 0)] > 0.0);
         assert!(e_ff.tensor[(0, 0)] < 1.0);
     }
@@ -504,7 +504,7 @@ mod tests {
     #[test]
     fn full_field_tracks_mori_tanaka_for_dilute_sphere() {
         // Dilute spherical inclusion (phi = 0.05). Full-field on a coarse mesh
-        // should agree with Mori-Tanaka to within discretisation error.
+        // should agree with Mori–Tanaka to within discretisation error.
         use crate::schemes::{MoriTanaka, Scheme, SchemeOpts};
         let k0 = 1.0;
         let k1 = 5.0;

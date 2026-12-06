@@ -2,7 +2,7 @@
 //!
 //! The state at a vertex is an element of `SU(2)/H^` together with the
 //! amplitudes of the `H^`-invariant order parameters. The rotor is stored
-//! rather than the invariant tensor, so the lift survives and the defect class
+//! and not the invariant tensor, so the lift is kept and the defect class
 //! stays visible; the tensor is a derived observable.
 
 use cartan_core::fiber::{Fiber, FiberOps};
@@ -12,8 +12,7 @@ use crate::group::SymmetryGroup;
 
 /// A rotor with amplitudes.
 ///
-/// `Default` is the identity rotor with zero amplitudes, which is the
-/// isotropic state rather than an ordered one.
+/// `Default` is the identity rotor with zero amplitudes: the isotropic state.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PaticElement<A> {
     /// The frame, an element of `SU(2)` representing its coset `R H^`.

@@ -1,4 +1,4 @@
-//! Moulinec-Suquet spectral homogenisation through gpufft.
+//! Moulinec–Suquet spectral homogenisation through gpufft.
 //!
 //! Alternative cell-problem solver to the FEM path in
 //! [`crate::fullfield::FullField`]. For periodic media this is the classical
@@ -106,7 +106,7 @@ impl SpectralFullField {
         })
     }
 
-    /// Run Moulinec-Suquet for a single direction `dir ∈ {0, 1, 2}` and
+    /// Run Moulinec–Suquet for a single direction `dir ∈ {0, 1, 2}` and
     /// return the column of `κ_eff` corresponding to applied macroscopic
     /// gradient `e_dir`, along with iteration count and final residual.
     fn run_direction(

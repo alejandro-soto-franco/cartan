@@ -122,7 +122,7 @@ fn rotation_angle(hol: Arr<'_>) -> PyResult<f64> {
 /// Check if a holonomy matrix indicates a half-integer disclination.
 ///
 /// Returns True if the rotation angle of `hol` exceeds `threshold`.
-/// The default threshold is pi/2, which is the midpoint between "no defect"
+/// The default threshold is pi/2, the midpoint between "no defect"
 /// (angle = 0) and "half-integer disclination" (angle = pi).
 ///
 /// Parameters

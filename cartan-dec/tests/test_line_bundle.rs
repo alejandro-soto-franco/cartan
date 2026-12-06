@@ -138,7 +138,7 @@ fn test_bochner_laplacian_hermitian() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Defect charges and Poincare-Hopf on S^2
+// Defect charges and Poincare–Hopf on S^2
 // ─────────────────────────────────────────────────────────────────────────────
 
 #[test]
@@ -162,7 +162,7 @@ fn test_defect_charges_poincare_hopf() {
     let charges = defect_charges(&section, &conn, &mesh, &gauss_per_face);
 
     let total_charge: f64 = charges.iter().sum();
-    // Poincare-Hopf for S^2 with K=2: sum of charges = chi(S^2) = 2.
+    // Poincare–Hopf for S^2 with K=2: sum of charges = chi(S^2) = 2.
     // But total_charge = sum(winding / (2*pi*K)) + sum(gauss / (2*pi)) = winding_total/(4*pi) + 2.
     // The winding part depends on the section. Total should be 2 for chi(S^2).
     // With our uniform curvature approximation, sum(gauss/(2pi)) = 2.

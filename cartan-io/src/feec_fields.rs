@@ -4,9 +4,8 @@
 //! cochains into per-cell values suitable for VTK output.
 //!
 //! Values are sampled through [`Sampler`], which expresses the result in the
-//! **ambient** frame rather than the cell reference frame. VTK consumers read
-//! vector components in world coordinates, so the pullback is required and not
-//! cosmetic.
+//! **ambient** frame. VTK consumers read vector components in world
+//! coordinates, so the pullback to the ambient frame is required.
 //!
 //! [`Sampler`]: derham::section::Sampler
 

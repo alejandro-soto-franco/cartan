@@ -1,4 +1,4 @@
-//! Smoke test for the Moulinec-Suquet spectral solver.
+//! Smoke test for the Moulinec–Suquet spectral solver.
 //!
 //! Validation: homogeneous medium round-trips to `κ * I` exactly (the
 //! Green's operator zeroes everything but DC on a constant polarisation
@@ -7,7 +7,7 @@
 //!
 //! Both scenarios (single phase + NO_PHASE-fallback-to-phase-0) run inside
 //! one test because creating two VkFFT plan instances in the same process
-//! is safe — each plan is independent. Tests across other Vulkan-using
+//! is safe: each plan is independent. Tests across other Vulkan-using
 //! crates run in separate processes via cargo test's per-test binary isolation.
 
 #![cfg(feature = "gpu-fft")]

@@ -2,7 +2,7 @@
 //!
 //! Minimising over a manifold differs from unconstrained minimisation in two
 //! places. The gradient must be projected into the tangent space, and the step
-//! must move along the manifold rather than off it. `cartan-optim` handles the
+//! must stay on the manifold. `cartan-optim` handles the
 //! second; you supply the first via `project_tangent`.
 //!
 //! ## Riemannian gradient descent
@@ -34,7 +34,7 @@
 //!
 //! `minimize_rcg` and `minimize_rtr` take the same shape of arguments.
 //! Conjugate gradient needs a vector transport to combine directions from
-//! different tangent spaces; the trust-region method additionally needs
+//! different tangent spaces; the trust-region method also needs
 //! `Connection` for Hessian-vector products.
 //!
 //! ## Fréchet mean
@@ -61,7 +61,7 @@
 //! let mean = frechet_mean(&s2, &pts, None, &FrechetConfig::default());
 //! assert!(mean.converged);
 //!
-//! // The mean is itself a point of the manifold, which an arithmetic
+//! // The mean is itself a point of the manifold. An arithmetic
 //! // average would not be.
 //! assert!(s2.check_point(&mean.point).is_ok());
 //!

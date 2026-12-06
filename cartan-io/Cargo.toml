@@ -1,6 +1,6 @@
 [package]
 name = "cartan-io"
-description = "VTK, ParaView, and Blender export for cartan: dimension-generic UnstructuredGrid writer, run-directory recorder, and FEEC field reconstruction"
+description = "VTK, ParaView and Blender export for cartan: a dimension-generic UnstructuredGrid writer, a run-directory recorder and FEEC field reconstruction"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

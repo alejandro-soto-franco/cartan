@@ -215,7 +215,7 @@ fn corr3_project_point_fixpoint() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Corr(2): analytical check — Corr(2) is parameterized by r ∈ (-1, 1)
+// Corr(2): analytical check. Corr(2) is parameterised by r ∈ (-1, 1)
 // ─────────────────────────────────────────────────────────────────────────────
 
 #[test]
