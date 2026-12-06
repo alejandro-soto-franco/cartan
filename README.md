@@ -105,7 +105,7 @@ crates from crates.io.
 ## Embedded and no_std
 
 ```toml
-cartan = { version = "0.9", default-features = false, features = ["alloc"] }
+cartan = { version = "0.11", default-features = false, features = ["alloc"] }
 ```
 
 This builds the point-geometry stack. The `homog` feature adds the

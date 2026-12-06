@@ -35,7 +35,7 @@ let s2 = Sphere::<3>;
 let config = RGDConfig::default();
 let p0 = SVector::<f64, 3>::from([0.0, 1.0, 0.0]);
 
-// Minimise f(p) = -p[0] on S^2, driving p toward [1, 0, 0].
+// Minimise f(p) = -p[0] on S^2. The minimiser is [1, 0, 0].
 let result = minimize_rgd(
     &s2,
     |p| -p[0],

@@ -3,8 +3,7 @@
 //! Adaptive remeshing driver and predicate.
 //!
 //! The driver orchestrates the split/collapse pipeline based on edge length
-//! bounds and a curvature-CFL criterion. Flip and smoothing passes are
-//! deferred to a future extension (Task 11 must land first).
+//! bounds and a curvature-CFL criterion. It has no flip or smoothing passes.
 
 use cartan_dec::Mesh;
 use cartan_manifolds::euclidean::Euclidean;
@@ -103,7 +102,7 @@ pub fn needs_remesh(
 ///    order of increasing length (shortest first). Collapses that would cause
 ///    foldover are skipped. The pass repeats until no more edges need collapse.
 ///
-/// Flip and tangential smoothing passes are not yet included (pending Task 11).
+/// It has no flip or tangential smoothing passes.
 ///
 /// **Curvature staleness**: after each split or collapse, the input curvature
 /// arrays become stale because the mesh topology has changed and new vertices

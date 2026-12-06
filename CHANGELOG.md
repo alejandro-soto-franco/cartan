@@ -588,7 +588,7 @@ primitive changed. See below.
 - Lebedev quadrature for anisotropic-reference Hill tensor (`cartan-homog::shapes::lebedev`):
   degree-14 grid on S² (exact up to degree-3 spherical harmonics). `Sphere::hill`
   now falls through to Lebedev for an anisotropic reference; previously
-  returned an error. Closes Task 28 from the v1 spec.
+  returned an error.
 - μCT voxel import for FullField (`cartan-homog::fullfield::voxelize`):
   `load_voxel_raw_u8(path, N)` reads N³ u8 phase-id binary files (Digital
   Porous Media Portal / Imperial College Berea / NIST CBT convention);

@@ -103,16 +103,15 @@ impl Shape<Order2> for Spheroid {
     }
 }
 
-// Order4 branch: for ω = 1, delegate to Sphere. For ω != 1, the closed-form Mura 1987
-// transversely-isotropic Hill tensor is significant code (~150 LOC). v1 defers this
-// to Lebedev quadrature (Task 28); for ω == 1 the exact branch works.
+// Order4: ω = 1 delegates to Sphere. ω != 1 returns an error because neither the
+// closed-form transversely isotropic Hill tensor (Mura 1987) nor a Lebedev fallback exists.
 impl Shape<Order4> for Spheroid {
     fn hill(&self, c_ref: &Km6, opts: &IntegrationOpts) -> Result<Km6, HomogError> {
         if (self.aspect - 1.0).abs() < 1e-10 {
             return <Sphere as Shape<Order4>>::hill(&Sphere, c_ref, opts);
         }
         Err(HomogError::Geometry(alloc::string::String::from(
-            "Spheroid::hill (Order4) for ω != 1 pending Mura 1987 closed form / Lebedev fallback",
+            "Spheroid::hill (Order4) is not implemented for ω != 1",
         )))
     }
 }

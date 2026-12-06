@@ -6,8 +6,8 @@ use simplicial::r#gen::cartesian::CartesianGrid;
 
 #[test]
 fn synchronized_energy_is_tightly_conserved_on_static_cavity() {
-    // Same mesh and initial conditions as the Task 5 energy test, but using the
-    // synchronized half-step energy (tighter +-5% tolerance justified by better stagger match).
+    // Same mesh and initial conditions as the staggered energy test. The
+    // synchronised half-step energy matches the stagger better and meets a tighter 5% tolerance.
     let (complex, coords) = CartesianGrid::new_unit(2, 6).triangulate();
     let base = coords.to_edge_lengths_sq(&complex);
     let driver = FlrwDriver::static_metric(complex.clone(), base);

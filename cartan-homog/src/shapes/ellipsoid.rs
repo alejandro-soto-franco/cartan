@@ -99,7 +99,7 @@ impl Shape<Order2> for Ellipsoid {
 impl Shape<Order4> for Ellipsoid {
     fn hill(&self, _c_ref: &Km6, _opts: &IntegrationOpts) -> Result<Km6, HomogError> {
         Err(HomogError::Geometry(alloc::string::String::from(
-            "Ellipsoid::hill (Order4) pending Lebedev fallback in Task 28",
+            "Ellipsoid::hill (Order4) is not implemented; it needs a Lebedev quadrature fallback",
         )))
     }
 }
