@@ -158,6 +158,19 @@ class TestHodgeStar:
         assert_allclose(product[nonzero], np.ones(nonzero.sum()), rtol=1e-12)
         assert_allclose(product[~nonzero], np.zeros((~nonzero).sum()), atol=1e-15)
 
+    def test_checked_hodge_inverse(self):
+        mesh = cartan.Mesh.unit_square_grid(1)
+        hodge = cartan.HodgeStar(mesh)
+        zero = hodge.star1 == 0
+        assert np.count_nonzero(zero) == 1
+        assert np.all(hodge.star1_inv[zero] == 0)
+        with pytest.raises(ValueError, match="near-zero Hodge weight"):
+            hodge.try_star_k_inv(1, 0.0, 1e-12)
+        inv0 = hodge.try_star_k_inv(0, 0.0, 1e-12)
+        assert_allclose(hodge.star0 * inv0, np.ones(mesh.n_vertices()), rtol=1e-12)
+        with pytest.raises(ValueError, match="tolerances"):
+            hodge.try_star_k_inv(0, -1.0, 0.0)
+
     def test_star2_inv(self):
         mesh = cartan.Mesh.unit_square_grid(5)
         hodge = cartan.HodgeStar(mesh)

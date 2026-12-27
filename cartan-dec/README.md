@@ -18,7 +18,7 @@ Contents:
 - `Mesh<M, K, B>`: a simplicial complex over manifold `M` with simplex
   dimension `K` and boundary dimension `B`.
 - `ExteriorDerivative`: sparse boundary operators d0 and d1 (via `nalgebra-sparse`).
-- `HodgeStar`: diagonal Hodge star operators (barycentric or circumcentric dual).
+- `HodgeStar`: diagonal Hodge star operators (barycentric vertex areas by default, circumcentric edge weights). On right-triangle grids some edge weights can vanish. The legacy `star_k_inv` returns a thresholded reciprocal; use `try_star_k_inv(k, abs_tol, rel_tol)` to reject singular or numerically near-singular diagonals rather than regularize them.
 - `Operators`: assembled Laplace–Beltrami, Bochner and Lichnerowicz Laplacians.
 - `mesh_quality`: Delaunay and well-centred predicates, intrinsic edge flips,
   and Lloyd/CVT smoothing.

@@ -732,7 +732,9 @@ impl Mesh<Euclidean<2>, 3, 2> {
 
     /// Build a uniform triangulated grid on \[0,1\]^2 with `n` divisions per side.
     ///
-    /// Produces 2n^2 right triangles. Well-centered for all n.
+    /// Produces 2n^2 right triangles. Their circumcenters lie on a triangle
+    /// edge, not strictly inside: the grid is not strictly well-centered.
+    /// Each square diagonal has a vanishing circumcentric dual edge in exact arithmetic.
     pub fn unit_square_grid(n: usize) -> Self {
         assert!(n >= 1, "grid must have at least 1 division");
         let mut vertices = Vec::new();

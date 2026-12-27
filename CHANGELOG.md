@@ -8,6 +8,26 @@ All notable changes to cartan are documented here.
 
 ---
 
+## [0.11.1 / cartan-py 0.8.0] - 2026-12-27
+
+### Added
+
+- `HodgeStar::try_star_k_inv(k, abs_tol, rel_tol)` in Rust and Python,
+  rejecting exact or numerically near-zero diagonal weights with explicit
+  absolute and relative tolerances. Rust returns a typed `HodgeInverseError`;
+  Python raises `ValueError`. The existing thresholded reciprocal and metric
+  operators are unchanged. This is not a positivity certificate.
+
+### Fixed
+
+- Document that the uniform right-triangle grid is not strictly well-centred:
+  square diagonals have zero circumcentric dual length in exact arithmetic.
+- The Python release incorporates the workspace curvature corrections in 0.11.0
+  as well as the checked Hodge inverse. See the 0.11.0 notes below for
+  changes to SPD and Grassmann curvature values.
+
+---
+
 ## [0.11.0] - 2026-11-18
 
 The curvature fixes below change values the public API returns, so code that
