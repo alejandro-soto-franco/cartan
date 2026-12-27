@@ -25,6 +25,24 @@
 //! assert!(ext.check_exactness() < 1e-13);
 //! ```
 //!
+//! ## Checked Hodge inversion
+//!
+//! A circumcentric edge weight can be zero in exact arithmetic: the two
+//! right triangles of a square have the same circumcentre. Use the checked
+//! inverse to reject singular or near-singular diagonals without modifying
+//! their geometric weights.
+//!
+//! ```
+//! use cartan::dec::{FlatMesh, HodgeInverseError, HodgeStar};
+//! use cartan::manifolds::euclidean::Euclidean;
+//!
+//! let mesh = FlatMesh::unit_square_grid(1);
+//! let hodge = HodgeStar::from_mesh(&mesh, &Euclidean::<2>);
+//! assert!(matches!(hodge.try_star_k_inv(1, 0.0, 1e-12),
+//!     Err(HodgeInverseError::NearZeroWeight { degree: 1, .. })));
+//! assert!(hodge.try_star_k_inv(0, 0.0, 1e-12).is_ok());
+//! ```
+//!
 //! ## Laplacian
 //!
 //! `Operators` assembles the scalar Laplace–Beltrami operator as

@@ -17,6 +17,8 @@ All notable changes to cartan are documented here.
   absolute and relative tolerances. Rust returns a typed `HodgeInverseError`;
   Python raises `ValueError`. The existing thresholded reciprocal and metric
   operators are unchanged. This is not a positivity certificate.
+- The `cartan` facade requires `cartan-dec >= 0.11.1` so the new method
+  is available through `cartan::dec` even when upgrading an old lockfile.
 
 ### Fixed
 
