@@ -132,7 +132,7 @@ impl PyExteriorDerivative {
 /// star0 : ndarray, shape (n_vertices,)
 ///     Diagonal of ⋆0 (dual cell areas, barycentric).
 /// star1 : ndarray, shape (n_boundaries,)
-///     Diagonal of ⋆1 (dual/primal edge length ratio).
+///     Circumcentric dual/primal edge length ratio. May vanish on right-triangle grids.
 /// star2 : ndarray, shape (n_simplices,)
 ///     Diagonal of ⋆2 (= 1 / triangle area).
 ///
@@ -181,22 +181,42 @@ impl PyHodgeStar {
         dvector_to_pyarray(py, self.inner.star2())
     }
 
-    /// Inverse Hodge star ⋆0⁻¹ as a (n_vertices,) float64 array.
+    /// Legacy thresholded Hodge reciprocal for degree 0 as a float64 array.
     #[getter]
     pub fn star0_inv<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
         dvector_to_pyarray(py, &self.inner.star0_inv())
     }
 
-    /// Inverse Hodge star ⋆1⁻¹ as a (n_boundaries,) float64 array.
+    /// Legacy thresholded Hodge reciprocal for degree 1 as a float64 array.
+    /// Absolute weights <= 1e-30 map to zero; near-zero roundoff above this
+    /// threshold may be magnified. Use try_star_k_inv for a checked inverse.
     #[getter]
     pub fn star1_inv<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
         dvector_to_pyarray(py, &self.inner.star1_inv())
     }
 
-    /// Inverse Hodge star ⋆2⁻¹ as a (n_simplices,) float64 array.
+    /// Legacy thresholded Hodge reciprocal for degree 2 as a float64 array.
     #[getter]
     pub fn star2_inv<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
         dvector_to_pyarray(py, &self.inner.star2_inv())
+    }
+
+    /// Checked inverse of the k-form diagonal. Both tolerances are explicit;
+    /// rejects magnitudes <= max(abs_tol, rel_tol * max(abs(star[k]))) and
+    /// non-finite weights or reciprocals with ValueError.
+    /// Does not regularize weights or certify positivity.
+    pub fn try_star_k_inv<'py>(
+        &self,
+        py: Python<'py>,
+        k: usize,
+        abs_tol: f64,
+        rel_tol: f64,
+    ) -> PyResult<Bound<'py, PyArray1<f64>>> {
+        let inverse = self
+            .inner
+            .try_star_k_inv(k, abs_tol, rel_tol)
+            .map_err(|err| PyValueError::new_err(err.to_string()))?;
+        Ok(dvector_to_pyarray(py, &inverse))
     }
 
     pub fn __repr__(&self) -> String {

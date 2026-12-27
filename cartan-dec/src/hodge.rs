@@ -11,6 +11,7 @@
 //! - Hirani. "Discrete Exterior Calculus." Caltech PhD thesis. Chapter 4.
 
 use nalgebra::DVector;
+use thiserror::Error;
 
 use cartan_core::Manifold;
 use cartan_manifolds::euclidean::Euclidean;
@@ -27,11 +28,54 @@ pub struct HodgeStar {
     pub star: Vec<DVector<f64>>,
 }
 
+/// Failure of an explicitly checked diagonal Hodge inversion.
+#[derive(Debug, Error)]
+pub enum HodgeInverseError {
+    #[error("Hodge degree {degree} out of range for {count} diagonals")]
+    DegreeOutOfRange { degree: usize, count: usize },
+    #[error(
+        "Hodge inverse tolerances must be finite and non-negative: abs={abs_tol}, rel={rel_tol}"
+    )]
+    InvalidTolerance { abs_tol: f64, rel_tol: f64 },
+    #[error("non-finite Hodge weight: degree {degree}, index {index}, value={value}")]
+    NonFiniteWeight {
+        degree: usize,
+        index: usize,
+        value: f64,
+    },
+    #[error(
+        "Hodge inverse tolerance overflows: degree {degree}, scale={scale:e}, rel_tol={rel_tol:e}"
+    )]
+    ThresholdOverflow {
+        degree: usize,
+        scale: f64,
+        rel_tol: f64,
+    },
+    #[error(
+        "near-zero Hodge weight: degree {degree}, index {index}, value={value:e}, scale={scale:e}, threshold={threshold:e}"
+    )]
+    NearZeroWeight {
+        degree: usize,
+        index: usize,
+        value: f64,
+        scale: f64,
+        threshold: f64,
+    },
+    #[error("non-finite Hodge reciprocal: degree {degree}, index {index}, value={value:e}")]
+    NonFiniteReciprocal {
+        degree: usize,
+        index: usize,
+        value: f64,
+    },
+}
+
 impl HodgeStar {
     /// Compute the Hodge star from a flat 2D mesh (fast path).
     ///
     /// Uses flat metric methods (`triangle_area_flat`, `edge_length_flat`,
-    /// `circumcenter_flat`, `edge_midpoint`).
+    /// `circumcenter_flat`, `edge_midpoint`). The 0-form dual areas are
+    /// barycentric; 1-form weights use circumcentric dual/primal edge lengths.
+    /// The latter may vanish on right-triangle grids.
     pub fn from_mesh(mesh: &FlatMesh, _manifold: &Euclidean<2>) -> Self {
         let nv = mesh.n_vertices();
         let ne = mesh.n_boundaries();
@@ -232,9 +276,82 @@ impl HodgeStar {
         &self.star[k]
     }
 
-    /// Inverse Hodge star for k-forms (element-wise reciprocal).
+    /// Legacy thresholded diagonal reciprocal for k-forms.
+    ///
+    /// Entries with absolute value at most 1e-30 map to zero (not an inverse
+    /// on a singular diagonal). Near-zero roundoff above that fixed absolute
+    /// threshold can produce very large reciprocals. Use `try_star_k_inv`
+    /// with a suitable tolerance when the full inverse is required.
     pub fn star_k_inv(&self, k: usize) -> DVector<f64> {
         self.star[k].map(|x| if x.abs() > 1e-30 { 1.0 / x } else { 0.0 })
+    }
+
+    /// Checked diagonal inverse for k-forms.
+    ///
+    /// Let scale = max_i |star[k][i]| and threshold = max(abs_tol, rel_tol * scale).
+    /// Both tolerances must be finite and non-negative. Reject any non-finite
+    /// weight or weight with magnitude <= threshold, even at zero tolerance.
+    /// Reject reciprocal overflow as well. An empty diagonal has an empty
+    /// inverse. This checks invertibility to the caller's tolerance, not
+    /// positivity, mesh validity, or accuracy of the underlying discretization.
+    /// No weights are modified or regularized.
+    pub fn try_star_k_inv(
+        &self,
+        k: usize,
+        abs_tol: f64,
+        rel_tol: f64,
+    ) -> Result<DVector<f64>, HodgeInverseError> {
+        if !abs_tol.is_finite() || abs_tol < 0.0 || !rel_tol.is_finite() || rel_tol < 0.0 {
+            return Err(HodgeInverseError::InvalidTolerance { abs_tol, rel_tol });
+        }
+        let diagonal = self
+            .star
+            .get(k)
+            .ok_or(HodgeInverseError::DegreeOutOfRange {
+                degree: k,
+                count: self.star.len(),
+            })?;
+        let mut scale: f64 = 0.0;
+        for (index, &value) in diagonal.iter().enumerate() {
+            if !value.is_finite() {
+                return Err(HodgeInverseError::NonFiniteWeight {
+                    degree: k,
+                    index,
+                    value,
+                });
+            }
+            scale = scale.max(value.abs());
+        }
+        let threshold = abs_tol.max(rel_tol * scale);
+        if !threshold.is_finite() {
+            return Err(HodgeInverseError::ThresholdOverflow {
+                degree: k,
+                scale,
+                rel_tol,
+            });
+        }
+        let mut inverse = DVector::zeros(diagonal.len());
+        for (index, &value) in diagonal.iter().enumerate() {
+            if value.abs() <= threshold {
+                return Err(HodgeInverseError::NearZeroWeight {
+                    degree: k,
+                    index,
+                    value,
+                    scale,
+                    threshold,
+                });
+            }
+            let reciprocal = 1.0 / value;
+            if !reciprocal.is_finite() {
+                return Err(HodgeInverseError::NonFiniteReciprocal {
+                    degree: k,
+                    index,
+                    value,
+                });
+            }
+            inverse[index] = reciprocal;
+        }
+        Ok(inverse)
     }
 
     /// Backward-compatible accessor: star0 (0-form Hodge star diagonal).

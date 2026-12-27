@@ -4,7 +4,7 @@
 // operator correctness, and physical sanity checks.
 
 use cartan_dec::{
-    ExteriorDerivative, FlatMesh, HodgeStar, Mesh, Operators, apply_divergence,
+    ExteriorDerivative, FlatMesh, HodgeInverseError, HodgeStar, Mesh, Operators, apply_divergence,
     apply_divergence_generic, apply_scalar_advection, apply_scalar_advection_generic,
 };
 use cartan_manifolds::euclidean::Euclidean;
@@ -114,6 +114,93 @@ fn hodge_star1_nonnegative() {
     for (e, &w) in hodge.star1().iter().enumerate() {
         assert!(w >= 0.0, "star1[{e}] = {w}, expected non-negative");
     }
+}
+
+#[test]
+fn square_grid_exact_degeneracy_is_reported_by_checked_inverse() {
+    let mesh = FlatMesh::unit_square_grid(1);
+    let manifold = Euclidean::<2>;
+    assert!(mesh.check_well_centered(&manifold).is_err());
+    assert!(HodgeStar::from_mesh_circumcentric(&mesh, &manifold).is_err());
+    let hodge = HodgeStar::from_mesh(&mesh, &manifold);
+    let inverse = hodge.star1_inv();
+    let zeros = hodge.star1().iter().filter(|&&x| x == 0.0).count();
+    assert_eq!(zeros, 1);
+    for (i, &weight) in hodge.star1().iter().enumerate() {
+        assert_eq!(weight * inverse[i], if weight == 0.0 { 0.0 } else { 1.0 });
+    }
+    assert!(matches!(
+        hodge.try_star_k_inv(1, 0.0, 1e-12),
+        Err(HodgeInverseError::NearZeroWeight { degree: 1, .. })
+    ));
+    assert!(hodge.try_star_k_inv(0, 0.0, 1e-12).is_ok());
+}
+
+#[test]
+fn checked_hodge_inverse_rejects_roundoff_without_changing_legacy() {
+    let hodge = HodgeStar {
+        star: vec![DVector::from_vec(vec![0.5, 1e-16])],
+    };
+    assert_eq!(hodge.star_k_inv(0)[1], 1e16);
+    assert!(matches!(
+        hodge.try_star_k_inv(0, 0.0, 1e-12),
+        Err(HodgeInverseError::NearZeroWeight { index: 1, .. })
+    ));
+    assert!(matches!(
+        hodge.try_star_k_inv(0, 1e-15, 0.0),
+        Err(HodgeInverseError::NearZeroWeight { index: 1, .. })
+    ));
+    let nonsingular = HodgeStar {
+        star: vec![DVector::from_vec(vec![2.0, -4.0])],
+    };
+    assert_eq!(
+        nonsingular.try_star_k_inv(0, 0.0, 1e-12).unwrap(),
+        DVector::from_vec(vec![0.5, -0.25])
+    );
+}
+
+#[test]
+fn checked_hodge_inverse_handles_invalid_inputs() {
+    let hodge = HodgeStar {
+        star: vec![DVector::from_vec(vec![1.0])],
+    };
+    assert!(matches!(
+        hodge.try_star_k_inv(1, 0.0, 0.0),
+        Err(HodgeInverseError::DegreeOutOfRange { .. })
+    ));
+    assert!(matches!(
+        hodge.try_star_k_inv(0, -1.0, 0.0),
+        Err(HodgeInverseError::InvalidTolerance { .. })
+    ));
+    assert!(matches!(
+        hodge.try_star_k_inv(0, 0.0, f64::NAN),
+        Err(HodgeInverseError::InvalidTolerance { .. })
+    ));
+    let bad = HodgeStar {
+        star: vec![DVector::from_vec(vec![1.0, f64::INFINITY])],
+    };
+    assert!(matches!(
+        bad.try_star_k_inv(0, 0.0, 0.0),
+        Err(HodgeInverseError::NonFiniteWeight { index: 1, .. })
+    ));
+    let tiny = HodgeStar {
+        star: vec![DVector::from_vec(vec![f64::from_bits(1)])],
+    };
+    assert!(matches!(
+        tiny.try_star_k_inv(0, 0.0, 0.0),
+        Err(HodgeInverseError::NonFiniteReciprocal { index: 0, .. })
+    ));
+    let large = HodgeStar {
+        star: vec![DVector::from_vec(vec![f64::MAX])],
+    };
+    assert!(matches!(
+        large.try_star_k_inv(0, 0.0, 2.0),
+        Err(HodgeInverseError::ThresholdOverflow { .. })
+    ));
+    let empty = HodgeStar {
+        star: vec![DVector::zeros(0)],
+    };
+    assert!(empty.try_star_k_inv(0, 0.0, 1e-12).unwrap().is_empty());
 }
 
 #[test]
