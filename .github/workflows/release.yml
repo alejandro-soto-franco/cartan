@@ -3,6 +3,7 @@ name: Publish cartan-py to PyPI
 on:
   push:
     tags: ['cartan-py-v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,6 +13,7 @@ env:
 
 jobs:
   build-wheels:
+    if: github.event_name == 'push'
     name: Build wheels (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -41,6 +43,7 @@ jobs:
   # continue-on-error keeps a failure here from holding back the abi3 wheels,
   # which every other interpreter installs.
   build-wheels-free-threaded:
+    if: github.event_name == 'push'
     name: Build free-threaded wheels (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
     continue-on-error: true
@@ -73,6 +76,7 @@ jobs:
           path: dist/
 
   build-sdist:
+    if: github.event_name == 'push'
     name: Build source distribution
     runs-on: ubuntu-latest
     steps:
@@ -87,6 +91,7 @@ jobs:
           path: dist/
 
   publish:
+    if: github.event_name == 'push'
     name: Publish to PyPI
     needs: [build-wheels, build-wheels-free-threaded, build-sdist]
     runs-on: ubuntu-latest
@@ -102,3 +107,31 @@ jobs:
         with:
           packages-dir: dist/
           skip-existing: true
+
+
+  # Exact-byte publication of the independently validated 0.9.0 CPU wheel.
+  # Deliberately separate from the multi-platform build-to-publish path.
+  publish-verified-0-9-0:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'alejandro-soto-franco/cartan' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Verify immutable release and wheel digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/alejandro-soto-franco/cartan/git/ref/tags/cartan-v0.12.0 --jq .object.sha)" = "8046185760f1d5e63c9d14792846f2222d83c9c2"
+          mkdir dist
+          gh release download cartan-v0.12.0 --repo alejandro-soto-franco/cartan --dir dist --pattern cartan-0.9.0-cp310-abi3-manylinux_2_28_x86_64.whl
+          cd dist
+          echo "59a570ef1ecf891efc5496914ab83b0efe6f65002558dcc848063d5aba374824  cartan-0.9.0-cp310-abi3-manylinux_2_28_x86_64.whl" | sha256sum --check --strict
+          test "$(find . -maxdepth 1 -type f | wc -l)" = 1
+      - name: Publish the exact checked wheel
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist/
