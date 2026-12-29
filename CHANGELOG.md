@@ -6,6 +6,16 @@ All notable changes to cartan are documented here.
 
 ## [Unreleased]
 
+- Corrected the optional spectral full-field solver to iterate the conductivity
+  **contrast** through the adjoint-compatible discrete periodic gradient
+  projector. The old update used total flux instead of contrast polarization
+  and could return unconverged tensors. Added explicit admission and
+  nonconvergence errors and analytic layered reference controls.
+- The spectral solver now selects the published Plancherel 1.0.0 Vulkan backend.
+- Updated the facade quickstarts to Cartan 0.12 and scoped the optional GPU
+  solver to single-precision scalar conductivity. No full workspace version
+  bump is needed: the affected facade and homogenisation crates are 0.12.1.
+
 ---
 
 ## [0.11.1 / cartan-py 0.8.0] - 2026-12-27

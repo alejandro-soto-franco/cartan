@@ -21,22 +21,21 @@ Documentation: [cartan.sotofranco.dev](https://cartan.sotofranco.dev) ·
 
 ```toml
 [dependencies]
-cartan = "0.11"
+cartan = "0.12"
+nalgebra = "0.35"
 ```
 
 ```rust
 use cartan::prelude::*;
 use cartan::manifolds::Sphere;
+use nalgebra::SVector;
 
-let s2 = Sphere::<3>;                       // the 2-sphere in R^3
-let mut rng = rand::rng();
-
-let p = s2.random_point(&mut rng);
-let v = s2.random_tangent(&p, &mut rng);
-
-let q = s2.exp(&p, &v);                     // walk along the geodesic
-let v_back = s2.log(&p, &q).unwrap();       // recover the velocity
-let d = s2.dist(&p, &q).unwrap();           // geodesic distance
+let s2 = Sphere::<3>;
+let p = SVector::<f64, 3>::new(0., 0., 1.);
+let v = SVector::<f64, 3>::new(1.2, 0., 0.);
+let q = s2.exp(&p, &v);
+let v_back = s2.log(&p, &q).unwrap(); // v lies inside the injectivity radius
+let d = s2.dist(&p, &q).unwrap();
 
 assert!((v - v_back).norm() < 1e-10);
 assert!((d - s2.norm(&p, &v)).abs() < 1e-10);
@@ -56,6 +55,12 @@ doctest compiled and run against the current API.
 Manopt, Manifolds.jl and geomstats cover points. FEniCS and Firedrake cover
 fields on flat domains. cartan adds the bundle layer: a field with an internal
 symmetry needs a connection to compare neighbouring values.
+
+Two concrete first-party consumers: [Volterra](https://github.com/alejandro-soto-franco/volterra)
+uses the geometric field operators, and [Kunita](https://github.com/alejandro-soto-franco/kunita)
+uses Cartan manifold operations for stochastic paths. For spectral periodic
+conductivity homogenisation, the optional `cartan-homog/gpu-fft` solver uses
+[Plancherel](https://github.com/alejandro-soto-franco/plancherel) 1.0.0 on Vulkan.
 
 ## Features
 
@@ -95,6 +100,9 @@ its flag. The whole API is visible whatever features your build enables.
 | [`cartan-io`](https://docs.rs/cartan-io) | VTK, ParaView and Blender export |
 | [`cartan-matfree`](https://docs.rs/cartan-matfree) | matrix-free Galerkin Hodge mass, Jacobi-preconditioned CG |
 | [`cartan-maxwell`](https://docs.rs/cartan-maxwell) | Maxwell evolution on an evolving Regge background |
+| [`cartan-complex`](https://docs.rs/cartan-complex) | Abstract complexes and graph Hodge decomposition |
+| [`cartan-mimetic`](https://docs.rs/cartan-mimetic) | Mimetic discrete operators |
+| [`cartan-patic`](https://docs.rs/cartan-patic) | p-atic order parameters and dynamics |
 | [`cartan-cuda`](cartan-cuda) | double-precision CUDA kernels: batched manifold ops, Hodge mass; unpublished, see its README |
 | [`cartan-gpu`](https://docs.rs/cartan-gpu) | retired at 0.9.0; WGSL has no `f64`, see its README |
 | [`cartan-py`](https://pypi.org/project/cartan/) | Python bindings (PyO3) and numpy interop |
@@ -105,7 +113,7 @@ crates from crates.io.
 ## Embedded and no_std
 
 ```toml
-cartan = { version = "0.11", default-features = false, features = ["alloc"] }
+cartan = { version = "0.12", default-features = false, features = ["alloc"] }
 ```
 
 This builds the point-geometry stack. The `homog` feature adds the
