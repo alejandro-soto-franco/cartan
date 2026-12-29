@@ -52,7 +52,7 @@ Hosted docs.rs builds cover the CPU features. With a Vulkan SDK installed, use
 
 Moulinec–Suquet fixed-point iteration on a periodic discrete gradient field,
 as an alternative to the FEM full-field path. The `gpu-fft` feature uses
-[Plancherel](https://github.com/alejandro-soto-franco/plancherel) 1.0.0 with VkFFT on Vulkan;
+[Plancherel](https://github.com/alejandro-soto-franco/plancherel) 1.0.1 with VkFFT on Vulkan;
 the current spectral solver itself uses single-precision complex transforms.
 
 - `SpectralFullField::new(resolution).homogenize_voxel(&grid, &k_per_phase)`
@@ -74,8 +74,20 @@ the current spectral solver itself uses single-precision complex transforms.
 
 The homogeneous and layered periodic discrete reference tests compare the
 effective conductivity to exact arithmetic and harmonic layer means for
-odd and even grids. They require an actual Vulkan adapter when
-`CARTAN_REQUIRE_VULKAN=1`.
+odd and even grids. Off-axis tests compare every tensor entry with exact
+rational weighted-graph solves, including translation and cyclic-axis controls.
+They require an actual Vulkan adapter when `CARTAN_REQUIRE_VULKAN=1`.
+
+The discretization assigns a voxel's scalar conductivity to its outgoing
+forward-difference edges. Consequently, reflecting a voxel array need not
+reflect the *weighted edge graph*. For example, the two-phase periodic
+4×4×4 patterns defined by `(i+j) mod 4` and `(i-j) mod 4`, with conductivities
+1 and 4, give xy coefficients −9/20 and +81/1640 respectively. The discrepancy
+in this fixture decreases as O(1/n) for even grids, rather than being floating
+point roundoff. These are exact properties of the discrete operator, not a
+continuum material prediction or an error in the FFT. See
+[`verify/offaxis_reference.py`](../verify/offaxis_reference.py) for the reference
+and convergence controls.
 
 ## Stochastic ensembles (`--features stochastic`)
 
@@ -95,7 +107,7 @@ Real-data benchmark: Berea sandstone (Zimmerman 1991 mineral moduli, Andra et al
 ## Quick start
 
 ```rust
-use cartan_homog::prelude::*;  // or individual imports
+use cartan_homog::{MoriTanaka, Order2, Phase, Rve, Scheme, SchemeOpts, Sphere, TensorOrder};
 use std::sync::Arc;
 
 let mut rve = Rve::<Order2>::new();

@@ -183,3 +183,97 @@ fn layered_periodic_discrete_reference_all_axes_odd_and_even() {
         Err(HomogError::DidNotConverge { .. })
     ));
 }
+
+#[test]
+fn off_axis_and_reflected_discrete_graph_references() {
+    match VulkanBackend::new_device(DeviceOptions::default()) {
+        Ok(_) => {}
+        Err(VulkanError::NoDevice) | Err(VulkanError::LoaderLoad(_)) => {
+            if std::env::var_os("CARTAN_REQUIRE_VULKAN").is_some() {
+                panic!("qualification requires an actual Vulkan device");
+            }
+            return;
+        }
+        Err(e) => panic!("Vulkan device init failed: {e}"),
+    }
+    // Independent rational graph reference: minimize positive outgoing-edge
+    // energy and average the flux. These are the discrete tensors, not
+    // continuum laminate estimates. See verify/offaxis_reference.py.
+    let a4 = nalgebra::Matrix3::new(
+        91.0 / 40.0,
+        -9.0 / 40.0,
+        -9.0 / 40.0,
+        -9.0 / 40.0,
+        91.0 / 40.0,
+        -9.0 / 40.0,
+        -9.0 / 40.0,
+        -9.0 / 40.0,
+        3281.0 / 1640.0,
+    );
+    let a5 = nalgebra::Matrix3::new(
+        21937.0, -1989.0, -2169.0, -1989.0, 21937.0, -2169.0, -2169.0, -2169.0, 19264.0,
+    ) / 8545.0;
+    let plus = nalgebra::Matrix3::new(
+        41.0 / 20.0,
+        -9.0 / 20.0,
+        0.0,
+        -9.0 / 20.0,
+        41.0 / 20.0,
+        0.0,
+        0.0,
+        0.0,
+        2.5,
+    );
+    let reflected = nalgebra::Matrix3::new(
+        3281.0 / 1640.0,
+        81.0 / 1640.0,
+        0.0,
+        81.0 / 1640.0,
+        3281.0 / 1640.0,
+        0.0,
+        0.0,
+        0.0,
+        2.5,
+    );
+    let cases = [
+        (4usize, [1isize, 1, 2], 0isize, a4),
+        (5, [1, 1, 2], 0, a5),
+        (5, [1, 1, 2], 2, a5),
+        (
+            5,
+            [2, 1, 1],
+            0,
+            nalgebra::Matrix3::from_fn(|i, j| a5[((i + 2) % 3, (j + 2) % 3)]),
+        ),
+        (4, [1, 1, 0], 0, plus),
+        (4, [1, -1, 0], 0, reflected),
+    ];
+    for (n, shift, translation, expected) in cases {
+        let mut grid = VoxelGrid::new(n);
+        for k in 0..n {
+            for j in 0..n {
+                for i in 0..n {
+                    let t = (shift[0] * i as isize
+                        + shift[1] * j as isize
+                        + shift[2] * k as isize
+                        + translation)
+                        .rem_euclid(n as isize) as usize;
+                    grid.set(i, j, k, if t < n / 2 { 0 } else { 1 });
+                }
+            }
+        }
+        let mut solver = SpectralFullField::new(n);
+        solver.tol = 2e-6;
+        let result = solver
+            .homogenize_voxel(&grid, &[1.0, 4.0])
+            .expect("off-axis solve");
+        let error = (result.tensor - expected).norm();
+        eprintln!(
+            "OFFAXIS n={n} shift={shift:?} translation={translation} tensor={:?} residual={} error={error}",
+            result.tensor.as_slice(),
+            result.residual.unwrap()
+        );
+        assert!(error < 5e-5, "off-axis n={n}, shift={shift:?}: {error}");
+        assert!(result.residual.unwrap() < f64::from(solver.tol));
+    }
+}
