@@ -47,5 +47,6 @@ approx = { workspace = true }
 rand   = { workspace = true, features = ["small_rng"] }
 
 [package.metadata.docs.rs]
-all-features = true
+# Hosted docs omit the native Vulkan SDK requirement.
+features = ["full-field", "stochastic"]
 rustdoc-args = ["--cfg", "docsrs"]

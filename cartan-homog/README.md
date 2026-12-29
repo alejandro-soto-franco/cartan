@@ -47,6 +47,9 @@ Lebedev quadrature (degree 14) for Sphere Hill tensor in anisotropic reference m
 
 ## Spectral full-field solver (`--features gpu-fft`)
 
+Hosted docs.rs builds cover the CPU features. With a Vulkan SDK installed, use
+`cargo doc -p cartan-homog --features gpu-fft --no-deps` for the spectral API.
+
 Moulinec–Suquet fixed-point iteration on a periodic discrete gradient field,
 as an alternative to the FEM full-field path. The `gpu-fft` feature uses
 [Plancherel](https://github.com/alejandro-soto-franco/plancherel) 1.0.0 with VkFFT on Vulkan;
