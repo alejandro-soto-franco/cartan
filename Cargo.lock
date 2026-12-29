@@ -203,7 +203,7 @@ checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "cartan"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "cartan-core",
  "cartan-dec",
@@ -281,7 +281,7 @@ dependencies = [
 
 [[package]]
 name = "cartan-homog"
-version = "0.12.0"
+version = "0.12.1"
 dependencies = [
  "approx",
  "cartan-core",
@@ -289,11 +289,11 @@ dependencies = [
  "cartan-manifolds",
  "cartan-remesh",
  "cartan-stochastic",
- "gpufft",
  "libm",
  "nalgebra",
  "nalgebra-sparse",
  "num-complex 0.4.6",
+ "plancherel",
  "rand 0.9.5",
  "rand_distr",
  "thiserror 2.0.27",
@@ -1085,23 +1085,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 
 [[package]]
-name = "gpufft"
-version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "728f138ecdf691ffc06c6735ddee5be1cd138489635e4d86e25e43c3d1fd3614"
-dependencies = [
- "ash",
- "bytemuck",
- "gpufft-vulkan-sys",
- "num-complex 0.4.6",
- "thiserror 2.0.27",
-]
-
-[[package]]
 name = "gpufft-vulkan-sys"
-version = "0.1.4"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f127c845978f6a2a8ad7ecfcf188bb9bbad30b43d2f43cb4213b656788444d42"
+checksum = "26f5c7f4fe6fce9ef92e2b138006332c432e459cc4bbe17d0db180ee9b77f672"
 dependencies = [
  "bindgen",
  "cc",
@@ -1748,6 +1735,19 @@ name = "pkg-config"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+
+[[package]]
+name = "plancherel"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33851c662ecb299ff518ce79c0b4a71f98197e74e44a8d2e1322e8de5821dc72"
+dependencies = [
+ "ash",
+ "bytemuck",
+ "gpufft-vulkan-sys",
+ "num-complex 0.4.6",
+ "thiserror 2.0.27",
+]
 
 [[package]]
 name = "portable-atomic"

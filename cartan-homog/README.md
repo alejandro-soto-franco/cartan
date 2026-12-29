@@ -47,25 +47,32 @@ Lebedev quadrature (degree 14) for Sphere Hill tensor in anisotropic reference m
 
 ## Spectral full-field solver (`--features gpu-fft`)
 
-Moulinec–Suquet fixed-point iteration on the periodic gradient field, as an
-alternative to the FEM full-field path. It uses `cartan-gpu`'s FFT backend
-(VkFFT on Vulkan, or cuFFT through the same trait):
+Moulinec–Suquet fixed-point iteration on a periodic discrete gradient field,
+as an alternative to the FEM full-field path. The `gpu-fft` feature uses
+[Plancherel](https://github.com/alejandro-soto-franco/plancherel) 1.0.0 with VkFFT on Vulkan;
+the current spectral solver itself uses single-precision complex transforms.
 
 - `SpectralFullField::new(resolution).homogenize_voxel(&grid, &k_per_phase)`
-  accepts any `VoxelGrid` the FEM path produces.
-- Each iteration runs three forward and three inverse FFTs (one per
-  polarisation component) through the `cartan_gpu::Fft` trait.
-- The reference medium κ⁰ defaults to the arithmetic mean of κ over the
-  voxels. Convergence is the relative RMS change of the strain field.
-- The DC coefficient is pinned so that the macroscopic mean of ε equals the
-  applied unit gradient after each inverse FFT. This corrects for VkFFT's
-  unnormalised-forward and normalised-inverse convention.
-- Order2 only. Order4 (elasticity) needs a 4th-order Green's operator and six
-  polarisation components per direction.
+  accepts cubic grids with strictly positive finite conductivities, side 2 to 128.
+- Use the contrast field `(κ/κ₀ − 1) ε` with the forward-difference
+  gradient symbol and adjoint projector. This ensures real-field
+  Hermitian symmetry at even-grid Nyquist modes.
+- The reference medium is the midpoint of the minimum and maximum used
+  conductivities. In exact arithmetic the resulting periodic gradient-map
+  contraction factor is `(κ_max − κ_min)/(κ_max + κ_min)`. Unresolved
+  single-precision contrast, malformed voxel data and nonconvergence
+  return errors.
+- The zero mode is pinned to the macroscopic applied gradient; convergence
+  is measured by the relative fixed-point field change, not a certified
+  continuum error bound. Excessively asymmetric or non-positive tensors
+  are rejected.
+- Order2 scalar conductivity only; no elastic or general anisotropic
+  spectral solver is claimed.
 
-Validation covers the homogeneous-medium invariant (`κ_eff = κ·I` to numerical
-zero). Cross-validation against the FEM path on heterogeneous media is in
-progress.
+The homogeneous and layered periodic discrete reference tests compare the
+effective conductivity to exact arithmetic and harmonic layer means for
+odd and even grids. They require an actual Vulkan adapter when
+`CARTAN_REQUIRE_VULKAN=1`.
 
 ## Stochastic ensembles (`--features stochastic`)
 

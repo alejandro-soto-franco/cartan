@@ -1,7 +1,7 @@
 [package]
 name = "cartan-homog"
 description = "Mean-field and full-field homogenisation of random media on SPD manifolds, generic over tensor order"
-version.workspace = true
+version = "0.12.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -18,11 +18,11 @@ std = ["alloc", "cartan-core/std", "cartan-manifolds/std", "nalgebra/std"]
 alloc = ["cartan-core/alloc", "cartan-manifolds/alloc", "nalgebra/alloc"]
 full-field = ["std", "dep:cartan-dec", "dep:cartan-remesh", "dep:nalgebra-sparse"]
 stochastic = ["std", "dep:cartan-stochastic", "dep:rand", "dep:rand_distr"]
-# Spectral (Moulinec–Suquet) homogenisation through gpufft's FFT.
+# Spectral (Moulinec–Suquet) homogenisation through Plancherel's FFT.
 # Alternative to the FEM full-field path; the two methods discretise the
 # cell problem differently and give comparable effective tensors for the
 # same RVE.
-gpu-fft = ["full-field", "dep:gpufft", "dep:num-complex"]
+gpu-fft = ["full-field", "dep:plancherel", "dep:num-complex"]
 
 [dependencies]
 cartan-core       = { path = "../cartan-core",       version = "=0.12.0", default-features = false }
@@ -38,9 +38,8 @@ thiserror  = { workspace = true }
 nalgebra-sparse = { workspace = true, optional = true }
 rand       = { workspace = true, optional = true, default-features = false }
 rand_distr = { workspace = true, optional = true, default-features = false }
-# Spectral FFT via gpufft (published crate). Vulkan backend is sufficient for
-# Moulinec–Suquet. Add gpufft/cuda or gpufft/shared as a downstream feature if needed.
-gpufft = { version = "0.1", default-features = false, features = ["vulkan"], optional = true }
+# Spectral FFT via the published Plancherel package. The solver uses Vulkan.
+plancherel = { version = "=1.0.0", default-features = false, features = ["vulkan"], optional = true }
 num-complex = { version = "0.4", optional = true, default-features = false, features = ["std", "bytemuck"] }
 
 [dev-dependencies]

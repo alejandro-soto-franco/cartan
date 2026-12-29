@@ -10,7 +10,7 @@ in Rust.
 ## Overview
 
 `cartan` re-exports the commonly used items of the subcrates under one
-namespace. Add `cartan = "0.11"` to track a single version for all of them.
+namespace. Add `cartan = "0.12"` to track a single version for all of them.
 
 To control dependencies more finely, for example `cartan-core` without
 `cartan-manifolds` on an embedded target, depend on the subcrates directly.
@@ -26,7 +26,7 @@ To control dependencies more finely, for example `cartan-core` without
 | [`cartan-dec`](../cartan-dec) | Discrete exterior calculus on simplicial meshes, k-atic line bundles, Stokes solver |
 | [`cartan-remesh`](../cartan-remesh) | 2D and 3D adaptive remeshing (split, collapse, flip, red refinement) |
 | [`cartan-stochastic`](../cartan-stochastic) | Frame bundle, horizontal lift, Stratonovich development, Wishart SDE on SPD |
-| [`cartan-homog`](../cartan-homog) | Mean-field and full-field homogenisation; spectral solver via `cartan-gpu` |
+| [`cartan-homog`](../cartan-homog) | Mean-field and full-field homogenisation; periodic spectral solver via Plancherel 1.0 (direct `gpu-fft` feature) |
 | [`cartan-homog-valid`](../cartan-homog-valid) | Numerical cross-validation harness |
 | [`cartan-gpu`](../cartan-gpu) | wgpu compute primitives; retired at 0.9.0, see its README |
 | [`cartan-py`](../cartan-py) | PyO3 and numpy bindings |
@@ -40,7 +40,7 @@ use cartan::manifolds::Sphere;
 let s2 = Sphere::<3>;
 let mut rng = rand::rng();
 let p = s2.random_point(&mut rng);
-let v = s2.random_tangent(&p, &mut rng);
+let v = s2.random_tangent(&p, &mut rng).normalize() * 1.2;
 
 let q = s2.exp(&p, &v);
 let v_back = s2.log(&p, &q).unwrap();

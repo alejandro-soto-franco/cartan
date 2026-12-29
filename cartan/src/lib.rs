@@ -6,7 +6,7 @@
 //! downstream user needs one dependency:
 //!
 //! ```toml
-//! cartan = "0.8"
+//! cartan = "0.12"
 //! ```
 //!
 //! ## Three regimes
@@ -41,7 +41,7 @@
 //! ## Embedded and no_std
 //!
 //! ```toml
-//! cartan = { version = "0.8", default-features = false, features = ["alloc"] }
+//! cartan = { version = "0.12", default-features = false, features = ["alloc"] }
 //! ```
 //!
 //! That gives the point-geometry stack and, by adding `homog`, the mean-field
