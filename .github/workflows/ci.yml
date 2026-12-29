@@ -26,7 +26,7 @@ jobs:
         run: cargo test -p cartan-homog-valid --features full-field,stochastic
       - name: Clippy (default features, all targets)
         run: cargo clippy --workspace --all-targets -- -D warnings
-      # The gpu-fft feature pulls gpufft's Vulkan backend, which needs GPU/Vulkan
+      # The gpu-fft feature pulls Plancherel's Vulkan backend, which needs GPU/Vulkan
       # system libraries a runner lacks, so CI lints the substantive features
       # without it (the GPU path needs real hardware to exercise anyway).
       - name: Clippy (cartan-homog full features, all targets)
