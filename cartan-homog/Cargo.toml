@@ -39,7 +39,7 @@ nalgebra-sparse = { workspace = true, optional = true }
 rand       = { workspace = true, optional = true, default-features = false }
 rand_distr = { workspace = true, optional = true, default-features = false }
 # Spectral FFT via the published Plancherel package. The solver uses Vulkan.
-plancherel = { version = "=1.0.0", default-features = false, features = ["vulkan"], optional = true }
+plancherel = { version = "=1.0.1", default-features = false, features = ["vulkan"], optional = true }
 num-complex = { version = "0.4", optional = true, default-features = false, features = ["std", "bytemuck"] }
 
 [dev-dependencies]

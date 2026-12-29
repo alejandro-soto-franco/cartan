@@ -1738,9 +1738,9 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "plancherel"
-version = "1.0.0"
+version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33851c662ecb299ff518ce79c0b4a71f98197e74e44a8d2e1322e8de5821dc72"
+checksum = "1d02c4b4617a979ea53827f0a8d1107991dc8833075167b765cf039ab3b6afb9"
 dependencies = [
  "ash",
  "bytemuck",
