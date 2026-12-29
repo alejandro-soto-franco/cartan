@@ -4,6 +4,13 @@ on:
   push:
     tags: ['cartan-py-v*']
   workflow_dispatch:
+    inputs:
+      artifact:
+        description: Independently qualified artifact to publish
+        type: choice
+        required: true
+        default: wheel
+        options: [wheel, sdist]
 
 permissions:
   contents: read
@@ -109,7 +116,7 @@ jobs:
           skip-existing: true
 
 
-  # Exact-byte publication of the independently validated 0.9.0 CPU wheel.
+  # Exact-byte publication of the independently validated 0.9.0 artifacts.
   # Deliberately separate from the multi-platform build-to-publish path.
   publish-verified-0-9-0:
     if: github.event_name == 'workflow_dispatch' && github.repository == 'alejandro-soto-franco/cartan' && github.ref == 'refs/heads/main'
@@ -119,19 +126,31 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Verify immutable release and wheel digest
+      - name: Verify immutable release and selected digest
         env:
           GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ inputs.artifact }}
         shell: bash
         run: |
           set -euo pipefail
           test "$(gh api repos/alejandro-soto-franco/cartan/git/ref/tags/cartan-v0.12.0 --jq .object.sha)" = "8046185760f1d5e63c9d14792846f2222d83c9c2"
+          case "$ARTIFACT" in
+            wheel)
+              file=cartan-0.9.0-cp310-abi3-manylinux_2_28_x86_64.whl
+              digest=59a570ef1ecf891efc5496914ab83b0efe6f65002558dcc848063d5aba374824
+              ;;
+            sdist)
+              file=cartan-0.9.0.tar.gz
+              digest=6cc4e658467a8dc78fd0d5a82f97ed5c085c1f71593cac3805cbf689c5a4f162
+              ;;
+            *) exit 1 ;;
+          esac
           mkdir dist
-          gh release download cartan-v0.12.0 --repo alejandro-soto-franco/cartan --dir dist --pattern cartan-0.9.0-cp310-abi3-manylinux_2_28_x86_64.whl
+          gh release download cartan-v0.12.0 --repo alejandro-soto-franco/cartan --dir dist --pattern "$file"
           cd dist
-          echo "59a570ef1ecf891efc5496914ab83b0efe6f65002558dcc848063d5aba374824  cartan-0.9.0-cp310-abi3-manylinux_2_28_x86_64.whl" | sha256sum --check --strict
+          printf '%s  %s\n' "$digest" "$file" | sha256sum --check --strict
           test "$(find . -maxdepth 1 -type f | wc -l)" = 1
-      - name: Publish the exact checked wheel
+      - name: Publish the exact checked artifact
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
         with:
           packages-dir: dist/
