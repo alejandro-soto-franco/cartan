@@ -81,12 +81,6 @@ pub struct Sphere<const N: usize>;
 /// Tolerance for detecting near-zero and near-pi angles.
 const ANGLE_EPS: Real = 1e-7;
 
-/// Cut-locus threshold expressed on `1 + cos(angle)`.
-///
-/// `1 - cos(ANGLE_EPS) ~ ANGLE_EPS^2 / 2`, so this is the same boundary that
-/// `log` applies as `|pi - angle| < ANGLE_EPS`, in the form `transport` can
-/// test without computing the angle.
-const CUT_LOCUS_EPS: Real = 0.5 * ANGLE_EPS * ANGLE_EPS;
 /// Tolerance for point/tangent validation.
 const VALIDATION_TOL: Real = 1e-10;
 
@@ -394,89 +388,26 @@ impl<const N: usize> Retraction for Sphere<N> {
 }
 
 impl<const N: usize> ParallelTransport for Sphere<N> {
-    /// Parallel transport along the geodesic from p to q.
-    ///
-    /// Closed-form formula:
-    ///   Gamma_{p->q}(v) = v - (<log_p(q), v> / dist^2(p,q)) * (log_p(q) + log_q(p))
-    ///
-    /// For p ~ q (small distance), transport is approximately the identity
-    /// minus the second-order correction.
-    ///
-    /// Ref: Absil et al., Section 8.1.3.
+    /// Transport along the shortest great-circle arc. At antipodal points
+    /// the arc is ambiguous, so both entry points return a cut-locus error.
     fn transport(
         &self,
         p: &Self::Point,
         q: &Self::Point,
         v: &Self::Tangent,
     ) -> Result<Self::Tangent, CartanError> {
-        // Written in terms of the dot product alone:
-        //
-        //   PT(v) = v - (v.w) (w/(1+c) + p),   c = p.q,   w = q - c p
-        //
-        // Transport rotates the component of v in the (p, w) plane through the
-        // angle theta between p and q, and fixes the rest. For unit vectors
-        // cos(theta) = c and ||w|| = sin(theta), so both trig calls cancel out
-        // of the rotation and neither theta nor a normalisation is ever formed.
-        //
-        // The previous form evaluated log twice, once in each direction, each
-        // paying an inverse trig call, a norm and a division.
-        //
-        // The result is exactly tangent at q:
-        //   PT(v).q = v.w - (v.w)[(1 - c^2)/(1 + c) + c] = 0,
-        // using v.p = 0 and q.q = 1.
-        let c = p.dot(q).clamp(-1.0, 1.0);
-        let one_plus_c = 1.0 + c;
-
-        // Cut locus: theta -> pi, where the minimising geodesic is not unique.
-        // Since c = cos(theta), the condition |pi - theta| < ANGLE_EPS that
-        // `log` uses becomes 1 + c < 1 - cos(ANGLE_EPS) ~ ANGLE_EPS^2 / 2, so
-        // both agree on where transport stops being defined.
-        if one_plus_c < CUT_LOCUS_EPS {
-            #[cfg(feature = "alloc")]
-            return Err(CartanError::CutLocus {
-                message: alloc::format!(
-                    "points are nearly antipodal on S^{}: 1 + cos(angle) = {:.2e}",
-                    N - 1,
-                    one_plus_c
-                ),
-            });
-            #[cfg(not(feature = "alloc"))]
-            return Err(CartanError::CutLocus {
-                message: "points are nearly antipodal (cut locus of sphere)",
-            });
-        }
-
-        // As p approaches q, w tends to zero and the correction vanishes, so
-        // the coincident case needs no branch of its own.
-        // Left as nalgebra expressions deliberately. A three-pass indexed
-        // rewrite measured 91 ns to 125 ns at N = 50, for the same reason exp
-        // does: these expressions vectorise and indexed writes do not.
-        //
-        // The algebraic simplification (q - c p)/(1 + c) + p = (p + q)/(1 + c)
-        // was also measured. It removes w but needs v.q and v.p in place of
-        // v.w, and at N = 50 the extra pass costs more than the vector it
-        // saves: 91 ns to 149 ns. See `transport_into` for the form that does
-        // pay off by avoiding the temporaries.
-        let w = q - p * c;
-        let beta = v.dot(&w);
-        let transported = v - (w / one_plus_c + p) * beta;
-
-        // Re-projected, and not merely out of caution. Tangency is exact in
-        // exact arithmetic, but `w/(1 + c)` amplifies rounding as c approaches
-        // -1: without this the residual reaches 4e-10 near the cut locus, which
-        // `test_transport_tangency_holds_near_cut_locus` pins.
-        Ok(self.project_tangent(q, &transported))
+        let mut out = SVector::zeros();
+        self.transport_into(p, q, v, &mut out)?;
+        Ok(out)
     }
 
-    /// Parallel transport written in place, with no temporary and no returned
-    /// copy.
+    /// Reflect across the hyperplane normal to p + q. This sends p to -q,
+    /// takes the initial great-circle tangent to the terminal tangent, and
+    /// fixes directions perpendicular to the plane of the arc.
     ///
-    /// This is where the algebraic collapse pays off. Using
-    /// `(q - c p)/(1 + c) + p = (p + q)/(1 + c)` and
-    /// `v.w = v.q - c (v.p)`, the direction vector `w` is never formed, so the
-    /// whole call is three inner products and three `axpy`s over `out`. The
-    /// same collapse loses in the value-returning form, where `(p + q) * k`
-    /// materialises a vector; here there is nothing to materialise.
+    /// Form the squared chord directly. The equivalent expression
+    /// 2(1 + p.q) loses significant digits near the antipode. Reject chords
+    /// within the angular tolerance before writing to the output.
     fn transport_into(
         &self,
         p: &Self::Point,
@@ -484,37 +415,18 @@ impl<const N: usize> ParallelTransport for Sphere<N> {
         u: &Self::Tangent,
         out: &mut Self::Tangent,
     ) -> Result<(), CartanError> {
-        let c = p.dot(q).clamp(-1.0, 1.0);
-        let one_plus_c = 1.0 + c;
-
-        if one_plus_c < CUT_LOCUS_EPS {
-            #[cfg(feature = "alloc")]
+        let chord = p + q;
+        let norm_sq = chord.norm_squared();
+        if norm_sq <= ANGLE_EPS * ANGLE_EPS {
             return Err(CartanError::CutLocus {
-                message: alloc::format!(
-                    "points are nearly antipodal on S^{}: 1 + cos(angle) = {:.2e}",
-                    N - 1,
-                    one_plus_c
-                ),
-            });
-            #[cfg(not(feature = "alloc"))]
-            return Err(CartanError::CutLocus {
-                message: "points are nearly antipodal (cut locus of sphere)",
+                message: "points are nearly antipodal (cut locus of sphere)".into(),
             });
         }
-
-        // beta = u.w = u.q - c (u.p); the second term vanishes for an exactly
-        // tangent u and is kept so a small normal component behaves as it does
-        // in `transport`.
-        let beta = u.dot(q) - c * u.dot(p);
-        let k = beta / one_plus_c;
-
+        let scale = 2.0 * u.dot(&chord) / norm_sq;
         out.copy_from(u);
-        out.axpy(-k, p, 1.0);
-        out.axpy(-k, q, 1.0);
-
-        // Re-project, for the reason given on `transport`.
-        let t_dot_q = out.dot(q);
-        out.axpy(-t_dot_q, q, 1.0);
+        out.axpy(-scale, &chord, 1.0);
+        // Remove any normal component left by roundoff.
+        out.axpy(-out.dot(q), q, 1.0);
         Ok(())
     }
 }
@@ -699,10 +611,7 @@ mod tests {
         }
     }
 
-    /// Near the cut locus `w/(1 + c)` amplifies rounding, so the tangency the
-    /// closed form guarantees in exact arithmetic could drift. This measures
-    /// the drift across the whole approach to the cut locus, which is what
-    /// justifies not re-projecting the result.
+    /// Bound the normal component separately from the rotation error.
     #[test]
     fn test_transport_tangency_holds_near_cut_locus() {
         use core::f64::consts::PI;
@@ -738,8 +647,7 @@ mod tests {
 
         assert!(
             worst < 1e-13,
-            "tangency drifts to {worst:.3e} at theta = {worst_theta}, \
-             which would mean the result needs re-projecting"
+            "tangency drifts to {worst:.3e} at theta = {worst_theta}"
         );
     }
 
@@ -856,6 +764,34 @@ mod tests {
                 .is_err()
         );
         assert_eq!(out, sentinel, "out was written despite the call failing");
+    }
+
+    #[test]
+    fn test_transport_equatorial_rotation_near_antipode() {
+        let m = Sphere::<3>;
+        let p = SVector::<Real, 3>::x();
+        let v = SVector::<Real, 3>::new(0.0, 0.6, 0.8);
+        // Along the equator the horizontal component rotates and z stays fixed.
+        for h in [1e-1_f64, 1e-3, 1e-5, 1e-6, 1.01e-7] {
+            let q = SVector::<Real, 3>::new(-h.cos(), h.sin(), 0.0);
+            let expected = SVector::<Real, 3>::new(-0.6 * h.sin(), -0.6 * h.cos(), 0.8);
+            let mut out = v;
+            m.transport_into(&p, &q, &v, &mut out).unwrap();
+            for t in [m.transport(&p, &q, &v).unwrap(), out] {
+                assert!((t - expected).norm() < 1e-14, "gap {h:e}, got {t:?}");
+                assert!((m.transport(&q, &p, &t).unwrap() - v).norm() < 1e-14);
+            }
+        }
+        let mut out = v;
+        for h in [0.0_f64, 0.99e-7] {
+            let q = SVector::<Real, 3>::new(-h.cos(), h.sin(), 0.0);
+            assert!(matches!(
+                m.transport(&p, &q, &v),
+                Err(CartanError::CutLocus { .. })
+            ));
+            assert!(m.transport_into(&p, &q, &v, &mut out).is_err());
+            assert_eq!(out, v);
+        }
     }
 
     /// Antipodal points are the cut locus: transport along a minimising
