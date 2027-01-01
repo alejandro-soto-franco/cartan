@@ -4,14 +4,25 @@ All notable changes to cartan are documented here.
 
 ---
 
-## [Unreleased]
+## [0.12.2] – 1 January 2027
+
+- Fixed parallel transport on spheres near the antipode in both `transport` and
+  `transport_into`. Both now form the squared length of the chord from the
+  antipode directly. At a gap of one microradian, the error in the equatorial
+  rotation test fell from 1.07e-4 to 2.22e-16.
+- Both methods return `CutLocus` if the chord length is at most 1e-7. On
+  failure, `transport_into` leaves its output buffer unchanged.
+- Updated the exact dependency pins for the Rust crates that use the fix.
+  See the [transport measurements](benchmarks/TRANSPORT.md).
+
+## [0.12.1]
 
 - Corrected the optional spectral full-field solver to iterate the conductivity
   **contrast** through the adjoint-compatible discrete periodic gradient
   projector. The old update used total flux instead of contrast polarization
   and could return unconverged tensors. Added explicit admission and
   nonconvergence errors and analytic layered reference controls.
-- The spectral solver now selects the published Plancherel 1.0.0 Vulkan backend.
+- The spectral solver now selects the published Plancherel 1.0.1 Vulkan backend.
 - Updated the facade quickstarts to Cartan 0.12 and scoped the optional GPU
   solver to single-precision scalar conductivity. No full workspace version
   bump is needed: the affected facade and homogenisation crates are 0.12.1.

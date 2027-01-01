@@ -4,9 +4,9 @@
 
 On a sphere, a tangent vector fixes a direction and a distance. `Sphere::exp` follows that geodesic. Inside the injectivity radius, `log` recovers the vector. The first example checks both operations and the distance between the endpoints.
 
-Cartan represents manifolds as const-generic types. The compiler checks dimensions when you combine points, tangent vectors and fields.
+Cartan represents manifolds as const-generic types. The compiler checks dimensions when you combine points, tangent vectors, and fields.
 
-[Install](#install) · [Features](#features)
+[Install](#install) · [Features](#features) · [Sphere transport benchmarks](https://github.com/alejandro-soto-franco/cartan/blob/main/benchmarks/TRANSPORT.md)
 
 [Geometry guide](https://cartan.sotofranco.dev) · [Rust API](https://docs.rs/cartan)
 

@@ -1,7 +1,7 @@
 [package]
 name = "cartan-manifolds"
 description = "Riemannian manifolds for cartan: Sphere, SO(n), SPD(n), Grassmann, Euclidean and others"
-version.workspace = true
+version = "0.12.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

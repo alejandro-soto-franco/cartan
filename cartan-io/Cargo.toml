@@ -1,7 +1,7 @@
 [package]
 name = "cartan-io"
 description = "VTK, ParaView and Blender export for cartan: a dimension-generic UnstructuredGrid writer, a run-directory recorder and FEEC field reconstruction"
-version.workspace = true
+version = "0.12.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -14,8 +14,8 @@ homepage = "https://cartan.sotofranco.dev"
 
 [dependencies]
 cartan-core      = { path = "../cartan-core", version = "=0.12.0" }
-cartan-dec       = { path = "../cartan-dec", version = "=0.12.0" }
-cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.0" }
+cartan-dec       = { path = "../cartan-dec", version = "=0.12.2" }
+cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.2" }
 simplicial       = { workspace = true }
 derham           = { workspace = true }
 nalgebra         = { workspace = true }

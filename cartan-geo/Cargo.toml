@@ -1,7 +1,7 @@
 [package]
 name = "cartan-geo"
 description = "Geodesic curves, curvature queries, Jacobi fields and holonomy for cartan"
-version.workspace = true
+version = "0.12.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -24,7 +24,7 @@ bench = false
 
 [dependencies]
 cartan-core = { path = "../cartan-core", version = "=0.12.0", default-features = false }
-cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.0", default-features = false }
+cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.2", default-features = false }
 nalgebra = { workspace = true, features = ["libm"] }
 
 [dev-dependencies]
@@ -32,7 +32,7 @@ rand = { workspace = true, features = ["std", "std_rng", "small_rng"] }
 approx = { workspace = true }
 criterion = { workspace = true }
 cartan-stochastic = { path = "../cartan-stochastic", version = "=0.12.0" }
-cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.0", features = ["std"] }
+cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.2", features = ["std"] }
 
 [[bench]]
 name = "geo"

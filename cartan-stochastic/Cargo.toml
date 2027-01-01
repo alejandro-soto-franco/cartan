@@ -20,6 +20,6 @@ rand_distr = { workspace = true, features = ["std"] }
 thiserror.workspace = true
 
 [dev-dependencies]
-cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.0", features = ["std"] }
+cartan-manifolds = { path = "../cartan-manifolds", version = "=0.12.2", features = ["std"] }
 approx.workspace = true
 rand = { workspace = true, features = ["std", "std_rng"] }
