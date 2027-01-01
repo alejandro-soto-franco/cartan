@@ -28,6 +28,30 @@ transport, these rows would be reported as real disagreements.
 | sphere | 10 | 7.795e-02 | 0.0e+00 |
 | sphere | 50 | 5.832e-02 | 0.0e+00 |
 
+## Parallel transport on spheres
+
+On the unit sphere in three dimensions, the median call took **6.31 ns** in Cartan and **32.42 ns** in Manifolds.jl. The speed advantage narrowed with dimension. On the largest sphere tested, Julia was slightly faster.
+
+These are single-vector CPU timings from July 2026. Each row uses the same two points and initial tangent vector in both libraries. The ratio divides the Julia median by the Rust median before rounding. The last column gives the largest absolute difference between corresponding components.
+
+| Sphere | Cartan (ns) | Manifolds.jl (ns) | Ratio | Max difference |
+| --- | ---: | ---: | ---: | ---: |
+| $S^{2}$ | 6.31 | 32.42 | 5.14× | 5.55e-17 |
+| $S^{9}$ | 20.90 | 42.24 | 2.02× | 1.11e-16 |
+| $S^{49}$ | 90.81 | 88.98 | 0.98× | 3.47e-17 |
+
+[Inputs](fixtures/geometry_cases.json) · [Cartan results](results/cartan_geometry.jsonl) · [Manifolds.jl results](results/julia_geometry.jsonl)
+
+### Stability near the antipode
+
+A single pair of points tells us little about stability. Near the antipode, small changes in the endpoint can change the direction of the shortest geodesic substantially. The [sphere tests](../cartan-manifolds/src/sphere.rs) check whether each returned vector remains tangent as the endpoint approaches the antipode on $S^9$. The normal component, divided by the larger of one and the vector length, must stay below $10^{-13}$. This checks tangency alone. At the antipode itself there is no unique shortest geodesic, so Cartan returns an error.
+
+The five transport tests also cover coincident points, preservation of inner products, and agreement with a second formula. Run them from the repository root.
+
+```sh
+cargo test -p cartan-manifolds --lib sphere::tests::test_transport
+```
+
 ## Timing
 
 Median nanoseconds per call. A ratio above 1 means cartan is faster.
