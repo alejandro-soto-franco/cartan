@@ -1,6 +1,21 @@
 # cartan
 
-Riemannian geometry, manifold optimisation, and geodesic computation in Rust.
+![Rust · Riemannian geometry](https://img.shields.io/badge/Rust-Riemannian%20geometry-26675f?style=flat-square)
+
+On a sphere, a tangent vector fixes a direction and a distance. `Sphere::exp` follows that geodesic. Inside the injectivity radius, `log` recovers the vector. The first example checks both operations and the distance between the endpoints.
+
+Cartan represents manifolds as const-generic types. The compiler checks dimensions when you combine points, tangent vectors and fields.
+
+[Install](#install) · [Features](#features)
+
+[Geometry guide](https://cartan.sotofranco.dev) · [Rust API](https://docs.rs/cartan)
+
+<img src="docs/readme/sphere.png" width="610" alt="A tangent vector at the north pole and the corresponding great-circle arc of length 1.2 on a unit sphere.">
+
+The exponential map follows the blue arc. For an arc shorter than $\pi$ the logarithm $\log_p(q)$ recovers the original tangent vector. [Figure source](docs/readme/sphere.tex)
+
+<details>
+<summary>Packages, documentation and build status</summary>
 
 [![crates.io](https://img.shields.io/crates/v/cartan.svg)](https://crates.io/crates/cartan)
 [![PyPI](https://img.shields.io/pypi/v/cartan.svg)](https://pypi.org/project/cartan/)
@@ -10,12 +25,7 @@ Riemannian geometry, manifold optimisation, and geodesic computation in Rust.
 [![MSRV](https://img.shields.io/badge/MSRV-1.89-blue.svg)](Cargo.toml)
 [![no_std](https://img.shields.io/badge/no__std-bare--metal%20tested-brightgreen.svg)](#embedded-and-no_std)
 
-cartan is one trait system for geometry at points, on fields and along paths.
-Manifolds are const-generic zero-sized types. The compiler catches dimension
-errors and the abstraction adds no runtime overhead.
-
-Documentation: [cartan.sotofranco.dev](https://cartan.sotofranco.dev) ·
-[docs.rs](https://docs.rs/cartan)
+</details>
 
 ## Install
 
@@ -56,7 +66,7 @@ Manopt, Manifolds.jl and geomstats cover points. FEniCS and Firedrake cover
 fields on flat domains. cartan adds the bundle layer: a field with an internal
 symmetry needs a connection to compare neighbouring values.
 
-Two concrete first-party consumers: [Volterra](https://github.com/alejandro-soto-franco/volterra)
+[Volterra](https://github.com/alejandro-soto-franco/volterra)
 uses the geometric field operators, and [Kunita](https://github.com/alejandro-soto-franco/kunita)
 uses Cartan manifold operations for stochastic paths. For spectral periodic
 conductivity homogenisation, the optional `cartan-homog/gpu-fft` solver uses

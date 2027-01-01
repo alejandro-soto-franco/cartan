@@ -1,0 +1,70 @@
+% pdflatex sphere.tex
+% pdftocairo -png -singlefile -r 300 sphere.pdf sphere
+\documentclass[12pt,tikz]{standalone}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{Blue}{HTML}{2F5D9E}
+\definecolor{Orange}{HTML}{BE5320}
+\definecolor{Teal}{HTML}{127970}
+\definecolor{Grid}{HTML}{DEE5EB}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
+  every node/.style={text=black,inner sep=1pt},
+  vec/.style={-{Stealth[length=6pt,width=5pt]},line width=1.6pt},
+  dot/.style={circle,draw=white,fill=black,line width=.8pt,inner sep=2.4pt}]
+\fill[white] (0,0) rectangle (320,225);
+\node[font=\large\bfseries] at (160,208) {A geodesic of length $1.2$ on the unit sphere};
+\begin{scope}[shift={(92,99)}]
+\def\R{83}
+\def\e{29}
+\def\az{48}
+% Project a sphere with the camera above the equator.
+\begin{scope}[x={({\R pt*sin(\az)},{-\R pt*sin(\e)*cos(\az)})},
+              y={({\R pt*cos(\az)},{\R pt*sin(\e)*sin(\az)})}, z={(0,{\R pt*cos(\e)})}]
+  \coordinate (P) at (0,0,1);
+  \coordinate (V) at (1.2,0,1);
+  \coordinate (Q) at ({sin(deg(1.2))},0,{cos(deg(1.2))});
+\end{scope}
+\shade[ball color=Blue!13!white,opacity=.45] (0,0) circle (\R pt);
+\fill[Blue!6,opacity=.6] (0,0) circle (\R pt);
+\begin{scope}[x={({\R pt*sin(\az)},{-\R pt*sin(\e)*cos(\az)})},
+              y={({\R pt*cos(\az)},{\R pt*sin(\e)*sin(\az)})}, z={(0,{\R pt*cos(\e)})}]
+  % Clip each meridian and parallel at its visible hemisphere.
+  \foreach \lon in {0,15,...,345}{
+    \pgfmathsetmacro\a{atan(-cos(\lon+\az)/tan(\e))}
+    \draw[Blue!48,line width=.45pt] plot[domain=\a:90,samples=28]
+      ({cos(\x)*cos(\lon)},{cos(\x)*sin(\lon)},{sin(\x)});
+  }
+  \foreach \lat in {-60,-45,...,60}{
+    \pgfmathsetmacro\b{acos(-tan(\e)*tan(\lat))}
+    \draw[Blue!48,line width=.45pt] plot[domain=-\b:\b,samples=55]
+      ({cos(\lat)*cos(\x-\az)},{cos(\lat)*sin(\x-\az)},{sin(\lat)});
+  }
+  \draw[Blue!48,line width=.45pt] plot[domain=0:360,samples=55]
+      ({cos(75)*cos(\x)},{cos(75)*sin(\x)},{sin(75)});
+\end{scope}
+\draw[Blue!85!black,line width=.85pt] (0,0) circle (\R pt);
+\begin{scope}[x={({\R pt*sin(\az)},{-\R pt*sin(\e)*cos(\az)})},
+              y={({\R pt*cos(\az)},{\R pt*sin(\e)*sin(\az)})}, z={(0,{\R pt*cos(\e)})}]
+  \filldraw[Orange!85!black,fill=Orange!9,fill opacity=.85] (-.25,-.32,1) -- (1.32,-.32,1)
+    -- (1.32,.32,1) -- (-.25,.32,1) -- cycle;
+  \foreach \x in {0,.3,.6,.9,1.2}
+    \draw[Orange!55] (\x,-.32,1) -- (\x,.32,1);
+  \draw[densely dashed] (P) -- (0,0,0) -- (Q);
+  \draw[vec,Orange] (P) -- (V) node[midway,above=3pt] {$v$};
+  \draw[Blue!88!black,line width=2.5pt] plot[domain=0:deg(1.2),samples=50]
+     ({sin(\x)},0,{cos(\x)});
+\end{scope}
+\node[dot] at (P) {};
+\node[dot] at (Q) {};
+\node[below left=2pt,fill=white,rounded corners=1pt] at (P) {$p$};
+\node[below right=2pt,fill=white,rounded corners=1pt] at (Q) {$q$};
+\fill (0,0) circle (1.5pt);
+\end{scope}
+\node[anchor=west] at (206,161) {Start};
+\node[anchor=west] at (206,143) {$p=(0,0,1)$};
+\node[anchor=west] at (206,112) {Tangent vector};
+\node[anchor=west] at (206,94) {$v=(1.2,0,0)$};
+\node[anchor=west] at (206,63) {Endpoint};
+\node[anchor=west] at (206,45) {$q=\exp_p(v)$};
+\end{tikzpicture}
+\end{document}
