@@ -1,5 +1,7 @@
 # cartan benchmarks
 
+[Parallel transport and accuracy near the antipode, 1 January 2027](TRANSPORT.md)
+
 This directory has two comparisons.
 
 The cross-language comparison ([CROSSLANG.md](CROSSLANG.md)) measures cartan

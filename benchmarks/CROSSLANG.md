@@ -30,6 +30,8 @@ transport, these rows would be reported as real disagreements.
 
 ## Parallel transport on spheres
 
+[See the 1 January 2027 rerun with output buffers and an accuracy check near the antipode.](TRANSPORT.md)
+
 On the unit sphere in three dimensions, the median call took **6.31 ns** in Cartan and **32.42 ns** in Manifolds.jl. The speed advantage narrowed with dimension. On the largest sphere tested, Julia was slightly faster.
 
 These are single-vector CPU timings from July 2026. Each row uses the same two points and initial tangent vector in both libraries. The ratio divides the Julia median by the Rust median before rounding. The last column gives the largest absolute difference between corresponding components.
